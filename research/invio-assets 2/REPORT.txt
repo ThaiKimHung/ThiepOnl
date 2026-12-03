@@ -1,0 +1,76 @@
+KHẢO SÁT VÀ TẢI TÀI NGUYÊN INVIO — 02/12/2026
+Nguồn: https://invio.click/
+
+KẾT LUẬN
+Đã lưu bộ tài nguyên công khai phục vụ phát triển công cụ thiệp cưới cá nhân.
+Đây là kho media và bằng chứng khảo sát, chưa phải bản sao website chạy độc lập.
+Chưa đủ để khẳng định đã có toàn bộ dữ liệu hoặc tái tạo 100% tất cả mẫu.
+
+FILE ĐÃ LƯU
+- 516 tệp theo URL/định danh: 11 MP4, 174 ảnh, 154 SVG trích từ trang, 112 tệp font, 65 CSS.
+- 392 nội dung khác nhau theo SHA-256; có file cùng nội dung ở nhiều URL.
+- Dung lượng các tài nguyên trên: 49.10 MB.
+- 6 bản nhạc hiện có trong dự án được sao chép riêng tại existing-project/music.
+  Đây không phải nhạc vừa tải từ Invio. Giữ nguyên CREDITS.md của dự án.
+- Một file JavaScript biên dịch công khai được lưu tại reference-code; không phải mã nguồn đầy đủ.
+- manifest.json ghi URL nguồn, đường dẫn cục bộ, loại file, kích thước và SHA-256.
+- source-manifests giữ 51 bản ghi tải gốc.
+
+THIỆP
+Đã mở trang giới thiệu và trang xem của 41 mẫu, danh sách có trong catalog.json.
+Có ảnh nền, trang trí, khung, ảnh bìa và một phần ảnh demo. Chưa có mã bố cục/
+hiệu ứng của trọn bộ 41 mẫu trong dạng tích hợp được với dự án hiện tại.
+Đối chiếu DOM ở các trang đã khảo sát còn 161 URL ảnh chưa lưu; chủ yếu ảnh album,
+chân dung demo. Đây không phải con số kiểm kê tuyệt đối mọi tài nguyên trên website.
+Hai ảnh mở thiệp trả HTTP 404 từ nguồn:
+- https://invio.click/templates/song-hy-kim/gate.webp
+- https://invio.click/templates/tinh-khoi/gate.webp
+Ảnh cưới thật của người sử dụng có thể thay các ảnh album/chân dung demo này.
+
+TRÌNH CHIẾU
+Giao diện công khai cho thấy 10 preset, 28 bố cục cảnh, 8 gói hiệu ứng.
+Đã tải đủ 11 video nền xuất hiện trong bảng Video nền ở lần khảo sát này:
+anh-vang.mp4, bokeh-vang.mp4, bui-sao.mp4, dem-sao.mp4, love-hong.mp4,
+mat-ho-sao.mp4, ngan-ha.mp4, sanh-sao.mp4, sao-bang.mp4, suong-bac.mp4,
+tuyet-roi.mp4.
+File nằm tại files/invio.click/slideshow/bg.
+Đã xác minh: nút xuất MP4 cuối cùng mở hộp yêu cầu đăng nhập/tạo tài khoản.
+Không tạo tài khoản hoặc đi qua bước đó. Các MP4 nền đã tải là tài nguyên công khai,
+không phải video slideshow hoàn chỉnh của một đám cưới.
+Cần tự triển khai/cải thiện timeline, text, bố cục, chuyển cảnh và bộ xuất video.
+
+MÀN HÌNH LED
+Đã mở và kiểm tra 3 trang mẫu công khai:
+- https://invio.click/led/sao-roi-3.html — Mặt hồ sao (1 Canvas).
+- https://invio.click/led/sao-roi-2.html — Sảnh sao (1 Canvas).
+- https://invio.click/led/sao-roi-1.html — Sao rơi/Sao băng (2 Canvas).
+Các trang chứa mã hiệu ứng inline và tham chiếu /led/led-config.js.
+Chưa lưu trọn HTML/JS của các màn LED thành bản chạy offline.
+Đã lưu 3 MP4 nền tương ứng: mat-ho-sao, sanh-sao và sao-bang.
+Có thể dùng chúng làm nền và chồng tên/ngày cưới; nếu cần các điều khiển sao,
+sóng, mật độ, tốc độ như trang gốc thì phải có phần dựng hiệu ứng bằng code.
+Một số font Google của trang LED tải thất bại, có ghi trong manifest.json.
+
+NHẠC
+Đã ghi nhận 5 URL nhạc từ trình chiếu công khai trong catalog.json.
+Không tải được bản nhạc từ Invio ở lần khảo sát này. Dự án đã có 6 bản nhạc cục bộ
+và thông tin nguồn riêng. Tên bài/file trùng không chứng minh bản thu giống nhau.
+
+GIỚI HẠN TẢI VÀ SỬ DỤNG
+Tải HTTP trực tiếp bằng công cụ dòng lệnh bị Cloudflare trả 403, mã 1010.
+Các file trên được thu qua trình duyệt và khả năng xuất tài nguyên của trình duyệt.
+Không dùng thông tin đăng nhập, không truy cập dữ liệu khách hàng hay backend riêng.
+Khả năng tải công khai không xác nhận quyền tái sử dụng; trạng thái quyền từng file
+được ghi not_verified. Chưa tích hợp các tài nguyên này vào web đang chạy.
+CSS/đường dẫn chưa được viết lại để chạy offline. Font là các file biến thể/subset,
+không phải 112 họ font khác nhau. SVG gồm cả icon giao diện, không chỉ hoa văn thiệp.
+
+HƯỚNG PHÁT TRIỂN
+Dùng bộ media đã có để làm đầy đủ ba nhóm tính năng: thiệp, trình chiếu, LED.
+Giữ nội dung cưới dùng chung khi đổi mẫu, dùng ảnh thật của người sử dụng,
+viết các bố cục/hiệu ứng tương ứng và bổ sung bộ xuất MP4 ổn định.
+Kho tải này chưa thay thế công việc triển khai những phần trên.
+
+KIỂM TRA FILE
+Xem verification.json để biết kiểm tra checksum, đọc SVG, giải mã ảnh và MP4.
+Không thay đổi mã ứng dụng trong nhiệm vụ khảo sát/tải này.

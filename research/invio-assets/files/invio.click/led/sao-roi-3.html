@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mặt hồ sao · nền LED cưới</title>
+<!--
+  Nền LED đám cưới "Mặt hồ sao": trần sao dày đặc, mặt nước bên dưới phản chiếu trần; sao rơi xuống chính giữa làm mặt nước
+  gợn sóng lan tới tận mép. Mở trang: mọi ngôi sao tụ thành một khối sáng giữa màn hình rồi bung ra trần và mặt nước.
+  Một file, HTML + CSS + JS thuần (WebGL).
+  Chữ mẫu cố định + chữ ký invio.click. Chữ riêng của từng cặp đôi: link trình chiếu /chieu/<mã> (trình soạn LED trong tài khoản).
+  Phím: H bảng điều chỉnh · Space tạm dừng · R chạy lại màn mở đầu · F (hoặc nhấp đúp) toàn màn hình.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --u: min(1vw, 1.7778vh); /* đơn vị theo khung 16:9 */
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #020308; }
+  body { color: #fff; font-family: "Montserrat", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body.idle { cursor: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .fallback { display: none; position: fixed; inset: 0;
+    background:
+      radial-gradient(80% 12% at 50% 30%, rgba(120, 140, 200, .14), transparent 70%),
+      radial-gradient(80% 12% at 50% 70%, rgba(120, 140, 200, .08), transparent 70%),
+      linear-gradient(#03040a, #070a16 50%, #04050b); }
+  body.nogl .fallback { display: block; }
+
+  /* ---------- chữ ---------- */
+  .txt {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 0 calc(var(--u) * 4) calc(var(--u) * 5); pointer-events: none;
+    --glow: 0 0 calc(var(--u) * .9) rgba(200, 215, 255, .55), 0 0 calc(var(--u) * 2.6) rgba(150, 170, 255, .3);
+  }
+  .mono {
+    position: relative; font-family: "Great Vibes", cursive; font-size: calc(var(--u) * 4.6); line-height: 1;
+    width: 1.5em; height: 1.25em; text-shadow: var(--glow);
+  }
+  .mono span { position: absolute; }
+  .mono span:first-child { left: .05em; top: 0; }
+  .mono span:last-child { left: .55em; top: .28em; }
+  .title {
+    margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 1.2); font-weight: 400;
+    letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; text-shadow: var(--glow);
+  }
+  .names {
+    margin-top: calc(var(--u) * 1.3); font-family: "Great Vibes", cursive; font-weight: 400;
+    font-size: calc(var(--u) * 5.4); line-height: 1.2; text-shadow: var(--glow);
+  }
+  .names .heart { display: inline-block; width: .2em; height: .2em; margin: 0 .3em; vertical-align: .15em; opacity: .9; }
+  .date {
+    margin-top: calc(var(--u) * 1.4); font-size: calc(var(--u) * 1.55); font-weight: 400;
+    letter-spacing: .3em; padding-left: .3em; text-shadow: var(--glow);
+  }
+  .quote {
+    margin-top: calc(var(--u) * 1.9); font-size: calc(var(--u) * 1.05); font-weight: 300;
+    letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .85);
+    text-shadow: var(--glow);
+  }
+  /* chữ hiện sau khi sao đã bung ra trần và mặt nước */
+  .r { opacity: 0; animation: reveal 2.8s var(--ease) var(--dl, 0s) forwards; }
+  @keyframes reveal {
+    from { opacity: 0; filter: blur(12px); transform: translateY(calc(var(--u) * .8)); }
+    to   { opacity: 1; filter: blur(0); transform: none; }
+  }
+
+  /* ---------- bảng điều chỉnh ---------- */
+  #panel {
+    position: fixed; left: 24px; bottom: 24px; width: 280px; padding: 18px 20px; border-radius: 18px;
+    background: rgba(8, 10, 22, .78); border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #eee;
+  }
+  #panel[hidden] { display: none; }
+  #panel h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #b9c6ff; margin-bottom: 12px; }
+  #panel label { display: block; margin-bottom: 12px; }
+  #panel .row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  #panel output { font-variant-numeric: tabular-nums; color: #b9c6ff; }
+  #panel input { width: 100%; accent-color: #9fb0ff; }
+  #panel .keys { margin-top: 4px; color: rgba(255, 255, 255, .55); font-size: 12px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px;
+    background: rgba(0, 0, 0, .55); font: 13px system-ui, -apple-system, "Segoe UI", sans-serif; color: rgba(255, 255, 255, .85);
+    opacity: 0; transition: opacity .5s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  body.bg .txt, body.bg .toast, body.bg #panel { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .r { opacity: 1; animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="fallback"></div>
+  <canvas id="gl"></canvas>
+
+  <main class="txt">
+    <div class="mono r" style="--dl: 2.6s" aria-hidden="true"><span id="m1">T</span><span id="m2">H</span></div>
+    <p class="title r" id="t" style="--dl: 3.3s">Lễ thành hôn</p>
+    <h1 class="names r" style="--dl: 3.8s"><span id="a">Vương Thắng</span><svg class="heart" viewBox="0 0 24 22" aria-label="và"><path fill="currentColor" d="M12 21s-8.5-5.3-10.6-10.2C-.2 6.9 2.4 2 6.9 2c2.3 0 4 1.3 5.1 3 1.1-1.7 2.8-3 5.1-3 4.5 0 7.1 4.9 5.5 8.8C20.5 15.7 12 21 12 21z"/></svg><span id="b">Nguyễn Hằng</span></h1>
+    <p class="date r" id="d" style="--dl: 4.6s">12 . 12 . 2026</p>
+    <p class="quote r" id="q" style="--dl: 5.2s">Từ khoảnh khắc này, mình có nhau.</p>
+  </main>
+
+  <div id="panel" hidden>
+    <h2>Điều chỉnh</h2>
+    <label><span class="row">Mật độ sao <output id="o-density">1.0×</output></span>
+      <input type="range" id="density" min="0.3" max="2" step="0.1" value="1"></label>
+    <label><span class="row">Tốc độ <output id="o-speed">1.0×</output></span>
+      <input type="range" id="speed" min="0" max="3" step="0.1" value="1"></label>
+    <label><span class="row">Sao rơi <output id="o-rain">1.0×</output></span>
+      <input type="range" id="rain" min="0" max="3" step="0.1" value="1"></label>
+    <label><span class="row">Độ gợn sóng <output id="o-wave">1.0×</output></span>
+      <input type="range" id="wave" min="0" max="2.5" step="0.1" value="1"></label>
+    <label><span class="row">Đèn sân khấu <output id="o-spot">1.0×</output></span>
+      <input type="range" id="spot" min="0" max="2" step="0.1" value="1"></label>
+    <p class="keys">H ẩn/hiện · Space tạm dừng · R chạy lại mở đầu · F toàn màn hình</p>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const TAU = Math.PI * 2;
+
+  // ---------- chữ từ URL ----------
+  const qs = new URLSearchParams(location.search);
+  // ?bg: chỉ hiện nền (ẩn chữ, bỏ màn mở đầu). ?bg&cap&loop=L: chạy từng khung theo lệnh để quay video nền trình chiếu lặp
+  // L giây (scripts/led-bg-capture.mjs) — sao rơi / vệt sáng / loé đèn chỉ xuất hiện khi trọn vẹn trong vòng lặp, tránh
+  // đoạn nối (1,5 giây đầu và cuối) để video lặp không lộ bóng mờ.
+  const BG = qs.has("bg");
+  // ?cap: chạy từng khung theo lệnh (quay video nền khi có ?bg; xuất MP4 có chữ từ trình soạn khi không có ?bg)
+  const CAP = qs.has("cap") ? { L: Number(qs.get("loop")) || 20, X: 1.5, t: 0 } : null;
+  const capOk = (dur) => !CAP || (CAP.t >= CAP.X + 0.3 && CAP.t + dur <= CAP.L - 0.3);
+  if (BG) document.body.classList.add("bg");
+  // Trang công khai chỉ hiện chữ mẫu (kèm chữ ký invio.click) — chữ riêng của từng cặp đôi đi qua link /chieu/<mã>.
+  const initial = (s) => (s.trim().split(/\s+/).pop() || "").charAt(0).toUpperCase();
+  const mono = (initial($("a").textContent) + initial($("b").textContent)).slice(0, 2);
+  $("m1").textContent = mono.charAt(0);
+  $("m2").textContent = mono.charAt(1);
+
+  const settings = { density: 1, speed: 1, rain: 1, wave: 1, spot: 1 };
+  // ?dens=: nhân mật độ kim tuyến, ?psz=: nhân cỡ hạt. Số hạt cố định theo cảnh nên khung càng lớn càng thưa — quay video
+  // nền 1080p cần dày & to hơn mới giống lúc xem trong cửa sổ vừa.
+  settings.density = Number(qs.get("dens")) || 1;
+  const PSZ = Number(qs.get("psz")) || 1;
+  const reduceMq = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduced = reduceMq.matches;
+
+  // ---------- cảnh 3D ----------
+  // Máy quay ở gốc nhìn theo +z. Trần sao y = +1, mặt nước y = -1 (ảnh phản chiếu của trần nằm trên mặt nước).
+  // Chiếu: x_màn = x / z * F / tỉ lệ khung, y_màn = y * PLANE / z * F + Y_OFF → trần và ảnh phản chiếu đối xứng qua đường chân trời.
+  // PLANE (độ cao trần / độ sâu mặt nước) lớn → hai dải sao dạt sát lên trên và xuống dưới, chừa rộng khoảng giữa cho chữ.
+  const F = 1.6, Y_OFF = 0.05, Z0 = 1.0, Z1 = 6.6;
+  const PLANE = 2.31;
+  const ZC = 5.36; // chỗ sao rơi chạm nước: chính giữa, dưới khối chữ — cũng là tâm vòng đèn sân khấu
+  const SPOT_RX = 1.8, SPOT_RZ = 0.75;
+  const MAX_RIP = 4;
+
+  const cv = $("gl");
+  let gl = null;
+  try { gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false }); } catch {}
+
+  const COMMON = `const float F=${F.toFixed(3)}, Y_OFF=${Y_OFF.toFixed(3)}, Z0=${Z0.toFixed(3)}, Z1=${Z1.toFixed(3)}, P=${PLANE.toFixed(3)};
+    uniform float t, spot;
+    const float SZ=${ZC.toFixed(3)}, SRX=${SPOT_RX.toFixed(3)}, SRZ=${SPOT_RZ.toFixed(3)};
+    float spotE(float x, float z){ float a = x / SRX, b = (z - SZ) / SRZ; return a * a + b * b; } // < 1: trong vòng đèn
+    uniform vec4 rip[${MAX_RIP}]; // sóng: (x, z, tuổi giây, biên độ) — toạ độ thế giới trên mặt nước
+    // độ cao mặt nước tại (x, z): lăn tăn nhẹ thường trực + các đợt sóng tròn lan từ chỗ sao rơi ra tới mép
+    float wave(float x, float z){
+      // lăn tăn thường trực — tắt khi quay nền trình chiếu (làm cả mặt nước đổi mỗi khung → video rất nặng)
+      float h = ${BG ? "0." : ".006 * sin(z * 7. + x * 1.3 + t * 1.4) + .004 * sin(x * 5. - z * 2. - t * 1.1)"};
+      for (int i = 0; i < ${MAX_RIP}; i++) {
+        vec4 r = rip[i];
+        if (r.w <= 0.) continue;
+        float d = length(vec2(x - r.x, z - r.y));
+        float R = r.z * 1.7;                         // mép sóng lan 1.7 đơn vị / giây
+        float behind = R - d;                        // > 0: đã nằm trong vùng sóng
+        float env = smoothstep(-.12, .3, behind) * exp(-max(behind, 0.) * .5) / (1. + d * .15);
+        h += r.w * sin((d - R) * 8.) * env;          // nhiều ngấn sóng nhấp nhô, chạy dần ra ngoài
+      }
+      return h;
+    }`;
+
+  // Lớp nền: màu đêm, sương ở mép trần và mép nước, ngấn sóng sáng trên mặt nước, khối sáng lúc mở đầu, vệt sao rơi.
+  const STAGE_V = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const STAGE_F = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    ${COMMON}
+    uniform vec2 res; uniform float aspect, orb;
+    uniform vec4 drop[2]; uniform float dropW[2];
+    uniform vec4 beam[5]; uniform float beamW[5];
+    float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    void main(){
+      vec2 n = gl_FragCoord.xy / res * 2. - 1.;
+      float hz = n.y - Y_OFF;
+      vec3 c = vec3(.005, .006, .014) + vec3(.012, .015, .034) * exp(-hz * hz / .12);
+      float yc = (n.y - (F * P / Z1 + Y_OFF)) / .17, yf = (n.y - (-F * P / Z1 + Y_OFF)) / .17;
+      c += vec3(.28, .33, .55) * (exp(-yc * yc) * .11 + exp(-yf * yf) * .085);
+      // quầng sáng dọc hai mép sao sát đường chân trời, đậm nhất ở giữa màn
+      float yc2 = (n.y - (F * P / Z1 + Y_OFF)) / .07, yf2 = (n.y - (-F * P / Z1 + Y_OFF)) / .07, cx = exp(-n.x * n.x / .5);
+      c += vec3(.4, .46, .75) * (exp(-yc2 * yc2) * .07 + exp(-yf2 * yf2) * .055) * (.5 + .5 * cx);
+      if (hz < -.001) {
+        float z = -F * P / hz, x = n.x * aspect * z / F;   // điểm trên mặt nước mà điểm ảnh này nhìn thấy
+        float fade = smoothstep(Z1 + 1., Z1 - 1.5, z);
+        float e = spotE(x, z);                                         // vòng đèn sân khấu trên mặt nước (đúng phối cảnh)
+        c += vec3(.55, .63, 1.) * (exp(-e * 1.5) * .32 + exp(-e * .16) * .06) * spot * smoothstep(Z1 + .3, Z1 - .6, z);
+        c += vec3(.5, .6, 1.) * max(wave(x, z), 0.) * ${BG ? "2.2" : "1.3"} * fade;   // ngấn sóng bắt sáng
+        float fl = 0.;
+        for (int i = 0; i < ${MAX_RIP}; i++) {
+          if (rip[i].w <= 0.) continue;
+          vec2 q = vec2(x - rip[i].x, z - rip[i].y);
+          fl += exp(-dot(q, q) / .03) * exp(-rip[i].z * 4.);         // chớp sáng chỗ sao chạm nước
+        }
+        c += vec3(.6, .7, 1.) * fl * 1.4;
+      }
+      vec2 o = (n - vec2(0., Y_OFF)) * vec2(aspect, 1.);
+      float r2 = dot(o, o);
+      c += vec3(.78, .84, 1.) * (exp(-r2 / .0006) * 1.6 + exp(-r2 / .02) * .35 + exp(-r2 / .15) * .08) * orb; // khối sáng mở đầu
+      for (int i = 0; i < 5; i++) {                    // vệt sáng dọc nối trần với mặt nước
+        vec4 b = beam[i];
+        if (b.w <= 0.) continue;
+        float dx = (n.x - b.x) * res.x * .5, w = beamW[i];
+        float core = exp(-dx * dx / (w * w)), halo = exp(-abs(dx) / (w * 7.));
+        float v = (n.y - b.z) / (b.y - b.z);
+        float env = smoothstep(0., .3, v) * smoothstep(1.05, .78, v) * (.25 + .75 * v);
+        c += vec3(.62, .72, 1.) * (core * .6 + halo * .14) * env * b.w;
+      }
+      for (int i = 0; i < 2; i++) {                    // [0] sao rơi, [1] ảnh của nó dưới nước
+        vec4 d = drop[i];
+        if (d.w <= 0.) continue;
+        float dx = (n.x - d.x) * res.x * .5, dy = (n.y - d.y) * res.y * .5, w = dropW[i];
+        float v = (n.y - d.y) / (d.z - d.y);           // 0 ở đầu sao → 1 ở cuối đuôi
+        float tail = step(0., v) * (1. - smoothstep(0., 1., v));
+        float r = dx * dx + dy * dy;
+        float head = exp(-r / (w * w * 6.)) * 1.3 + exp(-sqrt(r) / (w * 5.)) * .3;
+        c += vec3(.82, .88, 1.) * (exp(-dx * dx / (w * w)) * tail * .9 + head) * d.w;
+      }
+      c += (hash(gl_FragCoord.xy) - .5) / 255.;
+      gl_FragColor = vec4(c, 1.);
+    }`;
+
+  // Sao: a = (x, y, z ban đầu, loại) — loại 1 trần, 2 bụi lơ lửng; b = (pha, tốc độ lấp lánh, ngẫu nhiên).
+  // Vẽ hai lượt: lượt thường (trần + bụi) và lượt phản chiếu (chỉ trần, lật xuống mặt nước, nhấp nhô theo sóng).
+  const PT_V = `
+    ${COMMON}
+    attribute vec4 a; attribute vec3 b;
+    uniform float travel, aspect, px, intro, mirror;
+    varying float vA; varying vec3 vC;
+    void main(){
+      // a.z là vị trí đều u ∈ [0, 1); đổi sang chiều sâu theo hàm mũ < 1 → càng xa (càng gần đường chân trời giữa màn)
+      // sao càng dày. Trôi theo u nên phân bố dày ở giữa luôn giữ nguyên khi sao trôi về phía người xem.
+      bool pool = a.w > 2.5;                           // cụm kim tuyến dưới đèn sân khấu: đứng yên trên mặt nước, a.z là z thật
+      float z = pool ? a.z : Z0 + (Z1 - Z0) * pow(mod(a.z - travel, 1.), .45);
+      float x = a.x, y = a.y;
+      bool dust = a.w > 1.5 && !pool;
+      if (dust) y = mod(a.y + 1. + t * .03 * b.y, 2.) - 1.;
+      float bright = 1., lit = 0.;
+      if (mirror > .5 || pool) {
+        float h = wave(x, z);
+        y = (pool ? y : -y) - h * .35 * ${BG ? "0." : "1."};  // ảnh phản chiếu dập dềnh theo mặt nước (quay nền: chỉ sáng tối — dời cả mặt nước làm video nặng gấp 3)
+        bright = clamp(.85 + h * ${BG ? "13." : "8."}, .15, 2.2);         // sườn sóng hắt sáng / tối; gần sáng bằng trần → mặt nước dày sao
+        lit = exp(-spotE(x, z) * 1.3) * spot;          // sáng rực trong vòng đèn sân khấu
+      }
+      vec2 s = vec2(x / z * F / aspect, y * P / z * F + Y_OFF);
+      // mở đầu: mọi ngôi sao tụ ở giữa màn rồi bung ra chỗ của mình (mỗi ngôi trễ một chút)
+      float p = clamp((intro - .5 - b.z * .9) / 2.6, 0., 1.);
+      float e = 1. - (1. - p) * (1. - p) * (1. - p);
+      vec2 c0 = vec2(0., Y_OFF) + vec2(cos(b.x) / aspect, sin(b.x)) * .015 * b.y;
+      gl_Position = vec4(mix(c0, s, e), 0., 1.);
+      float tw = .5 + .5 * sin(t * b.y * ${BG ? ".4" : "1."} + b.x); tw = tw * tw * tw; // nền trình chiếu: lấp lánh chậm hơn cho video nhẹ;
+      float fade = smoothstep(Z1, Z1 - .45, z) * smoothstep(Z0, Z0 + .5, z);
+      float mid = smoothstep(Z0 + 1., Z1 - .4, z);    // 0 ở gần người xem → 1 sát đường chân trời
+      float sz = (.8 + 1.7 * b.z * b.z) * px * 2.2 / z;
+      if (dust) sz *= 1.3;
+      vA = ((dust ? .3 : .26 + .3 * mid) + .95 * tw + lit * 2.4) * fade * mix(.6, 1.6, mid) * min(1., sz) * bright * mix(.05, 1., e);
+      gl_PointSize = clamp(sz, 1., 5.5 * px);
+      vC = (mirror > .5 || pool) ? mix(vec3(.58, .68, 1.), vec3(.95, .97, 1.), min(1., b.z * .7 + lit * .4)) : mix(vec3(.64, .72, 1.), vec3(1.), b.z * .7);
+    }`;
+  const PT_F = `
+    precision mediump float;
+    varying float vA; varying vec3 vC;
+    void main(){
+      float d = length(gl_PointCoord - .5) * 2.;
+      gl_FragColor = vec4(vC * vA * (1. - smoothstep(.15, 1., d)), 1.);
+    }`;
+
+  let stage = null, pts = null, triBuf, aBuf, bBuf, count = 0, ceilCount = 0;
+  function program(vs, fs) {
+    const sh = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = new Proxy({}, { get: (c, k) => (k in c ? c[k] : (c[k] = gl.getUniformLocation(p, k))) });
+    return { p, u, attr: (n) => gl.getAttribLocation(p, n) };
+  }
+  try {
+    if (gl) {
+      stage = program(STAGE_V, STAGE_F);
+      pts = program(PT_V, PT_F);
+      triBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, triBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      aBuf = gl.createBuffer();
+      bBuf = gl.createBuffer();
+    }
+  } catch (e) {
+    console.warn("Không dựng được WebGL:", e);
+    gl = null;
+  }
+  if (!gl) document.body.classList.add("nogl");
+  cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); gl = null; document.body.classList.add("nogl"); });
+
+  function buildParticles() {
+    if (!gl) return;
+    const k = settings.density;
+    ceilCount = Math.round(75000 * k); // trần dày đặc; nằm đầu bộ đệm để lượt phản chiếu chỉ vẽ phần này
+    const nD = Math.round(1000 * k), nS = Math.round(6000 * k);
+    count = ceilCount + nS + nD;
+    const A = new Float32Array(count * 4), B = new Float32Array(count * 3);
+    let i = 0;
+    const put = (x, y, z, kind) => {
+      A[i * 4] = x; A[i * 4 + 1] = y; A[i * 4 + 2] = z; A[i * 4 + 3] = kind;
+      B[i * 3] = Math.random() * TAU; B[i * 3 + 1] = rand(0.6, 2.8); B[i * 3 + 2] = Math.random();
+      i++;
+    };
+    // chiều ngang: phần lớn rải đều, một phần dồn về giữa → giữa màn dày & sáng hơn hai bên
+    const gx = () => {
+      if (Math.random() < 0.6) return rand(-8, 8);
+      const g = (Math.random() + Math.random() + Math.random() - 1.5) * 2; // xấp xỉ phân bố chuẩn
+      return Math.max(-8, Math.min(8, g * 2.2));
+    };
+    for (let j = 0; j < ceilCount; j++) put(gx(), 1 + rand(-0.07, 0.07), Math.random(), 1);
+    for (let j = 0; j < nS; j++) {
+      const ang = Math.random() * TAU, r = Math.pow(Math.random(), 0.75); // dày ở giữa, thưa dần ra mép vòng đèn
+      put(Math.cos(ang) * r * SPOT_RX * 1.05, -1 + rand(-0.02, 0.02), ZC + Math.sin(ang) * r * SPOT_RZ * 1.05, 3);
+    }
+    for (let j = 0; j < nD; j++) put(rand(-4, 4), rand(-1, 1), Math.random(), 2);
+    gl.bindBuffer(gl.ARRAY_BUFFER, aBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, B, gl.STATIC_DRAW);
+  }
+  buildParticles();
+
+  // ---------- sao rơi chính giữa → sóng lan ra tới mép ----------
+  let drop = null;
+  let dropIn = CAP ? 2 : 4.5; // ngôi đầu tiên rơi ngay sau màn mở đầu
+  const ripples = [];
+  function updateFx(dt) {
+    if (!drop && settings.rain > 0) {
+      dropIn -= dt * settings.rain;
+      // bắt đầu gần như đứng yên rồi rơi nhanh dần theo trọng lực → cảm giác nặng
+      if (dropIn <= 0) { if (capOk(10.2)) drop = { y: 1.15, vy: rand(0.15, 0.3), age: 0 }; dropIn = rand(5, 8); }
+    }
+    if (drop) {
+      drop.age += dt;
+      drop.vy += 5.5 * dt;
+      drop.y -= drop.vy * dt;
+      if (drop.y <= -1) {
+        if (ripples.length >= MAX_RIP) ripples.shift();
+        ripples.push({ age: 0, life: 9 });
+        drop = null;
+        flareAge = 0; // đèn sân khấu loé lên đúng lúc sao chạm nước
+      }
+    }
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      ripples[i].age += dt;
+      if (ripples[i].age >= ripples[i].life) ripples.splice(i, 1);
+    }
+  }
+  const ripData = new Float32Array(MAX_RIP * 4);
+  const dropData = new Float32Array(8), dropWidth = new Float32Array(2);
+  function packFx() {
+    ripData.fill(0);
+    dropData.fill(0);
+    ripples.forEach((r, i) => {
+      const amp = 0.085 * settings.wave * Math.exp(-r.age * 0.2) * Math.min(1, (r.life - r.age) / 1.5);
+      ripData.set([0, ZC, r.age, amp], i * 4);
+    });
+    if (drop) {
+      const tail = Math.min(0.85, 0.06 + drop.vy * 0.13); // đuôi kéo dài theo vận tốc
+      const al = Math.min(1, drop.age / 0.35);
+      const sy = (y) => (y * PLANE / ZC) * F + Y_OFF;
+      dropData.set([0, sy(drop.y), sy(Math.min(drop.y + tail, 1.3)), al], 0);
+      // ảnh dưới nước: đối xứng qua mặt nước y = -1, trồi lên gặp sao đúng lúc chạm nước
+      dropData.set([0, sy(-2 - drop.y), sy(-2 - drop.y - tail), al * 0.4], 4);
+      dropWidth[0] = dropWidth[1] = 1.9 * dpr;
+    }
+  }
+
+  // ---------- vệt sáng dọc ----------
+  const beams = Array.from({ length: 5 }, (_, i) => ({ xn: 0, bz: 4, age: 0, life: 1, wait: 3 + i * 1.3 + rand(0, 1.5) }));
+  function spawnBeam(b) {
+    b.xn = (Math.random() < 0.5 ? -1 : 1) * rand(0.14, 0.95); // chừa khoảng giữa cho chữ
+    b.bz = rand(3, 6.2);
+    b.age = 0;
+    b.life = rand(4, 8);
+  }
+  function updateBeams(dt) {
+    for (const b of beams) {
+      if (b.wait > 0) {
+        b.wait -= dt;
+        if (b.wait <= 0) { spawnBeam(b); if (!capOk(b.life)) b.wait = 0.5; }
+        continue;
+      }
+      b.age += dt;
+      if (b.age >= b.life) b.wait = rand(1, 5);
+    }
+  }
+  if (reduced) for (const b of beams.slice(0, 2)) { spawnBeam(b); b.wait = 0; b.age = b.life / 2; }
+  const beamData = new Float32Array(20), beamWidth = new Float32Array(5);
+  function packBeams() {
+    beams.forEach((b, i) => {
+      const k = b.age / b.life;
+      const alpha = b.wait > 0 ? 0 : Math.pow(Math.sin(Math.PI * k), 1.5) * (0.85 + 0.15 * Math.sin(b.age * 6 + i));
+      beamData.set([b.xn, F * PLANE / b.bz + Y_OFF, -F * PLANE / b.bz + Y_OFF, alpha], i * 4);
+      beamWidth[i] = 1.4 * dpr * (4 / b.bz);
+    });
+  }
+
+  // ---------- đèn sân khấu: hiện lên sau màn mở đầu, thở nhẹ, loé khi sao chạm nước ----------
+  let flareAge = -1;
+  function spotLevel() {
+    const intro = Math.min(1, Math.max(0, (introT - 2) / 3));
+    const breathe = 0.88 + 0.12 * Math.sin((time * TAU) / 7);
+    const flare = flareAge >= 0 ? 0.8 * Math.exp(-Math.pow((flareAge - 0.25) / 0.45, 2)) : 0;
+    return settings.spot * intro * (breathe + flare);
+  }
+
+  // ---------- vẽ ----------
+  let W = 0, H = 0, dpr = 1;
+  let time = 0, travel = 0, introT = reduced || BG ? 99 : 0;
+
+  function orbLevel() {
+    // khối sáng: hiện lên, giữ một nhịp, rồi tan khi sao bung ra
+    const k = introT;
+    return Math.min(1, k / 0.5) * (1 - Math.min(1, Math.max(0, (k - 0.9) / 1.9)));
+  }
+
+  function draw() {
+    if (!gl) return;
+    const aspect = W / H;
+    packFx();
+    packBeams();
+    const spot = spotLevel();
+    gl.viewport(0, 0, cv.width, cv.height);
+
+    gl.disable(gl.BLEND);
+    gl.useProgram(stage.p);
+    gl.uniform2f(stage.u.res, cv.width, cv.height);
+    gl.uniform1f(stage.u.aspect, aspect);
+    gl.uniform1f(stage.u.t, time);
+    gl.uniform1f(stage.u.orb, orbLevel());
+    gl.uniform4fv(stage.u["rip[0]"], ripData);
+    gl.uniform4fv(stage.u["drop[0]"], dropData);
+    gl.uniform1fv(stage.u["dropW[0]"], dropWidth);
+    gl.uniform4fv(stage.u["beam[0]"], beamData);
+    gl.uniform1fv(stage.u["beamW[0]"], beamWidth);
+    gl.uniform1f(stage.u.spot, spot);
+    const sp = stage.attr("p");
+    gl.bindBuffer(gl.ARRAY_BUFFER, triBuf);
+    gl.enableVertexAttribArray(sp);
+    gl.vertexAttribPointer(sp, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disableVertexAttribArray(sp);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(pts.p);
+    gl.uniform1f(pts.u.t, time);
+    gl.uniform1f(pts.u.travel, travel);
+    gl.uniform1f(pts.u.aspect, aspect);
+    gl.uniform1f(pts.u.px, dpr * PSZ);
+    gl.uniform1f(pts.u.intro, introT);
+    gl.uniform4fv(pts.u["rip[0]"], ripData);
+    gl.uniform1f(pts.u.spot, spot);
+    const la = pts.attr("a"), lb = pts.attr("b");
+    gl.bindBuffer(gl.ARRAY_BUFFER, aBuf);
+    gl.enableVertexAttribArray(la);
+    gl.vertexAttribPointer(la, 4, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bBuf);
+    gl.enableVertexAttribArray(lb);
+    gl.vertexAttribPointer(lb, 3, gl.FLOAT, false, 0, 0);
+    gl.uniform1f(pts.u.mirror, 0);
+    gl.drawArrays(gl.POINTS, 0, count);     // trần + bụi
+    gl.uniform1f(pts.u.mirror, 1);
+    gl.drawArrays(gl.POINTS, 0, ceilCount); // ảnh phản chiếu trên mặt nước
+    gl.disableVertexAttribArray(la);
+    gl.disableVertexAttribArray(lb);
+  }
+
+  function update(realDt) {
+    introT += realDt; // màn mở đầu chạy theo thời gian thật, không theo thanh tốc độ
+    const dt = realDt * settings.speed;
+    time += dt;
+    // nền trình chiếu: kim tuyến đứng yên (chỉ lấp lánh) — cả cánh đồng trôi lệch từng chút mỗi khung làm video nặng gấp nhiều lần
+    if (!BG) travel = (travel + dt * 0.016) % 1;
+    updateBeams(dt);
+    if (flareAge >= 0) { flareAge += dt; if (flareAge > 2) flareAge = -1; }
+    if (introT > 3) updateFx(dt);
+  }
+
+  // ---------- vòng lặp theo thời gian thực ----------
+  let running = false, paused = false, raf = 0, last = 0;
+  function tick(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    update(dt);
+    draw();
+    raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (running || paused || reduced || !gl) return;
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  function halt() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  function resize() {
+    dpr = Number(qs.get("dpr")) || Math.min(window.devicePixelRatio || 1, 1.5); // ?dpr: xuất MP4 đúng số điểm ảnh
+    W = innerWidth;
+    H = innerHeight;
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    if (!running) draw();
+  }
+  new ResizeObserver(resize).observe(document.documentElement);
+  resize();
+
+  reduceMq.addEventListener("change", (e) => {
+    reduced = e.matches;
+    if (reduced) { halt(); introT = 99; drop = null; ripples.length = 0; draw(); } else play();
+  });
+
+  // ---------- điều khiển ----------
+  const toastEl = $("toast");
+  let toastTimer;
+  function toast(msg, ms = 1800) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms);
+  }
+  for (const key of ["density", "speed", "rain", "wave", "spot"]) {
+    const input = $(key), out = $("o-" + key);
+    input.addEventListener("input", () => {
+      settings[key] = parseFloat(input.value);
+      out.textContent = settings[key].toFixed(1) + "×";
+      if (key === "density") buildParticles();
+      if (!running) draw();
+    });
+  }
+  function togglePause() {
+    if (reduced) return;
+    paused = !paused;
+    if (paused) { halt(); toast("Đã tạm dừng · Space để chạy tiếp"); } else { play(); toast("Tiếp tục"); }
+  }
+  function replayIntro() {
+    if (reduced) return;
+    introT = 0;
+    drop = null;
+    ripples.length = 0;
+    dropIn = 4.5;
+    flareAge = -1;
+    for (const el of document.querySelectorAll(".r")) { // chạy lại hiệu ứng hiện chữ
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    }
+    if (paused) togglePause();
+  }
+  function toggleFullscreen() {
+    const el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) Promise.resolve(req.call(el)).catch(() => {});
+    }
+  }
+  addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.code) {
+      case "KeyH": $("panel").hidden = !$("panel").hidden; break;
+      case "Space": e.preventDefault(); togglePause(); break;
+      case "KeyR": replayIntro(); break;
+      case "KeyF": toggleFullscreen(); break;
+    }
+  });
+  addEventListener("dblclick", toggleFullscreen);
+
+  let idleTimer;
+  const wake = () => {
+    document.body.classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => document.body.classList.add("idle"), 2500);
+  };
+  addEventListener("mousemove", wake);
+  wake();
+
+  // ?embed: nhúng trong trang giới thiệu /man-hinh-led — không hiện dòng nhắc phím; nhận chữ mới (gõ tới đâu đổi tới đó,
+  // không tải lại) và lệnh dừng / chạy khi khung xem trước ra khỏi / vào lại màn hình.
+  const EMBED = qs.has("embed");
+  addEventListener("message", (e) => {
+    const m = e.data;
+    if (e.origin !== location.origin || !m || typeof m !== "object") return;
+    if (m.type === "led-text") {
+      for (const [k, id] of [["a", "a"], ["b", "b"], ["ngay", "d"], ["cau", "q"], ["tieude", "t"]]) {
+        const el = $(id);
+        if (el && typeof m[k] === "string") el.textContent = m[k];
+      }
+      if ($("m1") && $("a") && $("b")) {
+        const mono = (m.mono || initial($("a").textContent) + initial($("b").textContent)).slice(0, 2);
+        $("m1").textContent = mono.charAt(0);
+        $("m2").textContent = mono.charAt(1);
+      }
+    } else if (m.type === "led-run") {
+      if (m.on) play();
+      else halt();
+    }
+  });
+
+  // cổng cho led-config.js (cấu hình lưu trong tài khoản: chữ, hiệu ứng, cỡ chữ…)
+  window.__ledApi = { cap: Boolean(CAP), settings, rebuild: buildParticles, redraw: () => { if (!running) draw(); }, pause: (v) => { if (CAP) return; paused = v; if (v) halt(); else play(); } };
+
+  if (CAP) {
+    window.__cap = {
+      step(dt) {
+        CAP.t += dt;
+        update(dt);
+        draw();
+        return new Promise((r) => requestAnimationFrame(() => r(!!gl)));
+      },
+      /** vẽ ngay trong lượt này (xuất MP4: đọc canvas liền sau đó, không chờ khung hình) */
+      stepSync(dt) {
+        CAP.t += dt;
+        update(dt);
+        draw();
+        return !!gl;
+      },
+    };
+  } else {
+    if (!BG && !EMBED) setTimeout(() => toast("H điều chỉnh · Space tạm dừng · R chạy lại · F toàn màn hình", 3500), 5500);
+    play();
+  }
+})();
+</script>
+<script src="/led/led-config.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"35c4bc6af8484db691519ec052703b98","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

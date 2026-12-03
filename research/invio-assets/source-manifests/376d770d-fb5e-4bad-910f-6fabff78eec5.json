@@ -1,0 +1,63 @@
+{
+  "assets": [
+    {
+      "contentType": "text/css",
+      "id": "b5689d9a27c9f9e0",
+      "kind": "stylesheet",
+      "name": "css2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/376d770d-fb5e-4bad-910f-6fabff78eec5/b5689d9a27c9f9e0",
+      "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap"
+    }
+  ],
+  "failures": [
+    {
+      "contentType": null,
+      "id": "7599a8d0153926fa",
+      "name": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-h9M8A_6pUKz9ugk.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-h9M8A_6pUKz9ugk.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "414dc47917d217a6",
+      "name": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-htM8A_6pUKz9ugk.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-htM8A_6pUKz9ugk.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "491a24073254f872",
+      "name": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8A_6pUKz9.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8A_6pUKz9.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "3ed39130134b7f51",
+      "name": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "c7a56ce14b29e382",
+      "name": "RWmMoKWR9v4ksMfaWd_JN9XKiaQoDmlrMlY.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XKiaQoDmlrMlY.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "3689ea317fde3be9",
+      "name": "RWmMoKWR9v4ksMfaWd_JN9XLiaQoDmlrMlY.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XLiaQoDmlrMlY.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "472a26d7e78e62cd",
+      "name": "RWmMoKWR9v4ksMfaWd_JN9XFiaQoDmlr.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XFiaQoDmlr.woff2"
+    }
+  ]
+}

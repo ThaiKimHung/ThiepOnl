@@ -1,0 +1,33 @@
+# Search ignore for AI tools / ripgrep (does not affect git or builds).
+# Files here can still be opened directly by path.
+
+# Build output & caches
+build/
+.dart_tool/
+.fvm/
+.gradle/
+android/app/.cxx/
+DerivedData/
+.expo/
+coverage/
+ios/build/
+
+# Dependencies
+node_modules/
+Pods/
+ios/Pods/
+
+# Generated code
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+*.gr.dart
+*.config.dart
+lib/generated/
+
+# Lockfiles
+pubspec.lock
+Podfile.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

@@ -1,0 +1,37 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "b14d07b99db4d67c",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/29668c78-a91a-4ca8-bb2b-1be55542740c/b14d07b99db4d67c.webp",
+      "url": "https://invio.click/tpl/kem-sua/demo/bia.webp?v=886a4f70"
+    },
+    {
+      "contentType": "text/css",
+      "id": "4f28eb95b1769928",
+      "kind": "stylesheet",
+      "name": "eaeee3eac1674838.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/29668c78-a91a-4ca8-bb2b-1be55542740c/4f28eb95b1769928.css",
+      "url": "https://invio.click/_next/static/css/eaeee3eac1674838.css"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "ba417f900353e21e",
+      "kind": "image",
+      "name": "chu-re.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/29668c78-a91a-4ca8-bb2b-1be55542740c/ba417f900353e21e.webp",
+      "url": "https://invio.click/tpl/kem-sua/demo/chu-re.webp?v=975a8214"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "3f29da63d4135302",
+      "kind": "image",
+      "name": "co-dau.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/29668c78-a91a-4ca8-bb2b-1be55542740c/3f29da63d4135302.webp",
+      "url": "https://invio.click/tpl/kem-sua/demo/co-dau.webp?v=1aa105b2"
+    }
+  ],
+  "failures": []
+}

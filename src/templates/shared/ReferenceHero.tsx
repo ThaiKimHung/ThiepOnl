@@ -1,0 +1,301 @@
+import { cloneElement, createElement, isValidElement, useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { listAssets } from '../../assets/registry';
+import { useCard } from '../../card/ctx';
+import { dotDate } from '../../lib/date';
+import {referenceStyle} from '../style';
+import { bindText, sourceView, weddingView, type SourceData } from '../bind';
+import generated from '../generated/heroes.json';
+import '../generated/heroes.css';
+import './reference.css';
+
+/** Nút DOM nguồn đã làm sạch. `#raw`: chữ đã gắn dữ liệu, dựng nguyên văn (không thay chữ mẫu nữa). */
+export type RefNode = { t: string; a: Record<string, string>; c: (RefNode | string)[] };
+export type LayoutKind = 'gate' | 'hero' | 'section' | 'extra';
+type LayoutEntry = { k: LayoutKind; node?: RefNode };
+export type RefTemplate = {
+  rootClass: string; rootStyle?: string; layout?: LayoutEntry[]; hero: RefNode; heroOpen?: RefNode | null; gateOpen?: RefNode | null; gate: RefNode | null;
+  sectionClasses: Record<string, string>; preview?: Record<string, string>; revealPairs?: [string, string][];
+};
+export const templates = generated as unknown as Record<string, RefTemplate>;
+export const hasReferenceHero = (id: string) => !!templates[id];
+export const referenceRootClass = (id: string) => templates[id]?.rootClass || '';
+/** Biến CSS inline của tpl-root nguồn (đã đổi URL sang file cục bộ khi sinh). */
+export const referenceRootStyle = (id: string): CSSProperties => {
+  const style: Record<string, string> = {};
+  for (const decl of (templates[id]?.rootStyle || '').split(/;(?![^(]*\))/)) {
+    const i = decl.indexOf(':');
+    if (i > 0) style[decl.slice(0, i).trim()] = decl.slice(i + 1).trim();
+  }
+  return style as CSSProperties;
+};
+export const referenceSectionClass = (id: string, section: string) => templates[id]?.sectionClasses[section] || '';
+export const hasReferenceGate = (id: string) => !!templates[id]?.gate;
+/** Bìa có nút mở nằm ngay trong bìa ([data-opener]); sau khi bấm dựng trạng thái đã mở của nguồn. */
+export const hasHeroOpener = (id: string) => !!templates[id]?.heroOpen;
+/** Màn mở không bị gỡ sau khi mở (vd vintage-1: màn mở là bìa) — dựng trạng thái đã mở quan sát từ nguồn. */
+export const hasGateOpen = (id: string) => !!templates[id]?.gateOpen;
+/** Cặp [lớp phần tử, lớp trạng thái] mà runtime nguồn thêm khi phần tử cuộn tới. */
+export const referenceRevealPairs = (id: string) => templates[id]?.revealPairs || [];
+/** Thứ tự phần tử cấp đầu dưới tpl-root của nguồn: màn mở, bìa, từng phần nội dung, phần trang trí xen giữa. */
+export function referenceLayout(id: string): { k: LayoutKind; index: number; dock: boolean; node?: RefNode }[] {
+  const layout = templates[id]?.layout || [{ k: 'hero' as const }];
+  return layout.map((l, index) => ({ k: l.k, index, node: l.node, dock: l.k === 'extra' && /(^|\s)dk(\s|$)/.test(l.node?.a.class || '') }));
+}
+/** Tập vai trò (rsvp, wishes, gift…) có trong phần nội dung nguồn. */
+export function referenceRoles(id: string): Set<string> {
+  const roles = new Set<string>();
+  const text = (n: RefNode | string): string => (typeof n === 'string' ? n : n.c.map(text).join(' '));
+  const visit = (n: RefNode | string) => {
+    if (typeof n === 'string') return;
+    if (n.a['data-ref-role']) roles.add(n.a['data-ref-role']);
+    // Nút mở bảng trượt của nguồn (vd "Xác nhận tham dự" aria-haspopup=dialog) cũng là chỗ khách RSVP/chúc/mừng.
+    if (n.t === 'button' || n.a['data-src-tag'] === 'button') {
+      const label = `${n.a['aria-label'] || ''} ${text(n)}`.toLowerCase();
+      if (/xác nhận tham dự|^\s*xác nhận\s*$|^\s*rsvp\s*$/.test(label)) roles.add('rsvp');
+      if (/viết lời chúc|gửi lời chúc/.test(label) || /(^|\s)lx-write(\s|$)/.test(n.a.class || '')) roles.add('wishes');
+      if (/mừng cưới|hộp quà|gửi quà/.test(label)) roles.add('gift');
+    }
+    n.c.forEach(visit);
+  };
+  for (const l of templates[id]?.layout || []) if (l.k === 'section' && l.node) visit(l.node);
+  return roles;
+}
+
+const textCount = (node: RefNode | string): number => typeof node === 'string' ? (node.trim() ? 1 : 0) : node.c.reduce((n, c) => n + textCount(c), 0);
+// Ảnh thay thế (bốn file 404 ở nguồn) không được dựng: trang nguồn thật cũng không hiển thị gì ở đó.
+const assetByPath = new Map(listAssets().filter(a => !a.replacementFor).map(a => { try { return [new URL(a.sourceUrl).pathname, a.localUrl] as const; } catch { return ['', ''] as const; } }));
+const tagAllow = new Set(('div section header footer main article aside nav span p h1 h2 h3 h4 h5 h6 small b strong em i u s q sup sub mark time label ul ol li dl dt dd blockquote cite figure figcaption img br hr a ' +
+  'form input textarea select option button fieldset legend ' +
+  'svg path circle ellipse rect line polyline polygon g defs symbol use clippath mask pattern lineargradient radialgradient stop text tspan textpath filter fedropshadow fegaussianblur feoffset feflood fecomposite feblend femerge femergenode fecolormatrix').split(' '));
+const VOID_TAGS = new Set(['img', 'br', 'hr', 'input']);
+// HTMLParser hạ chữ thường; SVG phân biệt hoa thường nên phải trả lại đúng tên.
+const tagNames: Record<string, string> = { clippath: 'clipPath', lineargradient: 'linearGradient', radialgradient: 'radialGradient', textpath: 'textPath', fedropshadow: 'feDropShadow', fegaussianblur: 'feGaussianBlur', feoffset: 'feOffset', feflood: 'feFlood', fecomposite: 'feComposite', feblend: 'feBlend', femerge: 'feMerge', femergenode: 'feMergeNode', fecolormatrix: 'feColorMatrix' };
+const attributeNames: Record<string, string> = { class: 'className', viewbox: 'viewBox', preserveaspectratio: 'preserveAspectRatio', pathlength: 'pathLength', patternunits: 'patternUnits', patterntransform: 'patternTransform', patterncontentunits: 'patternContentUnits', gradientunits: 'gradientUnits', gradienttransform: 'gradientTransform', spreadmethod: 'spreadMethod', stddeviation: 'stdDeviation', startoffset: 'startOffset', textlength: 'textLength', lengthadjust: 'lengthAdjust', maskunits: 'maskUnits', clippathunits: 'clipPathUnits', maxlength: 'maxLength', tabindex: 'tabIndex', inputmode: 'inputMode', autocomplete: 'autoComplete', novalidate: 'noValidate', readonly: 'readOnly', enterkeyhint: 'enterKeyHint', for: 'htmlFor' };
+const reactAttr = (name: string) => attributeNames[name] || (name.startsWith('aria-') || name.startsWith('data-') ? name : name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()));
+
+/** Trạng thái truyền xuống khi dựng cây nguồn. */
+export interface RenderState {
+  parentClass: string;
+  slot: string;
+  dateParts?: { index: number };
+  /** Ngày (YYYY-MM-DD) cho chữ ngày tháng trong nhánh này; mặc định ngày cưới chính. */
+  dateISO?: string;
+  /** Chữ liền trước trong cùng phần tử cha ("Tháng" + "12" → tháng). */
+  prev?: string;
+  /** Dựng phần nội dung: bật các quy tắc riêng của section. */
+  section?: boolean;
+  /** Móc cho phần tử đặc biệt (form, đếm ngược, quà…); trả undefined để dựng mặc định. */
+  hook?: (node: RefNode, key: string, st: RenderState) => ReactNode | undefined;
+  /** Móc cho chữ (vd số đếm ngược); trả undefined để dùng quy tắc thay chữ mẫu. */
+  text?: (value: string, st: RenderState) => string | undefined;
+  /** Dữ liệu riêng của móc (form, tab quà, vai trò section…). */
+  scope?: Record<string, unknown>;
+  /** Đang dựng trạng thái trước khi mở thiệp (màn mở, hoặc bìa có nút mở chưa bấm). */
+  gate?: boolean;
+  /** Bên trong nút nhạc nguồn (.lx-music). */
+  music?: boolean;
+  /** Vị trí ảnh của nhánh này theo data-edit-photo nguồn: cover, album.N, groom, bride. */
+  photo?: string;
+}
+
+// Nguồn đặt --k = min(1, chiều cao bìa / chiều cao "màn" thiết kế) bằng ResizeObserver (nhung-hy, o-liu).
+const fitObservers = new WeakMap<HTMLElement, ResizeObserver>();
+const fitScale = (el: HTMLElement | null) => {
+  if (!el || fitObservers.has(el) || typeof ResizeObserver === 'undefined') return;
+  const screen = Array.from(el.children).find(c => /(^|\s)style_screen__/.test(String(c.className))) as HTMLElement | undefined;
+  if (!screen) return;
+  const update = () => { const h = screen.offsetHeight; if (h) el.style.setProperty('--k', String(Math.min(1, el.clientHeight / h))); };
+  const ro = new ResizeObserver(update); ro.observe(el); fitObservers.set(el, ro); update();
+};
+
+/** Nút và biểu tượng lấy từ DOM nguồn; vòng tròn theo tỷ lệ chiều dài đã cuộn. */
+function DockTop({ node, render, st }: { node: RefNode; render: (node: RefNode | string, key: string, st: RenderState) => ReactNode; st: RenderState }) {
+  const button = useRef<HTMLButtonElement>(null);
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const el = button.current;
+    if (!el) return;
+    const scroller = (el.closest('.ref-shell') || el.closest('.card-scroll')) as HTMLElement | null;
+    const target = scroller || window;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const top = scroller ? scroller.scrollTop : window.scrollY;
+      const max = scroller ? scroller.scrollHeight - scroller.clientHeight : document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, top / max) : 0);
+    };
+    const scroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    target.addEventListener('scroll', scroll, { passive: true });
+    return () => { target.removeEventListener('scroll', scroll); cancelAnimationFrame(frame); };
+  }, []);
+  const ring = node.c[0];
+  const adjusted = typeof ring === 'object' ? { ...ring, c: ring.c.map((c, i) => typeof c === 'object' && i === 1 ? { ...c, a: { ...c.a, 'stroke-dashoffset': String(2 * Math.PI * 26 * (1 - progress)) } } : c) } : ring;
+  const scrollTop = () => {
+    const scroller = button.current?.closest('.ref-shell') || button.current?.closest('.card-scroll');
+    (scroller || window).scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  return <button ref={button} type="button" className={`dk-btn dk-top${progress > .06 ? ' show' : ''}`} aria-label="Lên đầu thiệp" tabIndex={progress > .06 ? 0 : -1} onClick={scrollTop}>
+    {render(adjusted, 'dock-ring', st)}{node.c.slice(1).map((child, i) => render(child, `dock-icon-${i}`, st))}
+  </button>;
+}
+
+const dateCache = new Map<string, { day: string; month: string; year: string; weekday: string }>();
+function dateBits(iso: string) {
+  let v = dateCache.get(iso);
+  if (!v) {
+    const date = iso ? new Date(`${iso}T12:00:00`) : null;
+    const ok = !!date && !isNaN(date.getTime());
+    v = ok ? { day: String(date!.getDate()).padStart(2, '0'), month: String(date!.getMonth() + 1).padStart(2, '0'), year: String(date!.getFullYear()), weekday: date!.toLocaleDateString('vi-VN', { weekday: 'long' }) } : { day: '', month: '', year: '', weekday: '' };
+    dateCache.set(iso, v);
+  }
+  return v;
+}
+
+/** Bộ dựng cây DOM nguồn gắn dữ liệu thiệp; dùng chung cho bìa, màn mở và các phần nội dung. */
+export function useReferenceRenderer(playing = false, musicHint = false, templateId = '') {
+  const { w, guest } = useCard();
+  const names = w.brideFirst ? { groom: w.bride.name || '', bride: w.groom.name || '' } : { groom: w.groom.name || '', bride: w.bride.name || '' };
+  // Tên Việt: chữ lồng lấy chữ cái của tên gọi (từ cuối), "Văn Hoàng" → H.
+  const lastInitial = (name: string) => name.trim().split(/\s+/).pop()?.charAt(0) || '';
+  const lastWord = (name: string) => name.trim().split(/\s+/).pop() || '';
+  const sourceData = (templates[templateId] as (RefTemplate & { data?: SourceData }) | undefined)?.data;
+  const srcView = sourceData ? sourceView(sourceData) : null;
+  const { mode } = useCard();
+  const userView = weddingView(w, names, mode !== 'live');
+  const given = (v: string) => (mode === 'live' ? v : lastWord(v));
+  const initials = `${lastInitial(names.groom)}${lastInitial(names.bride)}`;
+  // Ảnh demo của nguồn → ảnh tương ứng của thiệp (bìa, album, ảnh hai bên); bản xem mẫu có thêm ảnh chung của nguồn.
+  const demoImages = (w as typeof w & { demoImages?: Record<string, string> }).demoImages || {};
+  const demoImage = (file: string, slot = '') => {
+    // Bản xem mẫu: đúng ảnh nguồn của vị trí đó.
+    if (demoImages[file]) return demoImages[file];
+    // Thiệp thật: theo vị trí ảnh nguồn đánh dấu.
+    if (slot === 'cover') return w.cover;
+    const albumSlot = slot.match(/^album\.(\d+)$/);
+    if (albumSlot) return w.gallery.length ? w.gallery[Number(albumSlot[1]) % w.gallery.length] : w.cover;
+    if (slot === 'groom') return w.groom.photo || w.cover;
+    if (slot === 'bride') return w.bride.photo || w.cover;
+    if (file === 'bia.webp') return w.cover;
+    const album = file.match(/^album-0?(\d+)\.webp$/);
+    if (album) return w.gallery[Number(album[1]) - 1] || w.cover;
+    if (file === 'shared/chong.webp') return demoImages[file] || w.groom.photo || w.cover;
+    if (file === 'shared/vo.webp') return demoImages[file] || w.bride.photo || w.cover;
+    return demoImages[file] || w.cover || w.gallery[0] || '';
+  };
+  const replaceText = (value: string, st: RenderState) => {
+    const { parentClass, slot, dateParts } = st;
+    const { day, month, year, weekday } = dateBits(st.dateISO || w.mainDate);
+    const trimmed = value.trim();
+    if (!trimmed) return value;
+    if (/invio/i.test(trimmed)) return '';
+    // Gắn theo cách trình bày của nguồn (bind.ts): "Văn Hoàng" → tên ngắn, "Hoàng" → tên gọi, "SÁNG" → buổi…
+    if (slot && srcView) { const bound = bindText(slot, value, srcView, userView); if (bound !== undefined) return bound; }
+    if (slot === 'groom.shortName') return names.groom;
+    if (slot === 'bride.shortName') return names.bride;
+    const eventSlot=slot.match(/^ev:e(\d+)\.(title|time|venue|address)$/);
+    if(eventSlot){const event=w.events[Number(eventSlot[1])-1]||w.events[w.events.length-1];return event?.[eventSlot[2] as 'title'|'time'|'venue'|'address']||'';}
+    if (trimmed === 'Anh Minh') return guest?.name || '';
+    // Chữ không gắn khoá: dữ liệu demo nguồn là "Văn Hoàng"/"Thị Lan"; dạng một từ là tên gọi (từ cuối).
+    if (trimmed === 'Văn Hoàng') return names.groom;
+    if (trimmed === 'Hoàng') return given(names.groom);
+    if (trimmed === 'Thị Lan') return names.bride;
+    if (trimmed === 'Lan') return given(names.bride);
+    if (trimmed === 'Hoàng & Lan') return `${given(names.groom)} & ${given(names.bride)}`;
+    if (trimmed === 'Văn Hoàng & Thị Lan') return `${names.groom} & ${names.bride}`;
+    if (trimmed === 'HL') return initials;
+    if (trimmed === 'H') return initials[0] || '';
+    if (trimmed === 'L') return initials[1] || '';
+    if (/như sen nở giữa đầm/i.test(trimmed)) return w.quote;
+    if (/Tức ngày 4 tháng 11/i.test(trimmed)) return '';
+    if (/Trung tâm tiệc cưới|Hà Nội/i.test(trimmed)) return value.replace(/Trung tâm tiệc cưới|Hà Nội/gi, w.events[0]?.venue || '');
+    if (trimmed === '18:00') return w.mainTime || '';
+    if (/^thứ bảy$/i.test(trimmed)) return trimmed === trimmed.toUpperCase() ? weekday.toUpperCase() : weekday;
+    if (trimmed === '2026') return year;
+    if (trimmed === '26') return year.slice(-2);
+    if (trimmed === '12' && st.section && st.prev && /^tháng$/i.test(st.prev)) { if (dateParts) dateParts.index++; return month; }
+    if (trimmed === '12') return dateParts ? (++dateParts.index === 1 ? day : month) : /month|thang/i.test(parentClass) ? month : day;
+    if (/12\s*[.·—/-]\s*12|12 tháng 12|2026|18:00|thứ bảy/i.test(trimmed)) {
+      const text = value.replace(/Thứ Bảy/gi, (m: string) => (m === m.toUpperCase() ? weekday.toUpperCase() : weekday)).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)2026/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year}`).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)26/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year.slice(2)}`).replace(/12(\s*[·—/-]\s*)12/g, (_, a: string) => `${day}${a}${month}`).replace(/ngày 12 tháng 12 năm 2026/g, `ngày ${day} tháng ${month} năm ${year}`).replace(/12 tháng 12/g, `${day} tháng ${month}`).replace(/2026\.\s*12\.\s*12 SAT/g, dotDate(st.dateISO || w.mainDate, '.')).replace(/2026/g, year).replace(/18:00/g, w.mainTime || '');
+      return text;
+    }
+    return value;
+  };
+  /** Thuộc tính React từ thuộc tính nguồn; trả null khi ảnh không có bản cục bộ (không dựng phần tử). */
+  const propsOf = (node: RefNode, key: string, photo = ''): Record<string, unknown> | null => {
+    const slot = node.a['data-edit-photo'] || photo;
+    const props: Record<string, unknown> = { key };
+    for (const [name, value] of Object.entries(node.a)) {
+      if (name === 'src') {
+        if (/^(\/uploads\/|\/reference\/|data:|blob:)/.test(value)) { props.src = value; continue; }
+        let pathname = ''; try { pathname = new URL(value, 'https://invio.click').pathname; } catch { /* ignore invalid path */ }
+        props.src = pathname.includes('/demo/') ? demoImage(pathname.replace(/.*\/demo\//, ''), slot) : assetByPath.get(pathname) || '';
+        if (!props.src) return null;
+      } else if (name === 'style') {
+        props.style=referenceStyle(value,url=>{
+          let path='';try{path=new URL(url,'https://invio.click').pathname;}catch{return undefined;}
+          return path.includes('/demo/')?demoImage(path.replace(/.*\/demo\//,''),slot):assetByPath.get(path);
+        }) as CSSProperties;
+      } else if (name === 'hidden') props.hidden = true;
+      else if (name === 'href') { if (/^(#|https:\/\/)/.test(value)) props.href = value; }
+      else if (name === 'checked' || name === 'selected' || name === 'value') continue; // form do móc quản lý
+      else if (name !== 'xmlns') props[reactAttr(name)] = value;
+    }
+    return props;
+  };
+  const render = (node: RefNode | string, key: string, st: RenderState): ReactNode => {
+    if (typeof node === 'string') return st.text?.(node, st) ?? replaceText(node, st);
+    if (node.t === '#raw') return node.c.join('');
+    if (st.hook) { const hooked = st.hook(node, key, st); if (hooked !== undefined) return hooked; }
+    if (!tagAllow.has(node.t)) return null;
+    const props = propsOf(node, key, st.photo);
+    if (!props) return null;
+    const cls = node.a.class || '';
+    if (/(^|\s)dk-top(\s|$)/.test(cls)) return <DockTop key={key} node={node} render={render} st={st} />;
+    if (/(^|\s)dk-music(\s|$)/.test(cls)) {
+      Object.assign(props, { className: `${cls} ${playing ? 'on' : ''}`, role: 'button', tabIndex: 0, 'aria-pressed': playing, 'aria-label': playing ? 'Tắt nhạc' : 'Bật nhạc' });
+    }
+    if (playing && /(^|\s)dk-slash(\s|$)/.test(cls)) return null;
+    const isLx = /(^|\s)lx-music(\s|$)/.test(cls);
+    if (isLx) Object.assign(props, { className: `${cls} ${playing ? 'on' : ''}`.trim(), 'aria-pressed': playing, 'aria-label': playing ? 'Tắt nhạc' : 'Bật nhạc' });
+    // Icon nhạc nguồn bỏ nét gạch chéo khi đang phát.
+    if (playing && st.music && node.t === 'path' && node.a.d === 'M3 3l18 18') return null;
+    if (node.t === 'button') {
+      if (!props.type) props.type = 'button';
+      // Nút trang trí ở bìa/màn mở: cả màn mở đã là nút nên bỏ khỏi thứ tự Tab (trừ nút nhạc).
+      if (node.a['data-opener'] !== undefined) Object.assign(props, { 'aria-label': 'Mở thiệp' });
+      else if (!st.section && !isLx && !/(^|\s)dk-/.test(cls)) props.tabIndex = -1;
+    }
+    // data-on="0" của nguồn chỉ giữ khi thiệp còn đóng; sau khi mở nguồn chuyển thành "1".
+    if (props['data-on'] !== undefined && !st.gate) props['data-on'] = '1';
+    if (props.style && typeof props.style === 'object' && '--k' in (props.style as Record<string, unknown>)) props.ref = fitScale;
+    // Slot tên chỉ áp khi phần tử có đúng một đoạn chữ; phần tử bọc "Hoàng & Lan" thay theo từng đoạn.
+    const ownSlot = node.a['data-edit'] && textCount(node) === 1 ? node.a['data-edit'] : '';
+    const edit = node.a['data-edit'] ? ownSlot : st.slot;
+    const parts = node.a['data-edit']?.endsWith('.date') ? { index: 0 } : st.dateParts;
+    let prev = '';
+    const children = node.c.map((child, i) => {
+      const out = render(child, `${key}-${i}`, { ...st, parentClass: cls, slot: edit, dateParts: parts, prev, music: st.music || isLx, photo: node.a['data-edit-photo'] || st.photo });
+      if (typeof child === 'string' && child.trim()) prev = child.trim();
+      return out;
+    });
+    if (musicHint && /(^|\s)dk-in(\s|$)/.test(cls)) children.unshift(createElement('span', { key: 'dk-hint', className: 'dk-hint', 'aria-hidden': 'true' }, 'Chạm để bật nhạc ♪'));
+    return createElement(tagNames[node.t] || node.t, props, ...(VOID_TAGS.has(node.t) ? [] : children));
+  };
+  return { render, replaceText, propsOf, names, demoImage };
+}
+
+export function ReferenceHero({ id, gate = false, part, playing = false, heroOpened = false, musicHint = false, leaving = false, gateOpened = false }: { id: string; gate?: boolean; part?: 'hero' | 'gate' | number; playing?: boolean; heroOpened?: boolean; musicHint?: boolean; leaving?: boolean; gateOpened?: boolean }) {
+  const { render } = useReferenceRenderer(playing, musicHint, id);
+  const template = templates[id];
+  if (!template) return null;
+  const which = part ?? (gate ? 'gate' : 'hero');
+  const openable = which === 'hero' && !!template.heroOpen;
+  if (which === 'gate' && gateOpened && template.gateOpen) return <>{render(template.gateOpen, `${id}-gate-open`, { parentClass: '', slot: '' })}</>;
+  const node = which === 'gate' ? template.gate : which === 'hero' ? (openable && heroOpened ? template.heroOpen! : template.hero) : template.layout?.[which]?.node;
+  if (!node) return null;
+  const element = render(node, `${id}-${which}${openable && heroOpened ? '-open' : ''}`, { parentClass: '', slot: '', gate: which === 'gate' || (openable && !heroOpened) });
+  if (which !== 'gate' || !element || typeof element !== 'object') return <>{element}</>;
+  // Màn mở là nút mở thiệp: thêm vai trò cho bàn phím/trình đọc màn hình, giữ nguyên DOM nguồn.
+  return isValidElement(element) ? cloneElement(element as ReactElement<Record<string, unknown>>, { role: 'button', tabIndex: 0, 'aria-label': 'Mở thiệp', 'data-reference-gate': '', className: `${String((element as ReactElement<{ className?: string }>).props.className || '')}${leaving ? ' is-leaving' : ''}`.trim(), 'aria-busy': leaving || undefined }) : null;
+}

@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "6b80ac7057c48402",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/67f01b53-a1cc-4627-84c8-3e243dac63df/6b80ac7057c48402.webp",
+      "url": "https://invio.click/tpl/thuoc-phim/demo/bia.webp?v=8154541c"
+    },
+    {
+      "contentType": "text/css",
+      "id": "dfa4df0ac4c77539",
+      "kind": "stylesheet",
+      "name": "ec33100e8706e6c3.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/67f01b53-a1cc-4627-84c8-3e243dac63df/dfa4df0ac4c77539.css",
+      "url": "https://invio.click/_next/static/css/ec33100e8706e6c3.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "20733cebcf3b4d1b",
+      "kind": "font",
+      "name": "e4af272ccee01ff0-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/67f01b53-a1cc-4627-84c8-3e243dac63df/20733cebcf3b4d1b.woff2",
+      "url": "https://invio.click/_next/static/media/e4af272ccee01ff0-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "cb7099d371725761",
+      "kind": "font",
+      "name": "df0a9ae256c0569c-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/67f01b53-a1cc-4627-84c8-3e243dac63df/cb7099d371725761.woff2",
+      "url": "https://invio.click/_next/static/media/df0a9ae256c0569c-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "14c0d73375ec8f45",
+      "kind": "font",
+      "name": "8e9860b6e62d6359-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/67f01b53-a1cc-4627-84c8-3e243dac63df/14c0d73375ec8f45.woff2",
+      "url": "https://invio.click/_next/static/media/8e9860b6e62d6359-s.woff2"
+    }
+  ],
+  "failures": []
+}

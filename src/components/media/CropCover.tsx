@@ -1,0 +1,15 @@
+import { useEffect, useRef, useState } from 'react';
+import { api } from '../../lib/api';
+
+export function CropCover({ src, onSave, onClose }: { src: string; onSave: (url: string) => void; onClose: () => void }) {
+  const canvas = useRef<HTMLCanvasElement>(null); const image = useRef<HTMLImageElement | null>(null);
+  const [ratio, setRatio] = useState('0.75'); const [zoom, setZoom] = useState(1); const [x, setX] = useState(50); const [y, setY] = useState(50); const [ready, setReady] = useState(false); const [busy, setBusy] = useState(false); const [error, setError] = useState('');
+  useEffect(() => { setReady(false); const img = new Image(); img.onload = () => { image.current = img; setReady(true); }; img.onerror = () => setError('Không thể mở ảnh để cắt.'); img.src = src; return () => { img.onload = null; img.onerror = null; }; }, [src]);
+  useEffect(() => { const img = image.current, c = canvas.current; if (!ready || !img || !c) return; const aspect = ratio === 'original' ? img.naturalWidth / img.naturalHeight : Number(ratio); const baseW = Math.min(img.naturalWidth, img.naturalHeight * aspect); const baseH = baseW / aspect; const sw = baseW / zoom, sh = baseH / zoom; const sx = (img.naturalWidth - sw) * x / 100, sy = (img.naturalHeight - sh) * y / 100; c.width = Math.max(1, Math.round(sw)); c.height = Math.max(1, Math.round(sh)); c.getContext('2d')?.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height); }, [ready, ratio, zoom, x, y]);
+  async function save() { setBusy(true); setError(''); try { const blob = await new Promise<Blob>((resolve, reject) => canvas.current?.toBlob(b => b ? resolve(b) : reject(new Error('Không tạo được ảnh')), 'image/png')); const result = await api.upload(blob, 'image/png', 'png'); onSave(result.url); onClose(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } }
+  return <section className="crop-cover" aria-label="Cắt ảnh bìa"><h3>Cắt ảnh bìa</h3><canvas ref={canvas} aria-label="Xem trước ảnh cắt" />
+    <label>Tỷ lệ cắt<select aria-label="Tỷ lệ cắt" value={ratio} onChange={e => setRatio(e.target.value)}><option value="0.75">3:4</option><option value="1.3333333333333333">4:3</option><option value="1">1:1</option><option value="original">Ảnh gốc</option></select></label>
+    <label>Phóng to<input aria-label="Phóng to" type="range" min="1" max="3" step="0.01" value={zoom} onChange={e => setZoom(+e.target.value)} /></label><label>Vị trí ngang<input aria-label="Vị trí ngang" type="range" min="0" max="100" value={x} onChange={e => setX(+e.target.value)} /></label><label>Vị trí dọc<input aria-label="Vị trí dọc" type="range" min="0" max="100" value={y} onChange={e => setY(+e.target.value)} /></label>
+    {error && <p className="err">{error}</p>}<div className="media-actions"><button type="button" className="ui-btn sm" disabled={!ready || busy} onClick={save}>{busy ? 'Đang lưu…' : 'Lưu ảnh đã cắt'}</button><button type="button" className="ui-btn sm" onClick={onClose}>Huỷ</button></div><small>Ảnh cắt được lưu thành tệp mới; ảnh gốc được giữ lại.</small>
+  </section>;
+}

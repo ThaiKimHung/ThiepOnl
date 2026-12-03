@@ -1,0 +1,445 @@
+{
+ "vintage-1": {
+  "kind": "gate",
+  "leaveMs": 0,
+  "changes": [],
+  "observedAt": "2026-12-03T10:39:14.918Z"
+ },
+ "huong-cang": {
+  "kind": "gate",
+  "leaveMs": 2900,
+  "changes": [
+   {
+    "key": "header.style_cover__rLE_a#1",
+    "add": [
+     "style_go__CBM4f"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:31:54.547Z"
+ },
+ "hoai-niem": {
+  "kind": "gate",
+  "leaveMs": 3900,
+  "changes": [
+   {
+    "key": "header.style_cover__uvpAu#1",
+    "add": [
+     "style_go__JDcGe"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:32:02.276Z"
+ },
+ "moc-thu": {
+  "kind": "gate",
+  "leaveMs": 2400,
+  "changes": [
+   {
+    "key": "header.style_cover__pmN5O#1",
+    "add": [
+     "style_go__S3eM5"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:32:09.100Z"
+ },
+ "hy-su-vintage": {
+  "kind": "gate",
+  "leaveMs": 1900,
+  "changes": [],
+  "observedAt": "2026-12-02T13:32:15.947Z"
+ },
+ "do-son": {
+  "kind": "gate",
+  "leaveMs": 2350,
+  "changes": [
+   {
+    "key": "button.style_music__sUmFJ#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:32:36.617Z"
+ },
+ "kem-sua": {
+  "kind": "gate",
+  "leaveMs": 2900,
+  "changes": [
+   {
+    "key": "button.style_music__8Xfvm#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:32:43.404Z"
+ },
+ "luc-bao": {
+  "kind": "gate",
+  "leaveMs": 1850,
+  "changes": [
+   {
+    "key": "button.style_music__I5WWK#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:32:50.186Z"
+ },
+ "bien-hen": {
+  "kind": "gate",
+  "leaveMs": 2400,
+  "changes": [
+   {
+    "key": "button.lx-music#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:32:56.987Z"
+ },
+ "thuoc-phim": {
+  "kind": "gate",
+  "leaveMs": 5000,
+  "changes": [
+   {
+    "key": "button.style_music__53ATk#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:33:05.800Z"
+ },
+ "ngoc-trai": {
+  "kind": "gate",
+  "leaveMs": 2400,
+  "changes": [
+   {
+    "key": "button.style_music__zaA7g#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:33:12.591Z"
+ },
+ "song-hy-kim": {
+  "kind": "gate",
+  "leaveMs": 4900,
+  "changes": [
+   {
+    "key": "button.style_music__yNwdJ#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:33:21.285Z"
+ },
+ "keo-ngot": {
+  "kind": "gate",
+  "leaveMs": 2400,
+  "changes": [
+   {
+    "key": "button.style_music___6KpP#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:33:28.085Z"
+ },
+ "hoang-gia": {
+  "kind": "gate",
+  "leaveMs": 2900,
+  "changes": [
+   {
+    "key": "button.style_music__HynhJ#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:33:34.876Z"
+ },
+ "sao-bang": {
+  "kind": "gate",
+  "leaveMs": 1950,
+  "changes": [
+   {
+    "key": "button.style_music___ixrp#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:49:23.892Z"
+ },
+ "thien-ha": {
+  "kind": "gate",
+  "leaveMs": 1850,
+  "changes": [],
+  "observedAt": "2026-12-02T13:49:30.727Z"
+ },
+ "tap-chi": {
+  "kind": "gate",
+  "leaveMs": 1350,
+  "changes": [],
+  "observedAt": "2026-12-02T13:49:37.546Z"
+ },
+ "tap-chi-2": {
+  "kind": "gate",
+  "leaveMs": 1450,
+  "changes": [],
+  "observedAt": "2026-12-02T13:49:44.367Z"
+ },
+ "nhung-do": {
+  "kind": "gate",
+  "leaveMs": 1450,
+  "changes": [
+   {
+    "key": "section.style_velvet__Jb_xH#1",
+    "add": [
+     "style_cover___n7a1",
+     "style_play__0Me3z"
+    ],
+    "remove": [
+     "lx-gate",
+     "style_gate__JDQtf"
+    ]
+   },
+   {
+    "key": "p.style_num__SZMrB#1",
+    "add": [
+     "style_coverDate__tVPdh"
+    ],
+    "remove": [
+     "style_gDate__SJMBR"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T13:49:51.789Z"
+ },
+ "nhung-hy": {
+  "kind": "opener",
+  "changes": [
+   {
+    "key": "div.style_screen__kPew8#1",
+    "add": [
+     "undefined"
+    ]
+   },
+   {
+    "key": "img.style_img__18g9H#1",
+    "add": [
+     "style_bouquet__ib_aV"
+    ],
+    "remove": [
+     "style_lanImg__xguLx",
+     "style_lanL__ChTz7"
+    ]
+   },
+   {
+    "key": "img.style_img__18g9H#2",
+    "removed": true
+   },
+   {
+    "key": "img.style_img__18g9H#3",
+    "removed": true
+   },
+   {
+    "key": "img.style_img__18g9H#4",
+    "removed": true
+   },
+   {
+    "key": "div.style_center1__CveWC#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_hy__xZHf_#1",
+    "add": [
+     "style_hy80__3ak0V"
+    ],
+    "remove": [
+     "style_hyBig__wdRWH"
+    ]
+   },
+   {
+    "key": "p.style_kicker__zokzj#1",
+    "removed": true
+   },
+   {
+    "key": "p.style_dear__uWlYk#1",
+    "removed": true
+   },
+   {
+    "key": "button.style_envBtn___8dQf#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_envShadow__e3BdA#1",
+    "removed": true
+   },
+   {
+    "key": "img.style_envImg__fWcGu#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_sealRing__ePdfO#1",
+    "removed": true
+   },
+   {
+    "key": "p.style_tap__vKet9#1",
+    "removed": true
+   },
+   {
+    "key": "img.style_preload__kJE3a#1",
+    "removed": true
+   },
+   {
+    "key": "img.style_preload__kJE3a#2",
+    "removed": true
+   }
+  ],
+  "observedAt": "2026-12-02T13:50:00.446Z"
+ },
+ "o-liu": {
+  "kind": "opener",
+  "changes": [
+   {
+    "key": "div.style_screen__bWHqt#1",
+    "add": [
+     "undefined"
+    ]
+   },
+   {
+    "key": "div.style_mast__dxCig#1",
+    "removed": true
+   },
+   {
+    "key": "i.style_hair__ckfwI#1",
+    "remove": [
+     "style_mastLine__QLNJE"
+    ]
+   },
+   {
+    "key": "h1.style_cover1__HdVFu#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_cover1b__HOfbZ#1",
+    "removed": true
+   },
+   {
+    "key": "p.style_vert__LH_Q4#1",
+    "removed": true
+   },
+   {
+    "key": "button.style_envBtn__lolo1#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_envShadow__t7Skr#1",
+    "removed": true
+   },
+   {
+    "key": "img.style_envImg__a4XzU#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_sealRing__R_dH2#1",
+    "removed": true
+   },
+   {
+    "key": "div.style_tapRow__HIIPw#1",
+    "removed": true
+   },
+   {
+    "key": "img.style_preload__WQY0t#1",
+    "removed": true
+   },
+   {
+    "key": "img.style_preload__WQY0t#2",
+    "removed": true
+   }
+  ],
+  "observedAt": "2026-12-02T14:01:14.007Z"
+ },
+ "hong-phan": {
+  "kind": "gate",
+  "leaveMs": 2400,
+  "changes": [
+   {
+    "key": "section.style_cover__3grUT#1",
+    "add": [
+     "style_play__FjrId"
+    ]
+   },
+   {
+    "key": "button.style_music__ybPjV#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T14:01:21.259Z"
+ },
+ "vang-do": {
+  "kind": "opener",
+  "changes": [
+   {
+    "key": "section.style_inside__KWc_A#1",
+    "add": [
+     "style_play__fSxJv"
+    ]
+   },
+   {
+    "key": "button.style_music__egY_0#1",
+    "add": [
+     "on"
+    ]
+   },
+   {
+    "key": "div.style_stage__CInkU#1",
+    "add": [
+     "style_grow__Xyass"
+    ]
+   },
+   {
+    "key": "svg.art_kv__x_qAw#1",
+    "on": "1"
+   },
+   {
+    "key": "svg.art_kv__x_qAw#2",
+    "on": "1"
+   },
+   {
+    "key": "button.style_openBtn__6pPWS#1",
+    "removed": true
+   },
+   {
+    "key": "span.style_openHint__7Rc_6#1",
+    "removed": true
+   }
+  ],
+  "observedAt": "2026-12-02T14:01:29.711Z"
+ },
+ "tinh-khoi": {
+  "kind": "gate",
+  "leaveMs": 3900,
+  "changes": [
+   {
+    "key": "button.style_music__mH5ug#1",
+    "add": [
+     "on"
+    ]
+   }
+  ],
+  "observedAt": "2026-12-02T14:01:37.555Z"
+ }
+}

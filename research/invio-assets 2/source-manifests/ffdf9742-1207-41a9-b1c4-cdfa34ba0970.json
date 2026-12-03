@@ -1,0 +1,49 @@
+{
+  "assets": [
+    {
+      "contentType": "text/css",
+      "id": "03816a93b7692020",
+      "kind": "stylesheet",
+      "name": "css2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/ffdf9742-1207-41a9-b1c4-cdfa34ba0970/03816a93b7692020",
+      "url": "https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap"
+    }
+  ],
+  "failures": [
+    {
+      "contentType": null,
+      "id": "c7a56ce14b29e382",
+      "name": "RWmMoKWR9v4ksMfaWd_JN9XKiaQoDmlrMlY.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XKiaQoDmlrMlY.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "3689ea317fde3be9",
+      "name": "RWmMoKWR9v4ksMfaWd_JN9XLiaQoDmlrMlY.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XLiaQoDmlrMlY.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "472a26d7e78e62cd",
+      "name": "RWmMoKWR9v4ksMfaWd_JN9XFiaQoDmlr.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XFiaQoDmlr.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "155bc5d4aa04bfb0",
+      "name": "JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2"
+    },
+    {
+      "contentType": null,
+      "id": "c4f4a8cd0b92a14a",
+      "name": "JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch\n    at s9e (<anonymous>:1:42)\n    at <anonymous>:1:371",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2"
+    }
+  ]
+}

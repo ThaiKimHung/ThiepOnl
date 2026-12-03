@@ -1,0 +1,1232 @@
+{
+  "files": 516,
+  "kinds": {
+    "stylesheet": 65,
+    "font": 112,
+    "image": 328,
+    "video": 11
+  },
+  "bytes": 49100202,
+  "uniqueContent": 392,
+  "inlineSvgs": 154,
+  "videoChecks": [
+    [
+      "anh-vang.mp4",
+      0,
+      "15.015000"
+    ],
+    [
+      "bokeh-vang.mp4",
+      0,
+      "4.000000"
+    ],
+    [
+      "bui-sao.mp4",
+      0,
+      "15.000000"
+    ],
+    [
+      "dem-sao.mp4",
+      0,
+      "9.000000"
+    ],
+    [
+      "love-hong.mp4",
+      0,
+      "12.000000"
+    ],
+    [
+      "mat-ho-sao.mp4",
+      0,
+      "21.000000"
+    ],
+    [
+      "ngan-ha.mp4",
+      0,
+      "9.000000"
+    ],
+    [
+      "sanh-sao.mp4",
+      0,
+      "21.000000"
+    ],
+    [
+      "sao-bang.mp4",
+      0,
+      "20.000000"
+    ],
+    [
+      "suong-bac.mp4",
+      0,
+      "12.012000"
+    ],
+    [
+      "tuyet-roi.mp4",
+      0,
+      "15.015000"
+    ]
+  ],
+  "failures": [
+    [
+      "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XKiaQoDmlrMlY.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XLiaQoDmlrMlY.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN9XFiaQoDmlr.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WZhyyTh89ZNpQ.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://invio.click/templates/song-hy-kim/gate.webp",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: Error: Asset request failed with HTTP 404"
+    ],
+    [
+      "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-h9M8A_6pUKz9ugk.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-htM8A_6pUKz9ugk.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8A_6pUKz9.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: TypeError: Failed to fetch"
+    ],
+    [
+      "https://invio.click/templates/tinh-khoi/gate.webp",
+      "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: Error: Asset request failed with HTTP 404"
+    ]
+  ],
+  "projectMusic": 6,
+  "manifests": 51,
+  "checksumsChecked": 516,
+  "svgParsed": 154,
+  "assetProblems": [],
+  "mediaDecodeChecks": [
+    {
+      "file": "files/invio.click/demo/shared/anh-nen-1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/chong.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/cong-hoa.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/nhan-cuoi-1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/vo-chong-1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/vo-chong-2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/vo-chong-3.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/vo-chong-5.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/demo/shared/vo.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/media/40fffpcdmcj1u2m4/2eyzvt01bxu7a27p.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/anh-vang-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/anh-vang.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/anh-vang.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/bokeh-vang-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/bokeh-vang.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/bokeh-vang.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/bui-sao-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/bui-sao.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/bui-sao.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/dem-sao-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/dem-sao.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/dem-sao.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/love-hong-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/love-hong.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/love-hong.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/mat-ho-sao-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/mat-ho-sao.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/mat-ho-sao.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/ngan-ha-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/ngan-ha.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/ngan-ha.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/sanh-sao-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/sanh-sao.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/sanh-sao.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/sao-bang-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/sao-bang.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/sao-bang.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/suong-bac-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/suong-bac.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/suong-bac.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/tuyet-roi-thumb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/tuyet-roi.mp4",
+      "kind": "video",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/slideshow/bg/tuyet-roi.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/bien-hen/demo/album-01__23e26543.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/bien-hen/demo/bia__2306fac1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/bien-hen/demo/chu-re__8ad61e7d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/bien-hen/demo/co-dau__e0c4489d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/do-son/demo/bia__00eb5615.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/do-son/demo/chu-re__e73d1c7a.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/do-son/demo/co-dau__8fb2cf5d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-01.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-01__be793625.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-02.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-02__969c8379.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-03.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-04.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-05.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-06.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-07.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-08.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-09.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/album-10.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/dong-co/demo/bia__710574c2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/cover__26135a94.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/decor/hop-qua__ea4cec40.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/decor/may-anh__ddc3a146.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/decor/may-hoa__26f1c788.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/decor/may-treo__36d9470b.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/decor/phim__d497fcc6.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/decor/polaroid-ve__bd17d4da.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/demo/album-01__43a6a416.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/demo/album-02__6f8ef265.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoai-niem/demo/bia__d0470c4d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hoang-gia/demo/bia__d7cf1843.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/cover__5a4fae02.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/decor/canh-hong__0a1010aa.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/decor/cat-tuong__f7e797be.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/decor/hoa-net-vang__d0089f0c.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/decor/la-hong__cf61820c.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/demo/album-01__29793652.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/demo/album-02__6de49b70.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/demo/album-03__c073fddd.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/demo/album-04__fb903ae8.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hong-phan/demo/bia__e2739e7d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/cover__38d0745d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/co-dau-chu-re__3d47dff4.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/hy-tim__9d9702dd.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/li-xi__f4e27cff.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/may-lon__9b5b8b7b.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/may-nho__f6c8134e.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/phao__9d6b9349.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/ren-duoi__a1e87594.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/ren-tren__42550d75.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/decor/sap-vang__4b5db8d1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/demo/album-01__b0d5be64.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/demo/album-02__e8c86982.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/demo/album-03__7d69a749.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/huong-cang/demo/bia__00eb5615.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hy-do/demo/bia__e07506dc.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hy-su-vintage/decor/hoa-nen-bia.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hy-su-vintage/decor/hoa-tim.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hy-su-vintage/decor/nha-tho.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/hy-su-vintage/demo/bia__710574c2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/kem-sua/demo/bia__77fb8980.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/kem-sua/demo/chu-re__94daad9b.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/kem-sua/demo/co-dau__4b7ace8f.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/luc-bao/demo/bia__6fab2883.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/luc-bao/demo/chu-re__e79bd7b3.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/luc-bao/demo/co-dau__479c406a.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/cover__9f1e00b1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/bang-keo-1__2913d10d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/bang-keo-2__2eb3f5ec.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/canh-la__1aba563c.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/dau-sap__71d91b02.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/day-phoi__f3a1f10f.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/hop-qua__523a75f7.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/nen-giay__89bbac44.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/oai-huong__229f4bf9.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/pho__cac36b85.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/polaroid__7e1bde85.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/decor/the-giay__3eb249cd.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-01__83742941.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-02__43ba12f8.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-03__730fd854.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-04__55f960e2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-05__5e6511ac.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-06__bb4daca2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-07__927698ea.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/album-08__4dd08f91.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/moc-thu/demo/bia__35b2f5d0.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/nhung-do/cover__ec9c8dea.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/nhung-do/demo/bia__8532a0cb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/nhung-hy/decor/hoa-giay__810eee6e.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/nhung-hy/decor/may-vang__4a55d7e5.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/nhung-hy/demo/bia__8532a0cb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/decor/hoa-hong-2__ac38873a.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/decor/hoa-hong-3__a9ac7ab2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/decor/phong-bi-dong__c7de7204.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/decor/phong-bi-mo__4e170cd4.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/demo/album-01__b57fe5a4.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/demo/bia__46b35693.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/demo/chu-re__be4de92b.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/o-liu/demo/co-dau__b40ccc8a.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sao-bang/demo/bia__e460f7a1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sao-bang/demo/chu-re__3f1be16b.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sao-bang/demo/co-dau__5f69acb6.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/cover__feea9fbe.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/chim-hac__ccc4996f.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/giay-do__cd301747.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-1__125f1cc2.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-2__cf778eca.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-3__e89c6cc7.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-4__f876aa93.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-5__8050f67f.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-6__1b436278.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-net-1__0c6a046d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/may-net-2__79452347.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/sen-hong__e0ceddee.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/sen-net-vang__cb5bd9d4.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/sen-no__abeb5f66.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/decor/sen-thuy-mac__c45f7a19.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/demo/album-01__24eb6128.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/sen-hac/demo/bia__b0435562.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/tap-chi-2/demo/bia__8630740d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/tap-chi/demo/bia__46b35693.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/thien-ha/demo/bia__e0afcdd7.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/thien-ha/demo/chu-re__5d8b49ae.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/thien-ha/demo/co-dau__3c4fce1c.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/thuoc-phim/demo/bia__ca4e1a32.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/tinh-khoi/demo/bia__e2739e7d.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/tinh-khoi/demo/chu-re__3dac39fd.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/tinh-khoi/demo/co-dau__b43ce9ee.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/canh-hong-1__0caf3dcb.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/canh-hong-2__eb040eaa.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/dau-sap-tim__693f652f.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/khung-oval__e7ccc45c.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/nen-giay__9cbf4592.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/nen-vai-do__71359839.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/ruy-bang-luon__3a342fd1.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/song-ruy-bang__94e10c1b.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/the-bon-canh__d2941014.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/decor/the-nho__8279dd1a.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/demo/bia__cc74e843.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vang-do/demo/chu-re__4e605fd4.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    },
+    {
+      "file": "files/invio.click/tpl/vintage-1/demo/bia__e4bf104c.webp",
+      "kind": "image",
+      "exitCode": 0,
+      "error": ""
+    }
+  ]
+}

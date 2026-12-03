@@ -1,0 +1,2 @@
+import type {ExportAspect,ExportResolution} from './types';
+export function exportSize(resolution:ExportResolution,aspect:ExportAspect){const short={'720p':720,'1080p':1080,'2k':1440,'4k':2160}[resolution];const ratio={'16:9':16/9,'9:16':9/16,'1:1':1,'4:3':4/3,'21:9':21/9,'stage3':16/9+2*9/16+2*.025}[aspect];const even=(n:number)=>Math.round(n/2)*2;return ratio>=1?{width:even(short*ratio),height:short}:{width:short,height:even(short/ratio)};}

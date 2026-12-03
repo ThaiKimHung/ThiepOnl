@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "9cb563ed2f4d5a3c",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/9cb563ed2f4d5a3c.webp",
+      "url": "https://invio.click/tpl/sao-bang/demo/bia.webp?v=1526990e"
+    },
+    {
+      "contentType": "text/css",
+      "id": "24987cedfcf6db49",
+      "kind": "stylesheet",
+      "name": "a59b6e50e040c5ae.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/24987cedfcf6db49.css",
+      "url": "https://invio.click/_next/static/css/a59b6e50e040c5ae.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "453988e6dc3034fc",
+      "kind": "font",
+      "name": "e1aab0933260df4d-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/453988e6dc3034fc.woff2",
+      "url": "https://invio.click/_next/static/media/e1aab0933260df4d-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "f41df2023a1badc4",
+      "kind": "font",
+      "name": "b7387a63dd068245-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/f41df2023a1badc4.woff2",
+      "url": "https://invio.click/_next/static/media/b7387a63dd068245-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "0c0892e494a01843",
+      "kind": "font",
+      "name": "36966cca54120369-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/0c0892e494a01843.woff2",
+      "url": "https://invio.click/_next/static/media/36966cca54120369-s.woff2"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "308511eb1863d04c",
+      "kind": "image",
+      "name": "chu-re.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/308511eb1863d04c.webp",
+      "url": "https://invio.click/tpl/sao-bang/demo/chu-re.webp?v=fce268c6"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "960924b66bae44e9",
+      "kind": "image",
+      "name": "co-dau.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/3ec10c24-f18a-4285-946f-908caaccd2ec/960924b66bae44e9.webp",
+      "url": "https://invio.click/tpl/sao-bang/demo/co-dau.webp?v=883a823c"
+    }
+  ],
+  "failures": []
+}

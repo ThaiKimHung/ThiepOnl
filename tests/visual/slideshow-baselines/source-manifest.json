@@ -1,0 +1,2750 @@
+{
+  "sourceUrl": "https://invio.click/trinh-chieu",
+  "chunkPath": "/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+  "originalChunkSha256": "fef18ba2846172831ad078f3253d8b0ad58053cd829b11518e1c1cc61afbb8d0",
+  "instrumentedChunkSha256": "075fb453c4a6e0e0e727208644ac1b27bfc0f245c6e480812ad39c69e9c352f4",
+  "captureMethod": "Babel AST locates module 87331 and its webpack export registration; only a __baseline getter exposes original closure symbols. H is unchanged; single uses the source preview cover crop.",
+  "info": {
+    "groom": "Minh",
+    "bride": "Lan",
+    "date": "12.12.2026",
+    "venue": "Hà Nội"
+  },
+  "photoUrls": [
+    "https://invio.click/tpl/dong-co/demo/album-01.webp",
+    "https://invio.click/tpl/dong-co/demo/album-02.webp",
+    "https://invio.click/tpl/dong-co/demo/album-03.webp",
+    "https://invio.click/tpl/dong-co/demo/album-04.webp",
+    "https://invio.click/tpl/dong-co/demo/album-05.webp",
+    "https://invio.click/tpl/dong-co/demo/album-06.webp",
+    "https://invio.click/tpl/dong-co/demo/album-07.webp",
+    "https://invio.click/tpl/dong-co/demo/album-08.webp",
+    "https://invio.click/tpl/dong-co/demo/album-09.webp",
+    "https://invio.click/tpl/dong-co/demo/album-10.webp"
+  ],
+  "dimensions": [
+    {
+      "width": 480,
+      "height": 270
+    },
+    {
+      "width": 270,
+      "height": 480
+    },
+    {
+      "width": 360,
+      "height": 360
+    }
+  ],
+  "capturedAt": "2026-12-02T16:39:06.030Z",
+  "scenes": [
+    {
+      "layout": "single",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "single",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "single-480x270.png",
+      "sha256": "65afa0c5ef066e89c8177e518aa5536699168b28114d79ca67cf86d7e3e8e1ae",
+      "renderer": "source preview cover crop"
+    },
+    {
+      "layout": "single",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "single",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "single-270x480.png",
+      "sha256": "323814565f2cb9188d879c39e5e6b39d78fda066a9c77a6db1fea078cfcd2804",
+      "renderer": "source preview cover crop"
+    },
+    {
+      "layout": "single",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "single",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "single-360x360.png",
+      "sha256": "c4dab6db2a8ff08b6bb6d68a6af8f4979fa78840ea28ac22c6eac93a98ad51af",
+      "renderer": "source preview cover crop"
+    },
+    {
+      "layout": "framed",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "framed",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "caption": "Mãi bên nhau"
+        }
+      },
+      "baseline": "framed-480x270.png",
+      "sha256": "6cf100df73a8e00d0e9a6fdd527fba4b761c96d65f2662a764dfccb1138752fa",
+      "renderer": "source H"
+    },
+    {
+      "layout": "framed",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "framed",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "caption": "Mãi bên nhau"
+        }
+      },
+      "baseline": "framed-270x480.png",
+      "sha256": "dbeced9fc687bafa70754eff6e2741e1c6cb45643e74efd1dd1180e3db31cf26",
+      "renderer": "source H"
+    },
+    {
+      "layout": "framed",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "framed",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "caption": "Mãi bên nhau"
+        }
+      },
+      "baseline": "framed-360x360.png",
+      "sha256": "2d059829feaef701d3cbbb2817fd1488a28cd1d6acf21b933f64bb61fbf610af",
+      "renderer": "source H"
+    },
+    {
+      "layout": "easel",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "easel",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "easel-480x270.png",
+      "sha256": "abb3c98c9dc8fe2b96d093bb04350589a32b517149fdf248c2d1a20f9b97bdd2",
+      "renderer": "source H"
+    },
+    {
+      "layout": "easel",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "easel",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "easel-270x480.png",
+      "sha256": "034a62ac993a66e90c2ebdce82692a145a9778f5da611143897d51f758dad27b",
+      "renderer": "source H"
+    },
+    {
+      "layout": "easel",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "easel",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "easel-360x360.png",
+      "sha256": "fd64ed29d77434c1f228560ccbdf7c1b694ab6b3fe9c152053fc1883051e1af8",
+      "renderer": "source H"
+    },
+    {
+      "layout": "gallery3d",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "gallery3d",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "gallery3d-480x270.png",
+      "sha256": "9a3305a27982f67cedaf09f5a94255284b94b069b3831906cfe1a33d1b36fcc3",
+      "renderer": "source H"
+    },
+    {
+      "layout": "gallery3d",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "gallery3d",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "gallery3d-270x480.png",
+      "sha256": "cddce73e546fb3b658c1c007c69ad6c91a2b93388d5c51d5d49e8eedd7c4aa51",
+      "renderer": "source H"
+    },
+    {
+      "layout": "gallery3d",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "gallery3d",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "gallery3d-360x360.png",
+      "sha256": "7d4b88069657a2f91c05bb2ac5f61e9873a5f00309aa6715e43b00efbd4f8b29",
+      "renderer": "source H"
+    },
+    {
+      "layout": "duo",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "duo",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "duo-480x270.png",
+      "sha256": "f304870719e89a40664199c04362f9e292b5ccc45223528553e4a4fa30c752f3",
+      "renderer": "source H"
+    },
+    {
+      "layout": "duo",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "duo",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "duo-270x480.png",
+      "sha256": "e302b2f3b7e06ca7b5df24632dcef21e01984fcfb8e464def491e5576ab90159",
+      "renderer": "source H"
+    },
+    {
+      "layout": "duo",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "duo",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "duo-360x360.png",
+      "sha256": "23b1d0c13a785e6dc6ba85bd4b60cecde75b41b806b4d8fac1ba67ed3c9f1799",
+      "renderer": "source H"
+    },
+    {
+      "layout": "trio",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "trio",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "trio-480x270.png",
+      "sha256": "b3dc191743b095e57cb8bb1ce9f46a29510706e715e251e93cb45c018b5bcba6",
+      "renderer": "source H"
+    },
+    {
+      "layout": "trio",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "trio",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "trio-270x480.png",
+      "sha256": "b54209f0afb87566375009f64e5ce850bb22355126ef9efb828571acbb14d6fc",
+      "renderer": "source H"
+    },
+    {
+      "layout": "trio",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "trio",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "trio-360x360.png",
+      "sha256": "5ac09c3d3b94b731240ab98c49f8601737670aa59438cd73a955d1ec6dd292f1",
+      "renderer": "source H"
+    },
+    {
+      "layout": "grid4",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "grid4",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "grid4-480x270.png",
+      "sha256": "290e72e42100601e7287440d6e3c74075d9df2ce6c28761292e01eceb2d939db",
+      "renderer": "source H"
+    },
+    {
+      "layout": "grid4",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "grid4",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "grid4-270x480.png",
+      "sha256": "7eb6b08bc68454f1a87c9ee2dd88663da1be62357d531347f3bec3cab21397e3",
+      "renderer": "source H"
+    },
+    {
+      "layout": "grid4",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "grid4",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "grid4-360x360.png",
+      "sha256": "01d1c6553a30ce7ceb038da7944c9a05fe67b156ea5209ca6e139131efcad7c5",
+      "renderer": "source H"
+    },
+    {
+      "layout": "scrapbook",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "scrapbook",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "scrapbook-480x270.png",
+      "sha256": "59d4e543f5c836fb3e6f18abc28ad7166965c565f9d6ba38c7555c6f28e539d9",
+      "renderer": "source H"
+    },
+    {
+      "layout": "scrapbook",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "scrapbook",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "scrapbook-270x480.png",
+      "sha256": "53bfc09a57957e397e103f6a37133d5de5d2e0b3833bbdf00507229df51bbb68",
+      "renderer": "source H"
+    },
+    {
+      "layout": "scrapbook",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "scrapbook",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp"
+        ],
+        "texts": {}
+      },
+      "baseline": "scrapbook-360x360.png",
+      "sha256": "444f75db3db750e502afd29452497e249887a608abb7ce30dab876f7e7e4394c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroid",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroid",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp"
+        ],
+        "texts": {
+          "c1": "Ngày đầu tiên",
+          "c2": "Mãi bên nhau"
+        }
+      },
+      "baseline": "polaroid-480x270.png",
+      "sha256": "71e610d6a7b83798d6d363f6433ff66cef2abc2aa6905aaaa3099a0717b6983e",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroid",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroid",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp"
+        ],
+        "texts": {
+          "c1": "Ngày đầu tiên",
+          "c2": "Mãi bên nhau"
+        }
+      },
+      "baseline": "polaroid-270x480.png",
+      "sha256": "e1fc01346bf94ffe91567b36a675b15a00e3f0db02b90e2c277105657bb6ce95",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroid",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroid",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp"
+        ],
+        "texts": {
+          "c1": "Ngày đầu tiên",
+          "c2": "Mãi bên nhau"
+        }
+      },
+      "baseline": "polaroid-360x360.png",
+      "sha256": "b7d53f5bfada0c8c804bb9d41a5db1bfa8cb931cd8058f1441348303a1176105",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroid3",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroid3",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {
+          "c1": "",
+          "c2": "",
+          "c3": "12.12.2026"
+        }
+      },
+      "baseline": "polaroid3-480x270.png",
+      "sha256": "2c28b7b1c0770adcce4481c32d894ca8e741ba4fcd7f54076274e9e966f1f2cf",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroid3",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroid3",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {
+          "c1": "",
+          "c2": "",
+          "c3": "12.12.2026"
+        }
+      },
+      "baseline": "polaroid3-270x480.png",
+      "sha256": "1cc6bb6b864a6a3cf8707e540d1e17c5b1a318066c4f9a70928bed7404899562",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroid3",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroid3",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {
+          "c1": "",
+          "c2": "",
+          "c3": "12.12.2026"
+        }
+      },
+      "baseline": "polaroid3-360x360.png",
+      "sha256": "5aaad2d3fece2ffec59638ea50d89882c8fc05efd3a3f0c947cf131b68cfeefb",
+      "renderer": "source H"
+    },
+    {
+      "layout": "filmstrip",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "filmstrip",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {
+          "caption": "Minh & Lan"
+        }
+      },
+      "baseline": "filmstrip-480x270.png",
+      "sha256": "f016e1428a2cddf4d3ba8085628754755960db4568ea334c625962ae86ce4627",
+      "renderer": "source H"
+    },
+    {
+      "layout": "filmstrip",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "filmstrip",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {
+          "caption": "Minh & Lan"
+        }
+      },
+      "baseline": "filmstrip-270x480.png",
+      "sha256": "c97ccea8b2bdf667365ca24a985186449bffaa1a306bfc7aa97bfb18900add44",
+      "renderer": "source H"
+    },
+    {
+      "layout": "filmstrip",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "filmstrip",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp"
+        ],
+        "texts": {
+          "caption": "Minh & Lan"
+        }
+      },
+      "baseline": "filmstrip-360x360.png",
+      "sha256": "a061ebfd9fee6147ec4e4f90efa1d9dbe0ed5c136e81c3eead03dce3e7ddc8d2",
+      "renderer": "source H"
+    },
+    {
+      "layout": "film5",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "film5",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp",
+          "https://invio.click/tpl/dong-co/demo/album-05.webp"
+        ],
+        "texts": {
+          "title": "Minh & Lan",
+          "sub": "12.12.2026"
+        }
+      },
+      "baseline": "film5-480x270.png",
+      "sha256": "fa62d6ee76a4c5407b8c3c8f1dd295f00c190c0efb7c1409d8a9494c0513b2f5",
+      "renderer": "source H"
+    },
+    {
+      "layout": "film5",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "film5",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp",
+          "https://invio.click/tpl/dong-co/demo/album-05.webp"
+        ],
+        "texts": {
+          "title": "Minh & Lan",
+          "sub": "12.12.2026"
+        }
+      },
+      "baseline": "film5-270x480.png",
+      "sha256": "0f15e4010682655fd72442f39a34e44225cb51cf62320bcc8f4b624473e7cf3f",
+      "renderer": "source H"
+    },
+    {
+      "layout": "film5",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "film5",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp",
+          "https://invio.click/tpl/dong-co/demo/album-02.webp",
+          "https://invio.click/tpl/dong-co/demo/album-03.webp",
+          "https://invio.click/tpl/dong-co/demo/album-04.webp",
+          "https://invio.click/tpl/dong-co/demo/album-05.webp"
+        ],
+        "texts": {
+          "title": "Minh & Lan",
+          "sub": "12.12.2026"
+        }
+      },
+      "baseline": "film5-360x360.png",
+      "sha256": "df560bdf0d796a597a83e6002f070bfec9071c7be445d6078b485143202e89ff",
+      "renderer": "source H"
+    },
+    {
+      "layout": "heart",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "heart",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "heart-480x270.png",
+      "sha256": "a6678580bc665c4bd779e5264413f4a642cf205a279253a3f133eb2a08603bb8",
+      "renderer": "source H"
+    },
+    {
+      "layout": "heart",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "heart",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "heart-270x480.png",
+      "sha256": "53b27ffe840d391852910fcaa57223c38f8eb57394fce868e1292c14cf706a9c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "heart",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "heart",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "heart-360x360.png",
+      "sha256": "da1fce8d83bd61dd3ddb191b715dac2c38b671e993f1a2964e69bc33fdc58028",
+      "renderer": "source H"
+    },
+    {
+      "layout": "arch",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "arch",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "arch-480x270.png",
+      "sha256": "f0c9234fba700dbfd1bec91a218a31ddbf4e3ff13d850cdad0b9f81ca2e7b86c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "arch",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "arch",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "arch-270x480.png",
+      "sha256": "a8b24bb4e341e40bbc455574fd15b73c5e4c2f482c0b41d6a17b50c181fa646d",
+      "renderer": "source H"
+    },
+    {
+      "layout": "arch",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "arch",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "arch-360x360.png",
+      "sha256": "fcf54926c41c61cc5fe28fd222fc3ea38539e143e1fd8e982932407b4d498547",
+      "renderer": "source H"
+    },
+    {
+      "layout": "magazine",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "magazine",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Wedding issue",
+          "title": "Chuyện tình của chúng mình",
+          "sub": "Minh & Lan · 12.12.2026"
+        }
+      },
+      "baseline": "magazine-480x270.png",
+      "sha256": "77cba2bf4b86bfa5e5d61c61cf50997ca0253366c4593af9e8b9d02fea24820c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "magazine",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "magazine",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Wedding issue",
+          "title": "Chuyện tình của chúng mình",
+          "sub": "Minh & Lan · 12.12.2026"
+        }
+      },
+      "baseline": "magazine-270x480.png",
+      "sha256": "cf8dc325f52b22c27a353dbdd8f78fcfe700b0636fed8b59310f3b8923ad5ee7",
+      "renderer": "source H"
+    },
+    {
+      "layout": "magazine",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "magazine",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Wedding issue",
+          "title": "Chuyện tình của chúng mình",
+          "sub": "Minh & Lan · 12.12.2026"
+        }
+      },
+      "baseline": "magazine-360x360.png",
+      "sha256": "c483e41f3bf20f660293db8151e5ec6a13e856b8a061e9273783b6dd0d94e00e",
+      "renderer": "source H"
+    },
+    {
+      "layout": "story",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "story",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Chương 1",
+          "title": "Lần đầu gặp nhau",
+          "body": "Một buổi chiều rất bình thường, hai đứa tình cờ ngồi cạnh nhau — và từ đó, mọi ngày đều trở nên đặc biệt."
+        }
+      },
+      "baseline": "story-480x270.png",
+      "sha256": "e987d419fc3186fbe9d5ae060b09b3103e4fcff8e610feaffe1b5aacb7f4420c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "story",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "story",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Chương 1",
+          "title": "Lần đầu gặp nhau",
+          "body": "Một buổi chiều rất bình thường, hai đứa tình cờ ngồi cạnh nhau — và từ đó, mọi ngày đều trở nên đặc biệt."
+        }
+      },
+      "baseline": "story-270x480.png",
+      "sha256": "3ebe92e714c96e5ac81edeea0fe6edae9677757366d28f9dad187876799469fc",
+      "renderer": "source H"
+    },
+    {
+      "layout": "story",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "story",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Chương 1",
+          "title": "Lần đầu gặp nhau",
+          "body": "Một buổi chiều rất bình thường, hai đứa tình cờ ngồi cạnh nhau — và từ đó, mọi ngày đều trở nên đặc biệt."
+        }
+      },
+      "baseline": "story-360x360.png",
+      "sha256": "ed59accc96616b9722d2304b2a2b23c6bab212069779d324106c9703d2c76288",
+      "renderer": "source H"
+    },
+    {
+      "layout": "quote",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "quote",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "quote": "Yêu nhau là cùng nhìn về một hướng",
+          "by": "Minh & Lan"
+        }
+      },
+      "baseline": "quote-480x270.png",
+      "sha256": "9e62d7461f90aff8611695a20302eb99dab9b2ec22024cad6bec251f0f8f58f4",
+      "renderer": "source H"
+    },
+    {
+      "layout": "quote",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "quote",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "quote": "Yêu nhau là cùng nhìn về một hướng",
+          "by": "Minh & Lan"
+        }
+      },
+      "baseline": "quote-270x480.png",
+      "sha256": "02df2ea1450224eebb1b7c14fd5a9610751c91f1742c7332024a0e6cf069b773",
+      "renderer": "source H"
+    },
+    {
+      "layout": "quote",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "quote",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "quote": "Yêu nhau là cùng nhìn về một hướng",
+          "by": "Minh & Lan"
+        }
+      },
+      "baseline": "quote-360x360.png",
+      "sha256": "fef92d3d6ab63a43cdaf920f7e7ba4752e76dc5af8e03b681d8d7381c939845e",
+      "renderer": "source H"
+    },
+    {
+      "layout": "intro",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "intro",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026",
+          "venue": "Hà Nội"
+        }
+      },
+      "baseline": "intro-480x270.png",
+      "sha256": "952d30296e87d74199c783b4cb82523a56cbb03e762331595f36be3cfe27c479",
+      "renderer": "source H"
+    },
+    {
+      "layout": "intro",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "intro",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026",
+          "venue": "Hà Nội"
+        }
+      },
+      "baseline": "intro-270x480.png",
+      "sha256": "7c04239e1af113a7269523fae9589c6e764ca6367d8cc8c2100f891e1f04f14b",
+      "renderer": "source H"
+    },
+    {
+      "layout": "intro",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "intro",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026",
+          "venue": "Hà Nội"
+        }
+      },
+      "baseline": "intro-360x360.png",
+      "sha256": "2081efca8c1d39b76b970e593debd27f76217524297a8c5461684daaa923e66b",
+      "renderer": "source H"
+    },
+    {
+      "layout": "outro",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "outro",
+        "photos": [],
+        "texts": {
+          "title": "Thank you · Cảm ơn bạn",
+          "names": "Minh & Lan"
+        }
+      },
+      "baseline": "outro-480x270.png",
+      "sha256": "685103c565ff62ab8e25f01e94271b3b23c22fa17de6bc3eecae0caccd894aeb",
+      "renderer": "source H"
+    },
+    {
+      "layout": "outro",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "outro",
+        "photos": [],
+        "texts": {
+          "title": "Thank you · Cảm ơn bạn",
+          "names": "Minh & Lan"
+        }
+      },
+      "baseline": "outro-270x480.png",
+      "sha256": "59b10d2b34635d90b846aa35fc47bea02971af80ba1488b2366471519b99ca5a",
+      "renderer": "source H"
+    },
+    {
+      "layout": "outro",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "outro",
+        "photos": [],
+        "texts": {
+          "title": "Thank you · Cảm ơn bạn",
+          "names": "Minh & Lan"
+        }
+      },
+      "baseline": "outro-360x360.png",
+      "sha256": "18aa37ceeef4290c906c06ff9238f597b61c59a952e68580e68d349b501b12b0",
+      "renderer": "source H"
+    },
+    {
+      "layout": "textcard",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "textcard",
+        "photos": [],
+        "texts": {
+          "kicker": "Chương mới",
+          "title": "Từ hôm nay, mình là một nhà",
+          "body": "Cảm ơn gia đình và bạn bè đã luôn yêu thương, đồng hành cùng chúng mình."
+        }
+      },
+      "baseline": "textcard-480x270.png",
+      "sha256": "ffd8edcc63f22f5259ccf83e3645571822cd22b94a11b57d01814ad430e8b7e0",
+      "renderer": "source H"
+    },
+    {
+      "layout": "textcard",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "textcard",
+        "photos": [],
+        "texts": {
+          "kicker": "Chương mới",
+          "title": "Từ hôm nay, mình là một nhà",
+          "body": "Cảm ơn gia đình và bạn bè đã luôn yêu thương, đồng hành cùng chúng mình."
+        }
+      },
+      "baseline": "textcard-270x480.png",
+      "sha256": "416f13075e53c72ea3f4795cdbb7b233b41f3c43a46af3db80d748e65cb6d166",
+      "renderer": "source H"
+    },
+    {
+      "layout": "textcard",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "textcard",
+        "photos": [],
+        "texts": {
+          "kicker": "Chương mới",
+          "title": "Từ hôm nay, mình là một nhà",
+          "body": "Cảm ơn gia đình và bạn bè đã luôn yêu thương, đồng hành cùng chúng mình."
+        }
+      },
+      "baseline": "textcard-360x360.png",
+      "sha256": "e06e01f4b1b25d93c244282e0bacdcb43bbbf9c8d9ab7c5756684b841960c27a",
+      "renderer": "source H"
+    },
+    {
+      "layout": "cinema",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "cinema",
+        "photos": [],
+        "texts": {
+          "kicker": "Một bộ phim tình yêu",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "cinema-480x270.png",
+      "sha256": "7153929d03deff8b1e47e93baac571bd9a31bc1cdee0bda5462bc32a74b0f6d4",
+      "renderer": "source H"
+    },
+    {
+      "layout": "cinema",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "cinema",
+        "photos": [],
+        "texts": {
+          "kicker": "Một bộ phim tình yêu",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "cinema-270x480.png",
+      "sha256": "6e21d0a9c1d45d3e5013057723791e8b7f361a81b5b09fb2708493eab5f09169",
+      "renderer": "source H"
+    },
+    {
+      "layout": "cinema",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "cinema",
+        "photos": [],
+        "texts": {
+          "kicker": "Một bộ phim tình yêu",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "cinema-360x360.png",
+      "sha256": "0287b04b9d3fb34d4cc293ddddf931f4928e18465c6bcd05d66fdc670710788c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "albumCover",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "albumCover",
+        "photos": [],
+        "texts": {
+          "kicker": "Our wedding album",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "albumCover-480x270.png",
+      "sha256": "a3825f25f7793698726369f617e7dcec1d793160a4c1047f8f6fd049482b33c8",
+      "renderer": "source H"
+    },
+    {
+      "layout": "albumCover",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "albumCover",
+        "photos": [],
+        "texts": {
+          "kicker": "Our wedding album",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "albumCover-270x480.png",
+      "sha256": "ede9447cfde0e2072c553a15369657e1f804326efd76ad0e403ca2a721157683",
+      "renderer": "source H"
+    },
+    {
+      "layout": "albumCover",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "albumCover",
+        "photos": [],
+        "texts": {
+          "kicker": "Our wedding album",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "albumCover-360x360.png",
+      "sha256": "0e0fa9324902f46f577d501c5ef81dbda860b916ba39dfa0d2d67c105b51e99e",
+      "renderer": "source H"
+    },
+    {
+      "layout": "notebook",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "notebook",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Nhật ký tình yêu",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "notebook-480x270.png",
+      "sha256": "be5929d0a4afe232ba5035ff476ca2dd88aac7c2f7f6e2bfcf99dee1f9d25d24",
+      "renderer": "source H"
+    },
+    {
+      "layout": "notebook",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "notebook",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Nhật ký tình yêu",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "notebook-270x480.png",
+      "sha256": "ba70014aa8699053ea5e4a212ce9abd1501e6f63dc48b00a456f5304e18b02eb",
+      "renderer": "source H"
+    },
+    {
+      "layout": "notebook",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "notebook",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "kicker": "Nhật ký tình yêu",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "notebook-360x360.png",
+      "sha256": "b16a44915f65c971129e68691efacbbcbcf5936f066d4a7098a0fe1346339bf6",
+      "renderer": "source H"
+    },
+    {
+      "layout": "magCover",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "magCover",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "mast": "Wedding",
+          "kicker": "Số đặc biệt · 12.12.2026",
+          "names": "Minh & Lan",
+          "sub": "Câu chuyện tình yêu của chúng mình"
+        }
+      },
+      "baseline": "magCover-480x270.png",
+      "sha256": "2168709b022b2c7c112e21020dbdbf47707db68814df14b98de8e7b676c89e22",
+      "renderer": "source H"
+    },
+    {
+      "layout": "magCover",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "magCover",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "mast": "Wedding",
+          "kicker": "Số đặc biệt · 12.12.2026",
+          "names": "Minh & Lan",
+          "sub": "Câu chuyện tình yêu của chúng mình"
+        }
+      },
+      "baseline": "magCover-270x480.png",
+      "sha256": "0b760bfa591cb6e35be75fb5fd120c8c88ddb536df1e7860dfa918cf904b25c6",
+      "renderer": "source H"
+    },
+    {
+      "layout": "magCover",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "magCover",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "mast": "Wedding",
+          "kicker": "Số đặc biệt · 12.12.2026",
+          "names": "Minh & Lan",
+          "sub": "Câu chuyện tình yêu của chúng mình"
+        }
+      },
+      "baseline": "magCover-360x360.png",
+      "sha256": "e4ad35be14cfb09f4091c7c944e5816c0cd9fbfbd144cbb129e1a97ccb59390a",
+      "renderer": "source H"
+    },
+    {
+      "layout": "envelope",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "envelope",
+        "photos": [],
+        "texts": {
+          "kicker": "Trân trọng kính mời",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "envelope-480x270.png",
+      "sha256": "eea4f0a8537d9ae39eb0a5df034b36d26b62fbc127b1c205c013cbccb5aec453",
+      "renderer": "source H"
+    },
+    {
+      "layout": "envelope",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "envelope",
+        "photos": [],
+        "texts": {
+          "kicker": "Trân trọng kính mời",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "envelope-270x480.png",
+      "sha256": "1401e953aaca67b7a8d7be50e36bf4f6e784f779742345165b06682a156336df",
+      "renderer": "source H"
+    },
+    {
+      "layout": "envelope",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "envelope",
+        "photos": [],
+        "texts": {
+          "kicker": "Trân trọng kính mời",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "envelope-360x360.png",
+      "sha256": "c725a1ad13c1b983ee9a4b2d15629c0b0bb98848c54be5bbb5e0e0101d1aa76c",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroidCam",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroidCam",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "polaroidCam-480x270.png",
+      "sha256": "b87db4c520a79c8573bcfb710f4fc7559dd9b554d11a0cbf7ff9293c6637a365",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroidCam",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroidCam",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "polaroidCam-270x480.png",
+      "sha256": "1ba4312295c922df69013e87f2381762fdcafbefd5be0528bdb500b40c4560cf",
+      "renderer": "source H"
+    },
+    {
+      "layout": "polaroidCam",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "polaroidCam",
+        "photos": [
+          "https://invio.click/tpl/dong-co/demo/album-01.webp"
+        ],
+        "texts": {
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "polaroidCam-360x360.png",
+      "sha256": "42b16491e12fbc88617a4f7edf6963f0fc321e01a5eb914010f2ba4da1550eca",
+      "renderer": "source H"
+    },
+    {
+      "layout": "candles",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "candles",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "candles-480x270.png",
+      "sha256": "cb4d3ffb4f08c43a96515f87b1dd12c186b9ad201b63e04af1098906a2495ea9",
+      "renderer": "source H"
+    },
+    {
+      "layout": "candles",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "candles",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "candles-270x480.png",
+      "sha256": "dabc2659fcacc59ba9b9773a30e81c405185ab489ba2c9c80ce9f19e540b103d",
+      "renderer": "source H"
+    },
+    {
+      "layout": "candles",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "candles",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026"
+        }
+      },
+      "baseline": "candles-360x360.png",
+      "sha256": "58582514966026a4879639055db7847f73f1544293b41d8df092f4c53168bc4f",
+      "renderer": "source H"
+    },
+    {
+      "layout": "minimal",
+      "size": {
+        "width": 480,
+        "height": 270
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "minimal",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026",
+          "venue": "Hà Nội"
+        }
+      },
+      "baseline": "minimal-480x270.png",
+      "sha256": "52277e6a9f954abde962a78f2056e94031937338c333b876752c93e2486f7260",
+      "renderer": "source H"
+    },
+    {
+      "layout": "minimal",
+      "size": {
+        "width": 270,
+        "height": 480
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "minimal",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026",
+          "venue": "Hà Nội"
+        }
+      },
+      "baseline": "minimal-270x480.png",
+      "sha256": "ac8e9c6d3e68ac5275e643132f1befc586df98c286aca7e45824417fd2149520",
+      "renderer": "source H"
+    },
+    {
+      "layout": "minimal",
+      "size": {
+        "width": 360,
+        "height": 360
+      },
+      "scene": {
+        "id": "fixture",
+        "layout": "minimal",
+        "photos": [],
+        "texts": {
+          "kicker": "We're getting married",
+          "names": "Minh & Lan",
+          "date": "12.12.2026",
+          "venue": "Hà Nội"
+        }
+      },
+      "baseline": "minimal-360x360.png",
+      "sha256": "c658896d779eb289654aec73a3c6ef16c4e4ad77925056e66d1c80ae1a6abd9e",
+      "renderer": "source H"
+    }
+  ],
+  "missing": [
+    "https://invio.click/dang-nhap?_rsc=tBGQbYNz9nrqMfWR",
+    "https://invio.click/dang-ky?_rsc=tBGQbYNz9nrqMfWR",
+    "https://invio.click/favicon_2.ico",
+    "https://invio.click/favicon_2.png"
+  ],
+  "photoAssets": [
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-01.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-01.webp",
+      "sha256": "4d40ff7cdca56fe63343527eecf5cf78b568f5e80f95a9c30f4d467df9935211"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-02.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-02.webp",
+      "sha256": "f6084721b0d933aa4aa8a7c9a45acf150891bb60333b46db4793e3bf43ffff80"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-03.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-03.webp",
+      "sha256": "b4a1e6ebf788a3a941a12c175db2be43ebf058e398f2081a4aa0f20184a22583"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-04.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-04.webp",
+      "sha256": "718d329064aa1b5e006675eceb81c5f41312412332333725839738baa73407ce"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-05.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-05.webp",
+      "sha256": "98b12b73bc29133879cbb29d0777c3abecd67cdb1ee2de10f1adea284ccdc54e"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-06.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-06.webp",
+      "sha256": "9d593e84bccb28e3ca3ef7d24e6dc95090b28f1945e99d04300b76da72148b26"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-07.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-07.webp",
+      "sha256": "cc3995d2e6e06b267a2102af925e08333fa632bb72d5c774821c7e6c5acadf44"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-08.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-08.webp",
+      "sha256": "4ea257f6da068e682a1a861647ea6989d32abc219516df6fc518078e2d51d953"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-09.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-09.webp",
+      "sha256": "8d7532a5581ab8bb031acf9f3f9efaf9a7aa606dcf0e64d188578f1c31e5a9ca"
+    },
+    {
+      "url": "https://invio.click/tpl/dong-co/demo/album-10.webp",
+      "file": "files/invio.click/tpl/dong-co/demo/album-10.webp",
+      "sha256": "14b040d99adb3dcc3679189f3d10920c0ab469f0a246729124f7aa051d1e8438"
+    }
+  ],
+  "browserVersion": "156.0.8078.4",
+  "layouts": {
+    "single": {
+      "name": "Ảnh tràn màn",
+      "group": "photo",
+      "photos": 1,
+      "texts": []
+    },
+    "framed": {
+      "name": "Ảnh đơn viền trắng",
+      "group": "photo",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "caption",
+          "label": "Chú thích"
+        }
+      ]
+    },
+    "easel": {
+      "name": "Ảnh trên giá",
+      "group": "photo",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "caption",
+          "label": "Chú thích"
+        }
+      ]
+    },
+    "gallery3d": {
+      "name": "Phòng trưng bày 3D",
+      "group": "photo",
+      "photos": 3,
+      "texts": []
+    },
+    "duo": {
+      "name": "Cặp ảnh",
+      "group": "photo",
+      "photos": 2,
+      "texts": []
+    },
+    "trio": {
+      "name": "Ba ảnh",
+      "group": "photo",
+      "photos": 3,
+      "texts": []
+    },
+    "grid4": {
+      "name": "Ghép 4 ảnh",
+      "group": "photo",
+      "photos": 4,
+      "texts": []
+    },
+    "scrapbook": {
+      "name": "Sổ tay dán ảnh",
+      "group": "memory",
+      "photos": 4,
+      "texts": []
+    },
+    "polaroid": {
+      "name": "2 ảnh polaroid",
+      "group": "memory",
+      "photos": 2,
+      "texts": [
+        {
+          "key": "c1",
+          "label": "Chú thích ảnh 1"
+        },
+        {
+          "key": "c2",
+          "label": "Chú thích ảnh 2"
+        }
+      ]
+    },
+    "polaroid3": {
+      "name": "3 ảnh polaroid",
+      "group": "memory",
+      "photos": 3,
+      "texts": [
+        {
+          "key": "c1",
+          "label": "Chú thích ảnh 1"
+        },
+        {
+          "key": "c2",
+          "label": "Chú thích ảnh 2"
+        },
+        {
+          "key": "c3",
+          "label": "Chú thích ảnh 3"
+        }
+      ]
+    },
+    "filmstrip": {
+      "name": "Dải phim 3 ảnh",
+      "group": "memory",
+      "photos": 3,
+      "texts": [
+        {
+          "key": "caption",
+          "label": "Dòng chữ"
+        }
+      ]
+    },
+    "film5": {
+      "name": "Dải phim 5 ảnh",
+      "group": "memory",
+      "photos": 5,
+      "texts": [
+        {
+          "key": "title",
+          "label": "Tiêu đề"
+        },
+        {
+          "key": "sub",
+          "label": "Dòng dưới"
+        }
+      ]
+    },
+    "heart": {
+      "name": "Khung trái tim",
+      "group": "memory",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "arch": {
+      "name": "Cổng vòm",
+      "group": "story",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "magazine": {
+      "name": "Tạp chí",
+      "group": "story",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề"
+        },
+        {
+          "key": "sub",
+          "label": "Mô tả"
+        }
+      ]
+    },
+    "story": {
+      "name": "Câu chuyện",
+      "group": "story",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề"
+        },
+        {
+          "key": "body",
+          "label": "Đoạn kể"
+        }
+      ]
+    },
+    "quote": {
+      "name": "Trích dẫn trên ảnh",
+      "group": "story",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "quote",
+          "label": "Câu trích dẫn"
+        },
+        {
+          "key": "by",
+          "label": "Tên"
+        }
+      ]
+    },
+    "intro": {
+      "name": "Thẻ mở đầu",
+      "group": "card",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        },
+        {
+          "key": "venue",
+          "label": "Nơi tổ chức"
+        }
+      ]
+    },
+    "outro": {
+      "name": "Thẻ kết thúc",
+      "group": "card",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "title",
+          "label": "Lời cảm ơn"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        }
+      ]
+    },
+    "textcard": {
+      "name": "Cảnh chữ",
+      "group": "card",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề"
+        },
+        {
+          "key": "body",
+          "label": "Nội dung"
+        }
+      ]
+    },
+    "cinema": {
+      "name": "Rạp chiếu phim",
+      "group": "opening",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "albumCover": {
+      "name": "Bìa album",
+      "group": "opening",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "notebook": {
+      "name": "Trang sổ tay",
+      "group": "opening",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "magCover": {
+      "name": "Bìa tạp chí",
+      "group": "opening",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "mast",
+          "label": "Tên tạp chí"
+        },
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "sub",
+          "label": "Dòng giới thiệu"
+        }
+      ]
+    },
+    "envelope": {
+      "name": "Phong bì sáp",
+      "group": "opening",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "polaroidCam": {
+      "name": "Máy ảnh polaroid",
+      "group": "opening",
+      "photos": 1,
+      "texts": [
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "candles": {
+      "name": "Ánh nến",
+      "group": "opening",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        }
+      ]
+    },
+    "minimal": {
+      "name": "Tối giản",
+      "group": "opening",
+      "photos": 0,
+      "texts": [
+        {
+          "key": "kicker",
+          "label": "Dòng nhỏ"
+        },
+        {
+          "key": "names",
+          "label": "Tên"
+        },
+        {
+          "key": "date",
+          "label": "Ngày"
+        },
+        {
+          "key": "venue",
+          "label": "Nơi tổ chức"
+        }
+      ]
+    }
+  },
+  "presets": [
+    {
+      "id": "album",
+      "name": "Album tình yêu",
+      "styleId": "lang-man",
+      "backdrop": "roses",
+      "body": [
+        "single",
+        "polaroid3",
+        "duo",
+        "heart",
+        "single",
+        "trio",
+        "quote",
+        "grid4",
+        "framed"
+      ]
+    },
+    {
+      "id": "so-tay",
+      "name": "Sổ tay kỷ niệm",
+      "styleId": "ngot-ngao",
+      "backdrop": "paper",
+      "body": [
+        "scrapbook",
+        "story",
+        "single",
+        "polaroid3",
+        "heart",
+        "textcard",
+        "framed",
+        "duo"
+      ]
+    },
+    {
+      "id": "phim",
+      "name": "Thước phim xưa",
+      "styleId": "phim-xua",
+      "backdrop": "film",
+      "body": [
+        "single",
+        "film5",
+        "polaroid3",
+        "single",
+        "quote",
+        "filmstrip",
+        "framed",
+        "duo"
+      ]
+    },
+    {
+      "id": "tap-chi",
+      "name": "Tạp chí cưới",
+      "styleId": "hien-dai",
+      "backdrop": "editorial",
+      "body": [
+        "magazine",
+        "single",
+        "story",
+        "duo",
+        "arch",
+        "grid4",
+        "single",
+        "trio"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Studio 3D",
+      "styleId": "studio",
+      "backdrop": "studio",
+      "body": [
+        "easel",
+        "gallery3d",
+        "single",
+        "duo",
+        "easel",
+        "trio",
+        "framed",
+        "single"
+      ]
+    },
+    {
+      "id": "co-dien",
+      "name": "Thiệp cổ điển",
+      "styleId": "lang-man",
+      "backdrop": "damask",
+      "body": [
+        "arch",
+        "framed",
+        "single",
+        "textcard",
+        "polaroid3",
+        "single",
+        "heart",
+        "duo"
+      ]
+    },
+    {
+      "id": "polaroid",
+      "name": "Kỷ niệm polaroid",
+      "styleId": "ngot-ngao",
+      "backdrop": "confetti",
+      "body": [
+        "polaroid3",
+        "single",
+        "scrapbook",
+        "polaroid",
+        "duo",
+        "framed",
+        "quote"
+      ]
+    },
+    {
+      "id": "tinh-nghich",
+      "name": "Tinh nghịch",
+      "styleId": "tinh-nghich",
+      "backdrop": "doodle",
+      "body": [
+        "polaroid3",
+        "single",
+        "scrapbook",
+        "heart",
+        "duo",
+        "polaroid",
+        "single",
+        "grid4"
+      ]
+    },
+    {
+      "id": "anh-nen",
+      "name": "Đêm ánh nến",
+      "styleId": "anh-nen",
+      "backdrop": "bokeh",
+      "body": [
+        "single",
+        "quote",
+        "trio",
+        "heart",
+        "single",
+        "duo",
+        "framed"
+      ]
+    },
+    {
+      "id": "toi-gian",
+      "name": "Tối giản",
+      "styleId": "hien-dai",
+      "backdrop": "lines",
+      "body": [
+        "single"
+      ]
+    }
+  ],
+  "style": {
+    "id": "hien-dai",
+    "name": "Hiện đại",
+    "desc": "Quét chéo · lấp lánh tối giản",
+    "transitions": [
+      {
+        "name": "directionalwipe",
+        "params": {
+          "direction": [
+            1,
+            -1
+          ],
+          "smoothness": 0.4
+        }
+      },
+      {
+        "name": "SimpleZoom"
+      },
+      {
+        "name": "LinearBlur"
+      },
+      {
+        "name": "crosswarp"
+      }
+    ],
+    "overlay": 3,
+    "sepia": 0,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "tintAmt": 0,
+    "grain": 0.015,
+    "vignette": 0.2,
+    "flicker": 0,
+    "card": {
+      "bg": [
+        "#FBFAF8",
+        "#ECE7E1"
+      ],
+      "ink": "#2B2433",
+      "accent": "#B08A4F",
+      "kicker": "We're getting married",
+      "outro": "Thank you · Cảm ơn bạn"
+    },
+    "swatch": [
+      "#ECE7E1",
+      "#2B2433"
+    ]
+  },
+  "template": {
+    "id": "co-dien",
+    "name": "Thiệp cổ điển",
+    "desc": "Thiệp trượt ra · cổng vòm · hoa văn gấm",
+    "styleId": "lang-man",
+    "special": "CardSlide",
+    "backdrop": "damask",
+    "body": [
+      "arch",
+      "framed",
+      "single",
+      "textcard",
+      "polaroid3",
+      "single",
+      "heart",
+      "duo"
+    ],
+    "preview": [
+      "#F3EBDD",
+      "#8A5A44"
+    ]
+  },
+  "settings": {
+    "display": "vibes",
+    "body": "lora",
+    "scale": 1.3,
+    "ink": null,
+    "accent": null
+  },
+  "pal": {
+    "bg": [
+      "#FBFAF8",
+      "#ECE7E1"
+    ],
+    "ink": "#2B2433",
+    "accent": "#B08A4F",
+    "dark": false,
+    "theme": "damask"
+  },
+  "actualFontMeta": {
+    "cormorant": {
+      "id": "cormorant",
+      "name": "Cormorant nghiêng",
+      "group": "display",
+      "family": "'Cormorant Garamond', 'Cormorant Garamond Fallback'",
+      "variable": "__variable_7378e2",
+      "weight": 600,
+      "bold": 600,
+      "italic": true,
+      "scale": 1,
+      "loaded": false
+    },
+    "playfair": {
+      "id": "playfair",
+      "name": "Playfair nghiêng",
+      "group": "display",
+      "family": "'Playfair Display', 'Playfair Display Fallback'",
+      "variable": "__variable_dd1944",
+      "weight": 500,
+      "bold": 500,
+      "italic": true,
+      "scale": 1,
+      "loaded": false
+    },
+    "garamond": {
+      "id": "garamond",
+      "name": "Garamond nghiêng",
+      "group": "display",
+      "family": "'EB Garamond', 'EB Garamond Fallback'",
+      "variable": "__variable_8864b3",
+      "weight": 500,
+      "bold": 600,
+      "italic": true,
+      "scale": 1,
+      "loaded": false
+    },
+    "fraunces": {
+      "id": "fraunces",
+      "name": "Fraunces",
+      "group": "display",
+      "family": "'Fraunces', 'Fraunces Fallback'",
+      "variable": "__variable_e79364",
+      "weight": 600,
+      "bold": 600,
+      "italic": true,
+      "scale": 1,
+      "loaded": false
+    },
+    "noto": {
+      "id": "noto",
+      "name": "Noto Serif",
+      "group": "display",
+      "family": "'Noto Serif', 'Noto Serif Fallback'",
+      "variable": "__variable_139116",
+      "weight": 400,
+      "bold": 600,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "corsc": {
+      "id": "corsc",
+      "name": "Cormorant in hoa",
+      "group": "display",
+      "family": "'Cormorant SC', 'Cormorant SC Fallback'",
+      "variable": "__variable_bc71a6",
+      "weight": 500,
+      "bold": 600,
+      "italic": false,
+      "scale": 1,
+      "loaded": true
+    },
+    "vibes": {
+      "id": "vibes",
+      "name": "Great Vibes (viết tay)",
+      "group": "display",
+      "family": "'Great Vibes', 'Great Vibes Fallback'",
+      "variable": "__variable_3ed822",
+      "weight": 400,
+      "bold": 400,
+      "italic": false,
+      "scale": 1.3,
+      "loaded": true
+    },
+    "dancing": {
+      "id": "dancing",
+      "name": "Dancing Script",
+      "group": "display",
+      "family": "'Dancing Script', 'Dancing Script Fallback'",
+      "variable": "__variable_08730e",
+      "weight": 700,
+      "bold": 700,
+      "italic": false,
+      "scale": 1.12,
+      "loaded": true
+    },
+    "pinyon": {
+      "id": "pinyon",
+      "name": "Pinyon Script",
+      "group": "display",
+      "family": "'Pinyon Script', 'Pinyon Script Fallback'",
+      "variable": "__variable_38b7da",
+      "weight": 400,
+      "bold": 400,
+      "italic": false,
+      "scale": 1.28,
+      "loaded": false
+    },
+    "patrick": {
+      "id": "patrick",
+      "name": "Patrick Hand",
+      "group": "display",
+      "family": "'Patrick Hand', 'Patrick Hand Fallback'",
+      "variable": "__variable_40e994",
+      "weight": 400,
+      "bold": 400,
+      "italic": false,
+      "scale": 1.08,
+      "loaded": false
+    },
+    "baloo": {
+      "id": "baloo",
+      "name": "Baloo (tròn, dễ thương)",
+      "group": "display",
+      "family": "'Baloo 2', 'Baloo 2 Fallback'",
+      "variable": "__variable_9b7c10",
+      "weight": 500,
+      "bold": 700,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "bvp": {
+      "id": "bvp",
+      "name": "Be Vietnam Pro",
+      "group": "body",
+      "family": "'Be Vietnam Pro', 'Be Vietnam Pro Fallback'",
+      "variable": "__variable_0b5971",
+      "weight": 400,
+      "bold": 600,
+      "italic": false,
+      "scale": 1,
+      "loaded": true
+    },
+    "inter": {
+      "id": "inter",
+      "name": "Inter",
+      "group": "body",
+      "family": "'Inter', 'Inter Fallback'",
+      "variable": "__variable_b940a7",
+      "weight": 400,
+      "bold": 600,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "montserrat": {
+      "id": "montserrat",
+      "name": "Montserrat",
+      "group": "body",
+      "family": "'Montserrat', 'Montserrat Fallback'",
+      "variable": "__variable_768447",
+      "weight": 400,
+      "bold": 600,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "quicksand": {
+      "id": "quicksand",
+      "name": "Quicksand",
+      "group": "body",
+      "family": "'Quicksand', 'Quicksand Fallback'",
+      "variable": "__variable_bd8372",
+      "weight": 500,
+      "bold": 700,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "nunito": {
+      "id": "nunito",
+      "name": "Nunito",
+      "group": "body",
+      "family": "'Nunito', 'Nunito Fallback'",
+      "variable": "__variable_425606",
+      "weight": 400,
+      "bold": 700,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "lora": {
+      "id": "lora",
+      "name": "Lora",
+      "group": "body",
+      "family": "'Lora', 'Lora Fallback'",
+      "variable": "__variable_43be65",
+      "weight": 400,
+      "bold": 500,
+      "italic": false,
+      "scale": 1,
+      "loaded": true
+    },
+    "oswald": {
+      "id": "oswald",
+      "name": "Oswald",
+      "group": "body",
+      "family": "'Oswald', 'Oswald Fallback'",
+      "variable": "__variable_cf2852",
+      "weight": 300,
+      "bold": 600,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    },
+    "hy": {
+      "id": "hy",
+      "name": "Hỷ",
+      "group": "display",
+      "family": "'notoHy', 'notoHy Fallback'",
+      "variable": "__variable_0be31a",
+      "weight": 900,
+      "bold": 900,
+      "italic": false,
+      "scale": 1,
+      "loaded": false
+    }
+  }
+}

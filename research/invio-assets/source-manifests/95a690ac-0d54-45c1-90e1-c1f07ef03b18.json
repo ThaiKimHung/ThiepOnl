@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "bc8a9f3fe154f701",
+      "kind": "image",
+      "name": "hoa-giay.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/95a690ac-0d54-45c1-90e1-c1f07ef03b18/bc8a9f3fe154f701.webp",
+      "url": "https://invio.click/tpl/nhung-hy/decor/hoa-giay.webp?v=b3acaaca"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0991d0d03db9684b",
+      "kind": "image",
+      "name": "may-vang.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/95a690ac-0d54-45c1-90e1-c1f07ef03b18/0991d0d03db9684b.webp",
+      "url": "https://invio.click/tpl/nhung-hy/decor/may-vang.webp?v=65616636"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0998a4a48e628f2e",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/95a690ac-0d54-45c1-90e1-c1f07ef03b18/0998a4a48e628f2e.webp",
+      "url": "https://invio.click/tpl/nhung-hy/demo/bia.webp?v=8d3e3571"
+    },
+    {
+      "contentType": "text/css",
+      "id": "68fde0344a212657",
+      "kind": "stylesheet",
+      "name": "da18d3093945c565.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/95a690ac-0d54-45c1-90e1-c1f07ef03b18/68fde0344a212657.css",
+      "url": "https://invio.click/_next/static/css/da18d3093945c565.css"
+    },
+    {
+      "contentType": "text/css",
+      "id": "733f0730ec2b85e0",
+      "kind": "stylesheet",
+      "name": "5e032683623c8fd7.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/95a690ac-0d54-45c1-90e1-c1f07ef03b18/733f0730ec2b85e0.css",
+      "url": "https://invio.click/_next/static/css/5e032683623c8fd7.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "259dfd5f30e76e0f",
+      "kind": "font",
+      "name": "8a4fb62be66985ed-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/95a690ac-0d54-45c1-90e1-c1f07ef03b18/259dfd5f30e76e0f.woff2",
+      "url": "https://invio.click/_next/static/media/8a4fb62be66985ed-s.woff2"
+    }
+  ],
+  "failures": []
+}

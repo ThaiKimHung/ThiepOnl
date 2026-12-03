@@ -1,0 +1,93 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "ef0c18e983d051d2",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/ef0c18e983d051d2.webp",
+      "url": "https://invio.click/tpl/do-son/demo/bia.webp?v=a43476a1"
+    },
+    {
+      "contentType": "text/css",
+      "id": "16542d93714fa36c",
+      "kind": "stylesheet",
+      "name": "6b66120dfbd18e0c.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/16542d93714fa36c.css",
+      "url": "https://invio.click/_next/static/css/6b66120dfbd18e0c.css"
+    },
+    {
+      "contentType": "text/css",
+      "id": "2386acaf62e76a47",
+      "kind": "stylesheet",
+      "name": "8f92828857b10dbb.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/2386acaf62e76a47.css",
+      "url": "https://invio.click/_next/static/css/8f92828857b10dbb.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "0920d7b3b595fe35",
+      "kind": "font",
+      "name": "8201559e247ad180-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/0920d7b3b595fe35.woff2",
+      "url": "https://invio.click/_next/static/media/8201559e247ad180-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "a86dac846cd6ab58",
+      "kind": "font",
+      "name": "25ab8995c98996d7-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/a86dac846cd6ab58.woff2",
+      "url": "https://invio.click/_next/static/media/25ab8995c98996d7-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "d8b9c9072de7e573",
+      "kind": "font",
+      "name": "e11f95d95ac59fa4-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/d8b9c9072de7e573.woff2",
+      "url": "https://invio.click/_next/static/media/e11f95d95ac59fa4-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "474d00ca1053793d",
+      "kind": "font",
+      "name": "cd79e1ff94fa521b-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/474d00ca1053793d.woff2",
+      "url": "https://invio.click/_next/static/media/cd79e1ff94fa521b-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "c38875942d020433",
+      "kind": "font",
+      "name": "2173e4bb28c315da-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/c38875942d020433.woff2",
+      "url": "https://invio.click/_next/static/media/2173e4bb28c315da-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "b3745f9370c4d791",
+      "kind": "font",
+      "name": "00f4982f357db61e-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/b3745f9370c4d791.woff2",
+      "url": "https://invio.click/_next/static/media/00f4982f357db61e-s.woff2"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7abcd0ccb13df92a",
+      "kind": "image",
+      "name": "chu-re.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/7abcd0ccb13df92a.webp",
+      "url": "https://invio.click/tpl/do-son/demo/chu-re.webp?v=7ed7e868"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "187b64b0fd9f2726",
+      "kind": "image",
+      "name": "co-dau.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b539f5ef-f952-47b1-b6fe-b6a7ac9d79a7/187b64b0fd9f2726.webp",
+      "url": "https://invio.click/tpl/do-son/demo/co-dau.webp?v=513bfd60"
+    }
+  ],
+  "failures": []
+}

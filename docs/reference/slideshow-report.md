@@ -1,0 +1,7 @@
+# Báo cáo trình chiếu
+
+Metadata tham chiếu được lưu cục bộ: 28 bố cục, 10 mẫu, 8 gói hiệu ứng, 21 ID chuyển cảnh, 19 kiểu chữ và nền video. Schema V2 giữ lớp chữ, sticker, crop và dữ liệu cấu hình cũ; editor lưu qua draft có revision. Xem trước và xuất dùng cùng renderer theo timestamp; ảnh và video nền lỗi được báo thay vì âm thầm bỏ qua. Nhạc xem trước không khởi động lại mỗi khi chuỗi ảnh lặp. Năm bản synth dựng từ melody/hợp âm nguồn bằng OfflineAudioContext, xuất WAV cho preview và ghép video.
+
+Renderer V2 hiện vẽ các slot, khung, mask tim/vòm, text, sticker, chuyển động và hiệu ứng nền; các bố cục ngoài nhóm legacy vẫn chủ yếu dùng hình học lưới gần đúng. Các ID chuyển cảnh nguồn được ánh xạ sang hiệu ứng Canvas hiện có, không phải shader nguồn. Typography, preset opening, kéo thả trên thiết bị cảm ứng và các bố cục/chuyển cảnh chưa được đối chiếu đầy đủ với nguồn. Vì vậy không thể khẳng định tương đương hình ảnh hoặc hoàn tất mọi tiêu chí S1–S2. Cần kiểm thử screenshot 28 bố cục × 3 tỉ lệ và kiểm thử media lỗi, seek, touch, keyboard, MP4 trước khi nghiệm thu.
+
+Kiểm thử hợp đồng schema/commands/font/synth: 10 test đạt tại thời điểm thực hiện. `npm run typecheck` đạt. `npm run build` đạt sau các thay đổi synth và editor (có cảnh báo chunk lớn của Vite). Kiểm thử Chromium bằng cấu hình mặc định bị SIGABRT trong sandbox khi khởi chạy; cấu hình máy chủ/cached Chromium do agent tích hợp cung cấp đã chạy thử nghiệm lưu/reload V2 thành công trước các thay đổi giao diện sau đó.

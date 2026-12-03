@@ -1,0 +1,77 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "e24dc79dc60a6e95",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/e24dc79dc60a6e95.webp",
+      "url": "https://invio.click/tpl/hy-su-vintage/demo/bia.webp?v=97b3f4a5"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "bbda8bb661ac5275",
+      "kind": "image",
+      "name": "hoa-nen-bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/bbda8bb661ac5275.webp",
+      "url": "https://invio.click/tpl/hy-su-vintage/decor/hoa-nen-bia.webp"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "82dd3ab182e18d36",
+      "kind": "image",
+      "name": "hoa-tim.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/82dd3ab182e18d36.webp",
+      "url": "https://invio.click/tpl/hy-su-vintage/decor/hoa-tim.webp"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "47d3740fcb3d5ae9",
+      "kind": "image",
+      "name": "nha-tho.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/47d3740fcb3d5ae9.webp",
+      "url": "https://invio.click/tpl/hy-su-vintage/decor/nha-tho.webp"
+    },
+    {
+      "contentType": "text/css",
+      "id": "d4b09375cf504afa",
+      "kind": "stylesheet",
+      "name": "7b4c1a04d730ca39.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/d4b09375cf504afa.css",
+      "url": "https://invio.click/_next/static/css/7b4c1a04d730ca39.css"
+    },
+    {
+      "contentType": "text/css",
+      "id": "84606aab28fc074b",
+      "kind": "stylesheet",
+      "name": "96fbc5d3f919f4c1.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/84606aab28fc074b.css",
+      "url": "https://invio.click/_next/static/css/96fbc5d3f919f4c1.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "809b217395e7ecb5",
+      "kind": "font",
+      "name": "024ead497118aa23-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/809b217395e7ecb5.woff2",
+      "url": "https://invio.click/_next/static/media/024ead497118aa23-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "553bf8f8d5009697",
+      "kind": "font",
+      "name": "325259dae461ae2a-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/553bf8f8d5009697.woff2",
+      "url": "https://invio.click/_next/static/media/325259dae461ae2a-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "e53ec7e095a2a20b",
+      "kind": "font",
+      "name": "0e9d289c6eb42bf7-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/4a238a55-4437-4964-bb46-63c3719fe6f4/e53ec7e095a2a20b.woff2",
+      "url": "https://invio.click/_next/static/media/0e9d289c6eb42bf7-s.woff2"
+    }
+  ],
+  "failures": []
+}

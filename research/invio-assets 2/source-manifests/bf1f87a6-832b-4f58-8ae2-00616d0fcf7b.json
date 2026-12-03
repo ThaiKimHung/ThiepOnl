@@ -1,0 +1,197 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "3d9a28d97119f045",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/3d9a28d97119f045.webp",
+      "url": "https://invio.click/tpl/hoai-niem/demo/bia.webp?v=044f719e"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5731a8f365bca2a5",
+      "kind": "image",
+      "name": "may-anh.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/5731a8f365bca2a5.webp",
+      "url": "https://invio.click/tpl/hoai-niem/decor/may-anh.webp?v=1239e91d"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a6ee70a6cbc6bee0",
+      "kind": "image",
+      "name": "may-treo.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/a6ee70a6cbc6bee0.webp",
+      "url": "https://invio.click/tpl/hoai-niem/decor/may-treo.webp?v=325e0945"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7decab320f407ca7",
+      "kind": "image",
+      "name": "polaroid-ve.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/7decab320f407ca7.webp",
+      "url": "https://invio.click/tpl/hoai-niem/decor/polaroid-ve.webp?v=a566654a"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "d62033bae9b82b82",
+      "kind": "image",
+      "name": "may-hoa.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/d62033bae9b82b82.webp",
+      "url": "https://invio.click/tpl/hoai-niem/decor/may-hoa.webp?v=1bf1fbc8"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "de876d9d27cbd53c",
+      "kind": "image",
+      "name": "hop-qua.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/de876d9d27cbd53c.webp",
+      "url": "https://invio.click/tpl/hoai-niem/decor/hop-qua.webp?v=6223fb37"
+    },
+    {
+      "contentType": "text/css",
+      "id": "ecddc164d3e7feb1",
+      "kind": "stylesheet",
+      "name": "b10190737002a679.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/ecddc164d3e7feb1.css",
+      "url": "https://invio.click/_next/static/css/b10190737002a679.css"
+    },
+    {
+      "contentType": "text/css",
+      "id": "068211b097b7f5c9",
+      "kind": "stylesheet",
+      "name": "e38667e7aa28db20.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/068211b097b7f5c9.css",
+      "url": "https://invio.click/_next/static/css/e38667e7aa28db20.css"
+    },
+    {
+      "contentType": "text/css",
+      "id": "494c6d94b0a20461",
+      "kind": "stylesheet",
+      "name": "c9bc1aea90a5e545.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/494c6d94b0a20461.css",
+      "url": "https://invio.click/_next/static/css/c9bc1aea90a5e545.css"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "e2a2524a0234ddd6",
+      "kind": "image",
+      "name": "phim.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/e2a2524a0234ddd6.webp",
+      "url": "https://invio.click/tpl/hoai-niem/decor/phim.webp?v=7bcb9457"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "7b135cfdb52a8dfb",
+      "kind": "font",
+      "name": "8a86f4446df1a16e-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/7b135cfdb52a8dfb.woff2",
+      "url": "https://invio.click/_next/static/media/8a86f4446df1a16e-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "90d102332b6e0240",
+      "kind": "font",
+      "name": "a736042c9ebfac04-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/90d102332b6e0240.woff2",
+      "url": "https://invio.click/_next/static/media/a736042c9ebfac04-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "28d11830365a8f63",
+      "kind": "font",
+      "name": "e210f091ebfac73b-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/28d11830365a8f63.woff2",
+      "url": "https://invio.click/_next/static/media/e210f091ebfac73b-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "6f8e0a8107238c00",
+      "kind": "font",
+      "name": "78d0dd042ac6d54d-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/6f8e0a8107238c00.woff2",
+      "url": "https://invio.click/_next/static/media/78d0dd042ac6d54d-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "dc372f5756178848",
+      "kind": "font",
+      "name": "eaead17c7dbfcd5d-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/dc372f5756178848.woff2",
+      "url": "https://invio.click/_next/static/media/eaead17c7dbfcd5d-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "331e0fb3969cad62",
+      "kind": "font",
+      "name": "91b78158f296b596-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/331e0fb3969cad62.woff2",
+      "url": "https://invio.click/_next/static/media/91b78158f296b596-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "2dd5540711243582",
+      "kind": "font",
+      "name": "6d895190e5187dff-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/2dd5540711243582.woff2",
+      "url": "https://invio.click/_next/static/media/6d895190e5187dff-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "6d8c7b4f42e6b09c",
+      "kind": "font",
+      "name": "1ef03937eeee17bd-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/6d8c7b4f42e6b09c.woff2",
+      "url": "https://invio.click/_next/static/media/1ef03937eeee17bd-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "fce1cc46c16fcd4e",
+      "kind": "font",
+      "name": "000030d1699f2fb3-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/fce1cc46c16fcd4e.woff2",
+      "url": "https://invio.click/_next/static/media/000030d1699f2fb3-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "412ba7201f8d3f85",
+      "kind": "font",
+      "name": "2d8f1e352aab694b-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/412ba7201f8d3f85.woff2",
+      "url": "https://invio.click/_next/static/media/2d8f1e352aab694b-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "ddf819d19368f8d4",
+      "kind": "font",
+      "name": "28a2004cf8372660-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/ddf819d19368f8d4.woff2",
+      "url": "https://invio.click/_next/static/media/28a2004cf8372660-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "b1eec1e5d1684bab",
+      "kind": "font",
+      "name": "4ead58c4dcc3f285-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/b1eec1e5d1684bab.woff2",
+      "url": "https://invio.click/_next/static/media/4ead58c4dcc3f285-s.woff2"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "f125a9325ecbe3bf",
+      "kind": "image",
+      "name": "album-01.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/f125a9325ecbe3bf.webp",
+      "url": "https://invio.click/tpl/hoai-niem/demo/album-01.webp?v=7980dc5b"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "3cc46a3fee240a92",
+      "kind": "image",
+      "name": "album-02.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/bf1f87a6-832b-4f58-8ae2-00616d0fcf7b/3cc46a3fee240a92.webp",
+      "url": "https://invio.click/tpl/hoai-niem/demo/album-02.webp?v=e404db38"
+    }
+  ],
+  "failures": []
+}

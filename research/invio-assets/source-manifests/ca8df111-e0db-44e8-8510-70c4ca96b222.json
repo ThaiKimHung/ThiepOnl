@@ -1,0 +1,37 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "9a55b60707bee704",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/ca8df111-e0db-44e8-8510-70c4ca96b222/9a55b60707bee704.webp",
+      "url": "https://invio.click/tpl/thien-ha/demo/bia.webp?v=6e592bb7"
+    },
+    {
+      "contentType": "text/css",
+      "id": "84fe5e548db6a113",
+      "kind": "stylesheet",
+      "name": "1886a43706f05265.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/ca8df111-e0db-44e8-8510-70c4ca96b222/84fe5e548db6a113.css",
+      "url": "https://invio.click/_next/static/css/1886a43706f05265.css"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "fa76eee4f1b808a3",
+      "kind": "image",
+      "name": "chu-re.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/ca8df111-e0db-44e8-8510-70c4ca96b222/fa76eee4f1b808a3.webp",
+      "url": "https://invio.click/tpl/thien-ha/demo/chu-re.webp?v=49c232cd"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7e33182f2ed6e2ad",
+      "kind": "image",
+      "name": "co-dau.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/ca8df111-e0db-44e8-8510-70c4ca96b222/7e33182f2ed6e2ad.webp",
+      "url": "https://invio.click/tpl/thien-ha/demo/co-dau.webp?v=392d1906"
+    }
+  ],
+  "failures": []
+}

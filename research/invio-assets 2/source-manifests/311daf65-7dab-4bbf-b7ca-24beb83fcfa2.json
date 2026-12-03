@@ -1,0 +1,37 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "a5222d94280c29d1",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/311daf65-7dab-4bbf-b7ca-24beb83fcfa2/a5222d94280c29d1.webp",
+      "url": "https://invio.click/tpl/nhung-do/demo/bia.webp?v=8d3e3571"
+    },
+    {
+      "contentType": "text/css",
+      "id": "2969c246475a0f57",
+      "kind": "stylesheet",
+      "name": "92c8d76cc95783fd.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/311daf65-7dab-4bbf-b7ca-24beb83fcfa2/2969c246475a0f57.css",
+      "url": "https://invio.click/_next/static/css/92c8d76cc95783fd.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "355eba393f6dd488",
+      "kind": "font",
+      "name": "b7adaa6b071c1a45-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/311daf65-7dab-4bbf-b7ca-24beb83fcfa2/355eba393f6dd488.woff2",
+      "url": "https://invio.click/_next/static/media/b7adaa6b071c1a45-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "35297a4be75c7d7b",
+      "kind": "font",
+      "name": "dad535a4403b7848-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/311daf65-7dab-4bbf-b7ca-24beb83fcfa2/35297a4be75c7d7b.woff2",
+      "url": "https://invio.click/_next/static/media/dad535a4403b7848-s.woff2"
+    }
+  ],
+  "failures": []
+}

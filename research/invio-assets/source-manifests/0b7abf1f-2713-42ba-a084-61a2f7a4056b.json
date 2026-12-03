@@ -1,0 +1,109 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "928134adc48642eb",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/928134adc48642eb.webp",
+      "url": "https://invio.click/tpl/o-liu/demo/bia.webp?v=b2f15cd8"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "f15c24e58e1db340",
+      "kind": "image",
+      "name": "phong-bi-dong.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/f15c24e58e1db340.webp",
+      "url": "https://invio.click/tpl/o-liu/decor/phong-bi-dong.webp?v=f229889f"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "146cdd987cfe6e8c",
+      "kind": "image",
+      "name": "hoa-hong-3.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/146cdd987cfe6e8c.webp",
+      "url": "https://invio.click/tpl/o-liu/decor/hoa-hong-3.webp?v=a7ebaf05"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "4b2dedaba38b3628",
+      "kind": "image",
+      "name": "hoa-hong-2.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/4b2dedaba38b3628.webp",
+      "url": "https://invio.click/tpl/o-liu/decor/hoa-hong-2.webp?v=984e5e62"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "52e55efde70246de",
+      "kind": "image",
+      "name": "album-01.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/52e55efde70246de.webp",
+      "url": "https://invio.click/tpl/o-liu/demo/album-01.webp?v=f5c29eab"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "464b609bfb060d3d",
+      "kind": "image",
+      "name": "phong-bi-mo.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/464b609bfb060d3d.webp",
+      "url": "https://invio.click/tpl/o-liu/decor/phong-bi-mo.webp?v=c3b99616"
+    },
+    {
+      "contentType": "text/css",
+      "id": "3dd1e83871afb883",
+      "kind": "stylesheet",
+      "name": "8ad654a994bda701.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/3dd1e83871afb883.css",
+      "url": "https://invio.click/_next/static/css/8ad654a994bda701.css"
+    },
+    {
+      "contentType": "text/css",
+      "id": "4759e84a0bedc4c1",
+      "kind": "stylesheet",
+      "name": "ee8c45e771d34a0e.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/4759e84a0bedc4c1.css",
+      "url": "https://invio.click/_next/static/css/ee8c45e771d34a0e.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "44a8f6e1e0229b7f",
+      "kind": "font",
+      "name": "aa9a30d6c0ad190a-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/44a8f6e1e0229b7f.woff2",
+      "url": "https://invio.click/_next/static/media/aa9a30d6c0ad190a-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "662a61fa53f56658",
+      "kind": "font",
+      "name": "759592d40bc87463-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/662a61fa53f56658.woff2",
+      "url": "https://invio.click/_next/static/media/759592d40bc87463-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "a2105158540bba94",
+      "kind": "font",
+      "name": "6c32053678f0295c-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/a2105158540bba94.woff2",
+      "url": "https://invio.click/_next/static/media/6c32053678f0295c-s.woff2"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "74f1d3ec7c7c1f41",
+      "kind": "image",
+      "name": "chu-re.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/74f1d3ec7c7c1f41.webp",
+      "url": "https://invio.click/tpl/o-liu/demo/chu-re.webp?v=1ae92790"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "993cc1cfe1519f85",
+      "kind": "image",
+      "name": "co-dau.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0b7abf1f-2713-42ba-a084-61a2f7a4056b/993cc1cfe1519f85.webp",
+      "url": "https://invio.click/tpl/o-liu/demo/co-dau.webp?v=0a33ac4b"
+    }
+  ],
+  "failures": []
+}

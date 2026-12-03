@@ -1,0 +1,141 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "0abb9ec5afff124f",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/0abb9ec5afff124f.webp",
+      "url": "https://invio.click/tpl/sen-hac/demo/bia.webp?v=8340dda9"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "81848697a0f826f0",
+      "kind": "image",
+      "name": "sen-thuy-mac.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/81848697a0f826f0.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/sen-thuy-mac.webp?v=7ce5a408"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "978df882300c6a8b",
+      "kind": "image",
+      "name": "may-4.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/978df882300c6a8b.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-4.webp?v=75862fae"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "c40d2a94b3f595bb",
+      "kind": "image",
+      "name": "chim-hac.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/c40d2a94b3f595bb.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/chim-hac.webp?v=c8eb86d1"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "c970840e56cd904c",
+      "kind": "image",
+      "name": "may-6.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/c970840e56cd904c.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-6.webp?v=1ee476a1"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "c691b93ccbcb2a25",
+      "kind": "image",
+      "name": "may-3.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/c691b93ccbcb2a25.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-3.webp?v=22d61a7b"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "1e0abc8f466b57f0",
+      "kind": "image",
+      "name": "sen-hong.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/1e0abc8f466b57f0.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/sen-hong.webp?v=51206b69"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "cb1f515f7bca9ef9",
+      "kind": "image",
+      "name": "may-1.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/cb1f515f7bca9ef9.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-1.webp?v=c4caf6e0"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "53efe558283df62c",
+      "kind": "image",
+      "name": "sen-no.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/53efe558283df62c.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/sen-no.webp?v=d41d9b93"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "8181866535e9e582",
+      "kind": "image",
+      "name": "sen-net-vang.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/8181866535e9e582.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/sen-net-vang.webp?v=23be39a9"
+    },
+    {
+      "contentType": "text/css",
+      "id": "59d5c9d29d75e12c",
+      "kind": "stylesheet",
+      "name": "395f68803fb45b62.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/59d5c9d29d75e12c.css",
+      "url": "https://invio.click/_next/static/css/395f68803fb45b62.css"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "887309013e29cce9",
+      "kind": "image",
+      "name": "may-2.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/887309013e29cce9.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-2.webp?v=604ab07f"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "2f3966c5a4bc4cb5",
+      "kind": "image",
+      "name": "may-net-1.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/2f3966c5a4bc4cb5.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-net-1.webp?v=8190c765"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "d3c9f91252fafad7",
+      "kind": "image",
+      "name": "may-5.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/d3c9f91252fafad7.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-5.webp?v=89cd095c"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "a4d36a432217351f",
+      "kind": "image",
+      "name": "may-net-2.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/a4d36a432217351f.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/may-net-2.webp?v=6c828252"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "964a8e38e9e227bd",
+      "kind": "image",
+      "name": "giay-do.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/964a8e38e9e227bd.webp",
+      "url": "https://invio.click/tpl/sen-hac/decor/giay-do.webp?v=6034e6bb"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7951653d6662b86f",
+      "kind": "image",
+      "name": "album-01.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/b045bb92-710f-433b-a076-c2095de89820/7951653d6662b86f.webp",
+      "url": "https://invio.click/tpl/sen-hac/demo/album-01.webp?v=18a5a27f"
+    }
+  ],
+  "failures": []
+}

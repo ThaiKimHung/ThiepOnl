@@ -1,0 +1,2867 @@
+{
+  "capturedDate": "2026-12-02",
+  "method": "Babel AST literal extraction only; no downloaded source executed. Unsupported expressions omitted.",
+  "templates": {
+    "source": {
+      "file": "files/invio.click/_next/static/chunks/711-2963f72b1bac871e.js",
+      "url": "https://invio.click/_next/static/chunks/711-2963f72b1bac871e.js",
+      "confidence": "high: statically extracted public source"
+    },
+    "notes": "Literal metadata from public JavaScript merged with observed page URLs from catalog.json.",
+    "items": [
+      {
+        "id": "huong-cang",
+        "tier": "premium",
+        "name": "Hương Cảng Hỷ Sự",
+        "category": "trad",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#8E0C14",
+        "description": "Hồng Kông thập niên 80 gặp lễ cưới truyền thống: cửa nhung son mở 3D, chữ 囍 vàng chia đôi, biển neon, dây pháo, đếm ngược quân mạt chược, phong bao lì xì.",
+        "slug": "huong-cang",
+        "detailUrl": "https://invio.click/mau/huong-cang",
+        "previewUrl": "https://invio.click/mau/huong-cang/xem"
+      },
+      {
+        "id": "hoai-niem",
+        "tier": "premium",
+        "name": "Hoài Niệm",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F2EADF",
+        "description": "Máy ảnh vintage: bấm máy chớp đèn in ra tấm ảnh bìa, khung tem bưu điện, dải phim, ống kính khẩu độ, hạt phim và ánh sáng lọt phim.",
+        "slug": "hoai-niem",
+        "detailUrl": "https://invio.click/mau/hoai-niem",
+        "previewUrl": "https://invio.click/mau/hoai-niem/xem"
+      },
+      {
+        "id": "moc-thu",
+        "tier": "premium",
+        "name": "Mộc Thư",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F3ECE3",
+        "description": "Tối giản nâu kiểu thư tay: lá thư giấy xé niêm sáp đồng, polaroid dán băng keo, oải hương khô, dây phơi ảnh và hộp quà vàng.",
+        "slug": "moc-thu",
+        "detailUrl": "https://invio.click/mau/moc-thu",
+        "previewUrl": "https://invio.click/mau/moc-thu/xem"
+      },
+      {
+        "id": "hy-su-vintage",
+        "tier": "premium",
+        "name": "Hỷ Sự Vintage",
+        "category": "floral",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "bg": "#F7F0E3",
+        "description": "Giấy mỹ thuật kem, phong thư lavender, hoa tím nở dịu và minh họa nhà thờ cổ.",
+        "slug": "hy-su-vintage",
+        "detailUrl": "https://invio.click/mau/hy-su-vintage",
+        "previewUrl": "https://invio.click/mau/hy-su-vintage/xem"
+      },
+      {
+        "id": "vintage-1",
+        "tier": "premium",
+        "name": "Vintage 1 · Hỷ Sự Xưa",
+        "category": "trad",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F5EAD7",
+        "description": "Thiệp cưới giấy ngà, dấu triện son, hoa rơi và album cưới phong vị truyền thống.",
+        "slug": "vintage-1",
+        "detailUrl": "https://invio.click/mau/vintage-1",
+        "previewUrl": "https://invio.click/mau/vintage-1/xem"
+      },
+      {
+        "id": "do-son",
+        "tier": "premium",
+        "name": "Đỏ Son",
+        "category": "trad",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#B3262E",
+        "description": "Á Đông hiện đại: dải đỏ son, chữ 囍 giữa tên hai bên, ảnh bìa khung vòm.",
+        "slug": "do-son",
+        "detailUrl": "https://invio.click/mau/do-son",
+        "previewUrl": "https://invio.click/mau/do-son/xem"
+      },
+      {
+        "id": "kem-sua",
+        "tier": "premium",
+        "name": "Kem Sữa",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F5EEE3",
+        "description": "Hàn Quốc tối giản: phong bì dấu sáp, ảnh tràn khung, tông kem dịu.",
+        "slug": "kem-sua",
+        "detailUrl": "https://invio.click/mau/kem-sua",
+        "previewUrl": "https://invio.click/mau/kem-sua/xem"
+      },
+      {
+        "id": "luc-bao",
+        "tier": "premium",
+        "name": "Lục Bảo",
+        "category": "trad",
+        "tone": "dark",
+        "isNew": true,
+        "dayPlan": true,
+        "bg": "#123D31",
+        "description": "Cổ điển sang trọng: xanh lục bảo, viền vàng, ảnh bìa khung oval.",
+        "slug": "luc-bao",
+        "detailUrl": "https://invio.click/mau/luc-bao",
+        "previewUrl": "https://invio.click/mau/luc-bao/xem"
+      },
+      {
+        "id": "bien-hen",
+        "tier": "premium",
+        "name": "Biển Hẹn",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "dayPlan": true,
+        "bg": "#E4EEF0",
+        "description": "Cưới biển thanh lịch: bưu thiếp mở đầu, mép ảnh hình sóng, chuyện tình theo năm.",
+        "slug": "bien-hen",
+        "detailUrl": "https://invio.click/mau/bien-hen",
+        "previewUrl": "https://invio.click/mau/bien-hen/xem"
+      },
+      {
+        "id": "thuoc-phim",
+        "tier": "premium",
+        "name": "Thước Phim",
+        "category": "modern",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#161412",
+        "description": "Điện ảnh: màn đếm ngược, ảnh bìa như poster, suất chiếu và vé mời.",
+        "slug": "thuoc-phim",
+        "detailUrl": "https://invio.click/mau/thuoc-phim",
+        "previewUrl": "https://invio.click/mau/thuoc-phim/xem"
+      },
+      {
+        "id": "ngoc-trai",
+        "tier": "premium",
+        "name": "Ngọc Trai",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "interactBar": true,
+        "bg": "#F6EFE4",
+        "description": "Kem và vàng nâu, chuỗi ngọc trai, ảnh tràn khung; thanh lời chúc, bắn tim và quà ghim ở đáy.",
+        "slug": "ngoc-trai",
+        "detailUrl": "https://invio.click/mau/ngoc-trai",
+        "previewUrl": "https://invio.click/mau/ngoc-trai/xem"
+      },
+      {
+        "id": "song-hy-kim",
+        "tier": "premium",
+        "name": "Song Hỷ Kim",
+        "category": "trad",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "bg": "#7A1512",
+        "description": "Hỷ đỏ truyền thống: cổng gỗ son mở đôi, cổng trăng viền vàng, đủ ba lễ ăn hỏi, vu quy, thành hôn.",
+        "slug": "song-hy-kim",
+        "detailUrl": "https://invio.click/mau/song-hy-kim",
+        "previewUrl": "https://invio.click/mau/song-hy-kim/xem"
+      },
+      {
+        "id": "keo-ngot",
+        "tier": "free",
+        "name": "Kẹo Ngọt",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "dayPlan": true,
+        "bg": "#BDEBD9",
+        "description": "Tinh nghịch kiểu sticker pastel: bóng thoại, trang vở viết tay, nút cảm xúc Thương · Đỉnh · Quẩy.",
+        "slug": "keo-ngot",
+        "detailUrl": "https://invio.click/mau/keo-ngot",
+        "previewUrl": "https://invio.click/mau/keo-ngot/xem"
+      },
+      {
+        "id": "hoang-gia",
+        "tier": "premium",
+        "name": "Hoàng Gia",
+        "category": "modern",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#0E0D0B",
+        "description": "Quý tộc art deco đen – ngà – vàng: huy hiệu vương miện, phòng trưng bày No. I–VIII, dress code Black tie.",
+        "slug": "hoang-gia",
+        "detailUrl": "https://invio.click/mau/hoang-gia",
+        "previewUrl": "https://invio.click/mau/hoang-gia/xem"
+      },
+      {
+        "id": "sao-bang",
+        "tier": "premium",
+        "name": "Sao Băng",
+        "category": "modern",
+        "tone": "dark",
+        "isNew": true,
+        "bg": "#1B1450",
+        "description": "Vũ trụ mơ mộng: mưa sao băng, hai hành tinh, nhật ký phi hành và vé lên tàu.",
+        "slug": "sao-bang",
+        "detailUrl": "https://invio.click/mau/sao-bang",
+        "previewUrl": "https://invio.click/mau/sao-bang/xem"
+      },
+      {
+        "id": "thien-ha",
+        "tier": "premium",
+        "name": "Thiên Hà",
+        "category": "modern",
+        "tone": "dark",
+        "isNew": true,
+        "dayPlan": true,
+        "bg": "#090B18",
+        "description": "Thiệp liền mạch dưới trời sao: lịch cưới, chương trình ngày vui, album, RSVP và lời chúc.",
+        "slug": "thien-ha",
+        "detailUrl": "https://invio.click/mau/thien-ha",
+        "previewUrl": "https://invio.click/mau/thien-ha/xem"
+      },
+      {
+        "id": "tap-chi",
+        "tier": "premium",
+        "name": "Tạp Chí",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F3EFE5",
+        "description": "Ấn phẩm cưới biên tập: ảnh lớn, lời dẫn riêng, câu chuyện tình và album như phóng sự thời trang.",
+        "slug": "tap-chi",
+        "detailUrl": "https://invio.click/mau/tap-chi",
+        "previewUrl": "https://invio.click/mau/tap-chi/xem"
+      },
+      {
+        "id": "tap-chi-2",
+        "tier": "premium",
+        "name": "Tạp Chí 2",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F1E7D5",
+        "description": "Tạp chí cưới vintage: đỏ son, giấy kem, ảnh lớn xen lời kể và những trang album như ảnh rửa phim.",
+        "slug": "tap-chi-2",
+        "detailUrl": "https://invio.click/mau/tap-chi-2",
+        "previewUrl": "https://invio.click/mau/tap-chi-2/xem"
+      },
+      {
+        "id": "dong-co",
+        "tier": "premium",
+        "name": "Đồng Cỏ",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "bg": "#FFFFFF",
+        "description": "Editorial trắng: ảnh tràn viền, chữ viết tay đỏ son, chữ 囍 và những dải chữ kiểu tạp chí.",
+        "slug": "dong-co",
+        "detailUrl": "https://invio.click/mau/dong-co",
+        "previewUrl": "https://invio.click/mau/dong-co/xem"
+      },
+      {
+        "id": "nhung-do",
+        "tier": "premium",
+        "name": "Nhung Đỏ",
+        "category": "floral",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#5C1220",
+        "description": "Nhung đỏ rượu, phong bì dấu sáp vàng, giấy cotton và hoa mẫu đơn; album thẻ ảnh xoè và phong bao lì xì mừng cưới.",
+        "slug": "nhung-do",
+        "detailUrl": "https://invio.click/mau/nhung-do",
+        "previewUrl": "https://invio.click/mau/nhung-do/xem"
+      },
+      {
+        "id": "nhung-hy",
+        "tier": "premium",
+        "name": "Nhung Hỷ",
+        "category": "trad",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#8E1B26",
+        "description": "Song hỷ hiện đại trên nền nhung đỏ song cửa vàng: đèn lồng, mây vàng, ấn triện hai họ, phong bì đỏ dấu sáp mở ra tấm thiệp, ảnh xoè quạt và phong bao lì xì mừng cưới.",
+        "slug": "nhung-hy",
+        "detailUrl": "https://invio.click/mau/nhung-hy",
+        "previewUrl": "https://invio.click/mau/nhung-hy/xem"
+      },
+      {
+        "id": "o-liu",
+        "tier": "premium",
+        "name": "Ô Liu",
+        "category": "modern",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F4F2E8",
+        "description": "Thiệp như một số tạp chí cưới: chữ serif cỡ lớn, lưới lệch, các chương 01–05, xanh ô liu và vàng đồng, phong bì có hoa rum mở ra thiệp trồi lên.",
+        "slug": "o-liu",
+        "detailUrl": "https://invio.click/mau/o-liu",
+        "previewUrl": "https://invio.click/mau/o-liu/xem"
+      },
+      {
+        "id": "hong-phan",
+        "tier": "premium",
+        "name": "Hồng Phấn",
+        "category": "floral",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F6EBE7",
+        "description": "Hồng phấn trong trẻo: cửa đôi mở ra tấm thiệp nổi xoay vào, ảnh trái tim viền màu nước, bướm bay, lịch ô nổi và đĩa than xoay theo nhạc.",
+        "slug": "hong-phan",
+        "detailUrl": "https://invio.click/mau/hong-phan",
+        "previewUrl": "https://invio.click/mau/hong-phan/xem"
+      },
+      {
+        "id": "sen-hac",
+        "tier": "premium",
+        "name": "Sen Hạc",
+        "category": "trad",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#ECE7DF",
+        "description": "Giấy dó kem, hạc trắng, sen hồng và mây be–vàng trôi chậm: phong bì ngà dấu sáp vàng 囍, thiệp trượt lên cùng đồng hồ đếm ngược.",
+        "slug": "sen-hac",
+        "detailUrl": "https://invio.click/mau/sen-hac",
+        "previewUrl": "https://invio.click/mau/sen-hac/xem"
+      },
+      {
+        "id": "vang-do",
+        "tier": "premium",
+        "name": "Vang Đỏ",
+        "category": "floral",
+        "tone": "dark",
+        "isNew": true,
+        "featured": true,
+        "dayPlan": true,
+        "bg": "#F6EEDF",
+        "description": "Phong bì đỏ rượu niêm dấu sáp đồng: chạm để mở, polaroid và thiệp ngà trượt ra, hoa rum, ngọc trai, cỏ lau mọc quanh.",
+        "slug": "vang-do",
+        "detailUrl": "https://invio.click/mau/vang-do",
+        "previewUrl": "https://invio.click/mau/vang-do/xem"
+      },
+      {
+        "id": "ky-vat",
+        "tier": "premium",
+        "name": "Kỷ Vật",
+        "category": "floral",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "bg": "#FFFFFF",
+        "description": "Editorial trắng – đỏ rượu: phong bì dấu sáp vàng, hoa rum đỏ trắng, nhãn kem viền vỏ sò và những thẻ đỏ hạt nhung.",
+        "slug": "ky-vat",
+        "detailUrl": "https://invio.click/mau/ky-vat",
+        "previewUrl": "https://invio.click/mau/ky-vat/xem"
+      },
+      {
+        "id": "tinh-khoi",
+        "tier": "premium",
+        "name": "Tinh Khôi",
+        "category": "floral",
+        "tone": "light",
+        "isNew": true,
+        "featured": true,
+        "bg": "#FBF7F2",
+        "description": "Trắng kem hồng phấn, vén khăn voan, khung vòm cao, chữ nghiêng mảnh và nhiều khoảng thở.",
+        "slug": "tinh-khoi",
+        "detailUrl": "https://invio.click/mau/tinh-khoi",
+        "previewUrl": "https://invio.click/mau/tinh-khoi/xem"
+      },
+      {
+        "id": "hy-do",
+        "tier": "free",
+        "name": "Hỷ Đỏ",
+        "category": "trad",
+        "tone": "dark",
+        "featured": true,
+        "bg": "#8F2424",
+        "description": "Đỏ son, viền vàng, chữ Hỷ — đậm chất cưới truyền thống.",
+        "slug": "hy-do",
+        "detailUrl": "https://invio.click/mau/hy-do",
+        "previewUrl": "https://invio.click/mau/hy-do/xem"
+      },
+      {
+        "id": "sen-hong",
+        "tier": "basic",
+        "name": "Sen Hồng",
+        "category": "floral",
+        "tone": "light",
+        "featured": true,
+        "bg": "#F6E6E1",
+        "description": "Hồng phấn, hoa sen và chữ viết tay mềm mại.",
+        "slug": "sen-hong",
+        "detailUrl": "https://invio.click/mau/sen-hong",
+        "previewUrl": "https://invio.click/mau/sen-hong/xem"
+      },
+      {
+        "id": "toi-gian",
+        "tier": "free",
+        "name": "Tối Giản",
+        "category": "modern",
+        "tone": "light",
+        "bg": "#FFFFFF",
+        "description": "Đen trắng kiểu tạp chí, chữ serif lớn.",
+        "slug": "toi-gian",
+        "detailUrl": "https://invio.click/mau/toi-gian",
+        "previewUrl": "https://invio.click/mau/toi-gian/xem"
+      },
+      {
+        "id": "vuon-xuan",
+        "tier": "free",
+        "name": "Vườn Xuân",
+        "category": "floral",
+        "tone": "light",
+        "featured": true,
+        "bg": "#E6EBDD",
+        "description": "Xanh lá dịu, cành lá vẽ tay, hợp tiệc sân vườn.",
+        "slug": "vuon-xuan",
+        "detailUrl": "https://invio.click/mau/vuon-xuan",
+        "previewUrl": "https://invio.click/mau/vuon-xuan/xem"
+      },
+      {
+        "id": "dem-sao",
+        "tier": "premium",
+        "name": "Đêm Sao",
+        "category": "modern",
+        "tone": "dark",
+        "bg": "#141B30",
+        "description": "Xanh đêm, ánh kim và bầu trời sao lấp lánh.",
+        "slug": "dem-sao",
+        "detailUrl": "https://invio.click/mau/dem-sao",
+        "previewUrl": "https://invio.click/mau/dem-sao/xem"
+      },
+      {
+        "id": "giay-xua",
+        "tier": "basic",
+        "name": "Giấy Xưa",
+        "category": "trad",
+        "tone": "light",
+        "featured": true,
+        "bg": "#EADCC3",
+        "description": "Phong bì, dấu sáp và lá thư viết tay hoài cổ.",
+        "slug": "giay-xua",
+        "detailUrl": "https://invio.click/mau/giay-xua",
+        "previewUrl": "https://invio.click/mau/giay-xua/xem"
+      },
+      {
+        "id": "anh-dao",
+        "tier": "basic",
+        "name": "Anh Đào",
+        "category": "floral",
+        "tone": "light",
+        "bg": "#FBE4E8",
+        "description": "Hoa anh đào, ảnh polaroid, kể chuyện tình.",
+        "slug": "anh-dao",
+        "detailUrl": "https://invio.click/mau/anh-dao",
+        "previewUrl": "https://invio.click/mau/anh-dao/xem"
+      },
+      {
+        "id": "ngoc-bich",
+        "tier": "premium",
+        "name": "Ngọc Bích",
+        "category": "trad",
+        "tone": "dark",
+        "bg": "#0F4C3A",
+        "description": "Xanh ngọc, vàng kim, đèn lồng và song hỷ — sang trọng kiểu cung đình.",
+        "slug": "ngoc-bich",
+        "detailUrl": "https://invio.click/mau/ngoc-bich",
+        "previewUrl": "https://invio.click/mau/ngoc-bich/xem"
+      },
+      {
+        "id": "vom-dat",
+        "tier": "premium",
+        "name": "Vòm Đất",
+        "category": "modern",
+        "tone": "light",
+        "bg": "#F3E7DA",
+        "description": "Tông đất nung, mái vòm, trẻ trung phóng khoáng.",
+        "slug": "vom-dat",
+        "detailUrl": "https://invio.click/mau/vom-dat",
+        "previewUrl": "https://invio.click/mau/vom-dat/xem"
+      },
+      {
+        "id": "nang-ha",
+        "tier": "free",
+        "name": "Nắng Hạ",
+        "category": "floral",
+        "tone": "light",
+        "bg": "#FFF3C9",
+        "description": "Cánh đồng hướng dương, tia nắng xoay và một bông hoa lớn nở rộ.",
+        "slug": "nang-ha",
+        "detailUrl": "https://invio.click/mau/nang-ha",
+        "previewUrl": "https://invio.click/mau/nang-ha/xem"
+      },
+      {
+        "id": "bien-ngoc",
+        "tier": "free",
+        "name": "Biển Ngọc",
+        "category": "modern",
+        "tone": "light",
+        "bg": "#D9F4F2",
+        "description": "Cưới bên biển: sóng nhiều lớp, hải âu, vỏ sò và thẻ lên tàu.",
+        "slug": "bien-ngoc",
+        "detailUrl": "https://invio.click/mau/bien-ngoc",
+        "previewUrl": "https://invio.click/mau/bien-ngoc/xem"
+      },
+      {
+        "id": "mau-don",
+        "tier": "free",
+        "name": "Mẫu Đơn",
+        "category": "floral",
+        "tone": "light",
+        "featured": true,
+        "bg": "#FFF9F7",
+        "description": "Vườn mẫu đơn hồng san hô, khung vòm sứ và tên ánh vàng.",
+        "slug": "mau-don",
+        "detailUrl": "https://invio.click/mau/mau-don",
+        "previewUrl": "https://invio.click/mau/mau-don/xem"
+      },
+      {
+        "id": "tu-dang",
+        "tier": "free",
+        "name": "Tử Đằng",
+        "category": "floral",
+        "tone": "light",
+        "bg": "#EFE7FB",
+        "description": "Giàn tử đằng rủ tím, bướm bay và những tấm thiệp treo.",
+        "slug": "tu-dang",
+        "detailUrl": "https://invio.click/mau/tu-dang",
+        "previewUrl": "https://invio.click/mau/tu-dang/xem"
+      },
+      {
+        "id": "macaron",
+        "tier": "free",
+        "name": "Macaron",
+        "category": "modern",
+        "tone": "light",
+        "bg": "#FFF8EE",
+        "description": "Tiệc ngọt pastel: bóng bay, pháo giấy, đếm ngược trên bánh macaron.",
+        "slug": "macaron",
+        "detailUrl": "https://invio.click/mau/macaron",
+        "previewUrl": "https://invio.click/mau/macaron/xem"
+      }
+    ]
+  },
+  "slideshow": {
+    "fonts": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "url": "https://invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "Arguments of font factory calls; runtime font family references omitted.",
+      "items": [
+        {
+          "id": "cormorant",
+          "name": "Cormorant nghiêng",
+          "group": "display",
+          "weight": 600,
+          "bold": 600,
+          "italic": true
+        },
+        {
+          "id": "playfair",
+          "name": "Playfair nghiêng",
+          "group": "display",
+          "weight": 500,
+          "bold": 500,
+          "italic": true
+        },
+        {
+          "id": "garamond",
+          "name": "Garamond nghiêng",
+          "group": "display",
+          "weight": 500,
+          "bold": 600,
+          "italic": true
+        },
+        {
+          "id": "fraunces",
+          "name": "Fraunces",
+          "group": "display",
+          "weight": 600,
+          "bold": 600,
+          "italic": true
+        },
+        {
+          "id": "noto",
+          "name": "Noto Serif",
+          "group": "display",
+          "weight": 400,
+          "bold": 600
+        },
+        {
+          "id": "corsc",
+          "name": "Cormorant in hoa",
+          "group": "display",
+          "weight": 500,
+          "bold": 600
+        },
+        {
+          "id": "vibes",
+          "name": "Great Vibes (viết tay)",
+          "group": "display",
+          "weight": 400,
+          "bold": 400,
+          "italic": false,
+          "scale": 1.3
+        },
+        {
+          "id": "dancing",
+          "name": "Dancing Script",
+          "group": "display",
+          "weight": 700,
+          "bold": 700,
+          "italic": false,
+          "scale": 1.12
+        },
+        {
+          "id": "pinyon",
+          "name": "Pinyon Script",
+          "group": "display",
+          "weight": 400,
+          "bold": 400,
+          "italic": false,
+          "scale": 1.28
+        },
+        {
+          "id": "patrick",
+          "name": "Patrick Hand",
+          "group": "display",
+          "weight": 400,
+          "bold": 400,
+          "italic": false,
+          "scale": 1.08
+        },
+        {
+          "id": "baloo",
+          "name": "Baloo (tròn, dễ thương)",
+          "group": "display",
+          "weight": 500,
+          "bold": 700
+        },
+        {
+          "id": "bvp",
+          "name": "Be Vietnam Pro",
+          "group": "body",
+          "weight": 400,
+          "bold": 600
+        },
+        {
+          "id": "inter",
+          "name": "Inter",
+          "group": "body",
+          "weight": 400,
+          "bold": 600
+        },
+        {
+          "id": "montserrat",
+          "name": "Montserrat",
+          "group": "body",
+          "weight": 400,
+          "bold": 600
+        },
+        {
+          "id": "quicksand",
+          "name": "Quicksand",
+          "group": "body",
+          "weight": 500,
+          "bold": 700
+        },
+        {
+          "id": "nunito",
+          "name": "Nunito",
+          "group": "body",
+          "weight": 400,
+          "bold": 700
+        },
+        {
+          "id": "lora",
+          "name": "Lora",
+          "group": "body",
+          "weight": 400,
+          "bold": 500
+        },
+        {
+          "id": "oswald",
+          "name": "Oswald",
+          "group": "body",
+          "weight": 300,
+          "bold": 600
+        },
+        {
+          "id": "hy",
+          "name": "Hỷ",
+          "group": "display",
+          "weight": 900,
+          "bold": 900
+        }
+      ]
+    },
+    "transitions": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/9399-20c413f1725b9992.js",
+        "url": "https://invio.click/_next/static/chunks/9399-20c413f1725b9992.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "Names and literal default parameters from transition registry; shader source omitted.",
+      "items": [
+        {
+          "id": "fade",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "Shutter",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "Pop",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "BookOpen",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "CardSlide",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "Flash",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "Glow",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "LightSweep",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "Curtain",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "FilmBurn",
+          "defaultParams": {
+            "Seed": 2.31
+          },
+          "paramsTypes": {
+            "Seed": "float"
+          }
+        },
+        {
+          "id": "fadegrayscale",
+          "defaultParams": {
+            "intensity": 0.3
+          },
+          "paramsTypes": {
+            "intensity": "float"
+          }
+        },
+        {
+          "id": "Directional",
+          "defaultParams": {
+            "direction": [
+              0,
+              1
+            ]
+          },
+          "paramsTypes": {
+            "direction": "vec2"
+          }
+        },
+        {
+          "id": "burn",
+          "defaultParams": {
+            "color": [
+              0.9,
+              0.4,
+              0.2
+            ]
+          },
+          "paramsTypes": {
+            "color": "vec3"
+          }
+        },
+        {
+          "id": "Dreamy",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "DreamyZoom",
+          "defaultParams": {
+            "rotation": 6,
+            "scale": 1.2
+          },
+          "paramsTypes": {
+            "rotation": "float",
+            "scale": "float"
+          }
+        },
+        {
+          "id": "InvertedPageCurl",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "heart",
+          "defaultParams": {},
+          "paramsTypes": {}
+        },
+        {
+          "id": "directionalwipe",
+          "defaultParams": {
+            "direction": [
+              1,
+              -1
+            ],
+            "smoothness": 0.5
+          },
+          "paramsTypes": {
+            "direction": "vec2",
+            "smoothness": "float"
+          }
+        },
+        {
+          "id": "SimpleZoom",
+          "defaultParams": {
+            "zoom_quickness": 0.8
+          },
+          "paramsTypes": {
+            "zoom_quickness": "float"
+          }
+        },
+        {
+          "id": "LinearBlur",
+          "defaultParams": {
+            "intensity": 0.1
+          },
+          "paramsTypes": {
+            "intensity": "float"
+          }
+        },
+        {
+          "id": "crosswarp",
+          "defaultParams": {},
+          "paramsTypes": {}
+        }
+      ]
+    },
+    "layouts": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "url": "https://invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "items": [
+        {
+          "id": "single",
+          "name": "Ảnh tràn màn",
+          "group": "photo",
+          "photos": 1,
+          "texts": []
+        },
+        {
+          "id": "framed",
+          "name": "Ảnh đơn viền trắng",
+          "group": "photo",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "caption",
+              "label": "Chú thích"
+            }
+          ]
+        },
+        {
+          "id": "easel",
+          "name": "Ảnh trên giá",
+          "group": "photo",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "caption",
+              "label": "Chú thích"
+            }
+          ]
+        },
+        {
+          "id": "gallery3d",
+          "name": "Phòng trưng bày 3D",
+          "group": "photo",
+          "photos": 3,
+          "texts": []
+        },
+        {
+          "id": "duo",
+          "name": "Cặp ảnh",
+          "group": "photo",
+          "photos": 2,
+          "texts": []
+        },
+        {
+          "id": "trio",
+          "name": "Ba ảnh",
+          "group": "photo",
+          "photos": 3,
+          "texts": []
+        },
+        {
+          "id": "grid4",
+          "name": "Ghép 4 ảnh",
+          "group": "photo",
+          "photos": 4,
+          "texts": []
+        },
+        {
+          "id": "scrapbook",
+          "name": "Sổ tay dán ảnh",
+          "group": "memory",
+          "photos": 4,
+          "texts": []
+        },
+        {
+          "id": "polaroid",
+          "name": "2 ảnh polaroid",
+          "group": "memory",
+          "photos": 2,
+          "texts": [
+            {
+              "key": "c1",
+              "label": "Chú thích ảnh 1"
+            },
+            {
+              "key": "c2",
+              "label": "Chú thích ảnh 2"
+            }
+          ]
+        },
+        {
+          "id": "polaroid3",
+          "name": "3 ảnh polaroid",
+          "group": "memory",
+          "photos": 3,
+          "texts": [
+            {
+              "key": "c1",
+              "label": "Chú thích ảnh 1"
+            },
+            {
+              "key": "c2",
+              "label": "Chú thích ảnh 2"
+            },
+            {
+              "key": "c3",
+              "label": "Chú thích ảnh 3"
+            }
+          ]
+        },
+        {
+          "id": "filmstrip",
+          "name": "Dải phim 3 ảnh",
+          "group": "memory",
+          "photos": 3,
+          "texts": [
+            {
+              "key": "caption",
+              "label": "Dòng chữ"
+            }
+          ]
+        },
+        {
+          "id": "film5",
+          "name": "Dải phim 5 ảnh",
+          "group": "memory",
+          "photos": 5,
+          "texts": [
+            {
+              "key": "title",
+              "label": "Tiêu đề"
+            },
+            {
+              "key": "sub",
+              "label": "Dòng dưới"
+            }
+          ]
+        },
+        {
+          "id": "heart",
+          "name": "Khung trái tim",
+          "group": "memory",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "arch",
+          "name": "Cổng vòm",
+          "group": "story",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "magazine",
+          "name": "Tạp chí",
+          "group": "story",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "title",
+              "label": "Tiêu đề"
+            },
+            {
+              "key": "sub",
+              "label": "Mô tả"
+            }
+          ]
+        },
+        {
+          "id": "story",
+          "name": "Câu chuyện",
+          "group": "story",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "title",
+              "label": "Tiêu đề"
+            },
+            {
+              "key": "body",
+              "label": "Đoạn kể"
+            }
+          ]
+        },
+        {
+          "id": "quote",
+          "name": "Trích dẫn trên ảnh",
+          "group": "story",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "quote",
+              "label": "Câu trích dẫn"
+            },
+            {
+              "key": "by",
+              "label": "Tên"
+            }
+          ]
+        },
+        {
+          "id": "intro",
+          "name": "Thẻ mở đầu",
+          "group": "card",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            },
+            {
+              "key": "venue",
+              "label": "Nơi tổ chức"
+            }
+          ]
+        },
+        {
+          "id": "outro",
+          "name": "Thẻ kết thúc",
+          "group": "card",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "title",
+              "label": "Lời cảm ơn"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            }
+          ]
+        },
+        {
+          "id": "textcard",
+          "name": "Cảnh chữ",
+          "group": "card",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "title",
+              "label": "Tiêu đề"
+            },
+            {
+              "key": "body",
+              "label": "Nội dung"
+            }
+          ]
+        },
+        {
+          "id": "cinema",
+          "name": "Rạp chiếu phim",
+          "group": "opening",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "albumCover",
+          "name": "Bìa album",
+          "group": "opening",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "notebook",
+          "name": "Trang sổ tay",
+          "group": "opening",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "magCover",
+          "name": "Bìa tạp chí",
+          "group": "opening",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "mast",
+              "label": "Tên tạp chí"
+            },
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "sub",
+              "label": "Dòng giới thiệu"
+            }
+          ]
+        },
+        {
+          "id": "envelope",
+          "name": "Phong bì sáp",
+          "group": "opening",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "polaroidCam",
+          "name": "Máy ảnh polaroid",
+          "group": "opening",
+          "photos": 1,
+          "texts": [
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "candles",
+          "name": "Ánh nến",
+          "group": "opening",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            }
+          ]
+        },
+        {
+          "id": "minimal",
+          "name": "Tối giản",
+          "group": "opening",
+          "photos": 0,
+          "texts": [
+            {
+              "key": "kicker",
+              "label": "Dòng nhỏ"
+            },
+            {
+              "key": "names",
+              "label": "Tên"
+            },
+            {
+              "key": "date",
+              "label": "Ngày"
+            },
+            {
+              "key": "venue",
+              "label": "Nơi tổ chức"
+            }
+          ]
+        }
+      ]
+    },
+    "presets": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "url": "https://invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "items": [
+        {
+          "id": "album",
+          "name": "Album tình yêu",
+          "desc": "Mở bìa album · 3 polaroid · khung tim · nền hoa",
+          "styleId": "lang-man",
+          "special": "BookOpen",
+          "backdrop": "roses",
+          "body": [
+            "single",
+            "polaroid3",
+            "duo",
+            "heart",
+            "single",
+            "trio",
+            "quote",
+            "grid4",
+            "framed"
+          ],
+          "preview": [
+            "#F9DDE3",
+            "#C42F55"
+          ]
+        },
+        {
+          "id": "so-tay",
+          "name": "Sổ tay kỷ niệm",
+          "desc": "Lật trang sổ · ảnh dán băng keo · câu chuyện",
+          "styleId": "ngot-ngao",
+          "special": "InvertedPageCurl",
+          "backdrop": "paper",
+          "body": [
+            "scrapbook",
+            "story",
+            "single",
+            "polaroid3",
+            "heart",
+            "textcard",
+            "framed",
+            "duo"
+          ],
+          "preview": [
+            "#F6E7DA",
+            "#B7795B"
+          ]
+        },
+        {
+          "id": "phim",
+          "name": "Thước phim xưa",
+          "desc": "Kéo rèm sân khấu · dải phim · tông sepia",
+          "styleId": "phim-xua",
+          "special": "Curtain",
+          "backdrop": "film",
+          "body": [
+            "single",
+            "film5",
+            "polaroid3",
+            "single",
+            "quote",
+            "filmstrip",
+            "framed",
+            "duo"
+          ],
+          "preview": [
+            "#5A4632",
+            "#D9A65A"
+          ]
+        },
+        {
+          "id": "tap-chi",
+          "name": "Tạp chí cưới",
+          "desc": "Lật trang tạp chí · câu chuyện · cổng vòm",
+          "styleId": "hien-dai",
+          "special": "InvertedPageCurl",
+          "backdrop": "editorial",
+          "body": [
+            "magazine",
+            "single",
+            "story",
+            "duo",
+            "arch",
+            "grid4",
+            "single",
+            "trio"
+          ],
+          "preview": [
+            "#ECE7E1",
+            "#2B2433"
+          ]
+        },
+        {
+          "id": "studio",
+          "name": "Studio 3D",
+          "desc": "Phòng chụp ảnh · ảnh trên giá · trưng bày 3D · màn trập",
+          "styleId": "studio",
+          "special": "Shutter",
+          "backdrop": "studio",
+          "body": [
+            "easel",
+            "gallery3d",
+            "single",
+            "duo",
+            "easel",
+            "trio",
+            "framed",
+            "single"
+          ],
+          "preview": [
+            "#E9E6E1",
+            "#2A2A2E"
+          ]
+        },
+        {
+          "id": "co-dien",
+          "name": "Thiệp cổ điển",
+          "desc": "Thiệp trượt ra · cổng vòm · hoa văn gấm",
+          "styleId": "lang-man",
+          "special": "CardSlide",
+          "backdrop": "damask",
+          "body": [
+            "arch",
+            "framed",
+            "single",
+            "textcard",
+            "polaroid3",
+            "single",
+            "heart",
+            "duo"
+          ],
+          "preview": [
+            "#F3EBDD",
+            "#8A5A44"
+          ]
+        },
+        {
+          "id": "polaroid",
+          "name": "Kỷ niệm polaroid",
+          "desc": "Đèn flash · polaroid xếp chồng · hoa giấy",
+          "styleId": "ngot-ngao",
+          "special": "Flash",
+          "backdrop": "confetti",
+          "body": [
+            "polaroid3",
+            "single",
+            "scrapbook",
+            "polaroid",
+            "duo",
+            "framed",
+            "quote"
+          ],
+          "preview": [
+            "#FFD1DC",
+            "#E0466E"
+          ]
+        },
+        {
+          "id": "tinh-nghich",
+          "name": "Tinh nghịch",
+          "desc": "Sticker dễ thương · bật nảy · nét vẽ nguệch ngoạc",
+          "styleId": "tinh-nghich",
+          "special": "Pop",
+          "backdrop": "doodle",
+          "stickers": [
+            "smiley",
+            "heartEyes",
+            "kiss",
+            "crown",
+            "rainbow",
+            "cloud",
+            "cat",
+            "bear",
+            "bubble",
+            "star"
+          ],
+          "body": [
+            "polaroid3",
+            "single",
+            "scrapbook",
+            "heart",
+            "duo",
+            "polaroid",
+            "single",
+            "grid4"
+          ],
+          "preview": [
+            "#FFE08A",
+            "#FF4F86"
+          ]
+        },
+        {
+          "id": "anh-nen",
+          "name": "Đêm ánh nến",
+          "desc": "Ánh lửa loé · khung tim · đốm sáng ấm",
+          "styleId": "anh-nen",
+          "special": "Glow",
+          "backdrop": "bokeh",
+          "body": [
+            "single",
+            "quote",
+            "trio",
+            "heart",
+            "single",
+            "duo",
+            "framed"
+          ],
+          "preview": [
+            "#4A2E1E",
+            "#E9B872"
+          ]
+        },
+        {
+          "id": "toi-gian",
+          "name": "Tối giản",
+          "desc": "Vệt sáng quét · khung chỉ vàng, ít chữ",
+          "styleId": "hien-dai",
+          "special": "LightSweep",
+          "backdrop": "lines",
+          "body": [
+            "single"
+          ],
+          "preview": [
+            "#FBFAF8",
+            "#B08A4F"
+          ]
+        }
+      ]
+    },
+    "effectPacks": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "url": "https://invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "Nonliteral properties, including referenced overlays, are omitted.",
+      "items": [
+        {
+          "id": "khong",
+          "name": "Không dùng",
+          "desc": "Chỉ mờ dần giữa các cảnh",
+          "transitions": [
+            {
+              "name": "fade"
+            }
+          ],
+          "sepia": 0,
+          "tint": [
+            1,
+            1,
+            1
+          ],
+          "tintAmt": 0,
+          "grain": 0,
+          "vignette": 0,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#FBFAF8",
+              "#ECE7E1"
+            ],
+            "ink": "#2B2433",
+            "accent": "#B08A4F",
+            "kicker": "We're getting married",
+            "outro": "Thank you · Cảm ơn bạn"
+          },
+          "swatch": [
+            "#FFFFFF",
+            "#D9D4CE"
+          ]
+        },
+        {
+          "id": "lang-man",
+          "name": "Lãng mạn",
+          "desc": "Lật trang album · cánh hoa rơi",
+          "transitions": [
+            {
+              "name": "Dreamy"
+            },
+            {
+              "name": "InvertedPageCurl"
+            },
+            {
+              "name": "DreamyZoom",
+              "params": {
+                "rotation": 3,
+                "scale": 1.15
+              }
+            },
+            {
+              "name": "heart"
+            }
+          ],
+          "sepia": 0,
+          "tint": [
+            1.06,
+            0.98,
+            1
+          ],
+          "tintAmt": 0.5,
+          "grain": 0.025,
+          "vignette": 0.35,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#FFF4F1",
+              "#F6D9DE"
+            ],
+            "ink": "#5B3A44",
+            "accent": "#C42F55",
+            "kicker": "Save the date",
+            "outro": "Cảm ơn bạn đã đến chung vui"
+          },
+          "swatch": [
+            "#F9DDE3",
+            "#C42F55"
+          ]
+        },
+        {
+          "id": "phim-xua",
+          "name": "Phim xưa",
+          "desc": "Hạt phim · cháy phim · trượt ngang",
+          "transitions": [
+            {
+              "name": "FilmBurn"
+            },
+            {
+              "name": "Directional",
+              "params": {
+                "direction": [
+                  1,
+                  0
+                ]
+              }
+            },
+            {
+              "name": "fadegrayscale",
+              "params": {
+                "intensity": 0.4
+              }
+            },
+            {
+              "name": "burn",
+              "params": {
+                "color": [
+                  0.95,
+                  0.55,
+                  0.25
+                ]
+              }
+            }
+          ],
+          "sepia": 0.55,
+          "tint": [
+            1.04,
+            0.98,
+            0.9
+          ],
+          "tintAmt": 0.6,
+          "grain": 0.09,
+          "vignette": 0.75,
+          "flicker": 1,
+          "card": {
+            "bg": [
+              "#2A211B",
+              "#120E0B"
+            ],
+            "ink": "#F2E3C6",
+            "accent": "#D9A65A",
+            "kicker": "Our wedding",
+            "outro": "Thank you · Cảm ơn bạn"
+          },
+          "swatch": [
+            "#5A4632",
+            "#D9A65A"
+          ]
+        },
+        {
+          "id": "ngot-ngao",
+          "name": "Ngọt ngào",
+          "desc": "Tim bay · phóng nhẹ",
+          "transitions": [
+            {
+              "name": "heart"
+            },
+            {
+              "name": "SimpleZoom",
+              "params": {
+                "zoom_quickness": 0.7
+              }
+            },
+            {
+              "name": "Dreamy"
+            },
+            {
+              "name": "crosswarp"
+            }
+          ],
+          "sepia": 0,
+          "tint": [
+            1.05,
+            0.97,
+            0.99
+          ],
+          "tintAmt": 0.4,
+          "grain": 0.02,
+          "vignette": 0.3,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#FFE9EE",
+              "#FFD1DC"
+            ],
+            "ink": "#7A2E45",
+            "accent": "#E0466E",
+            "kicker": "Hạnh phúc",
+            "outro": "Cảm ơn bạn đã đến chung vui"
+          },
+          "swatch": [
+            "#FFD1DC",
+            "#E0466E"
+          ]
+        },
+        {
+          "id": "anh-nen",
+          "name": "Ánh nến",
+          "desc": "Đốm sáng ấm · mờ dần",
+          "transitions": [
+            {
+              "name": "Dreamy"
+            },
+            {
+              "name": "LinearBlur",
+              "params": {
+                "intensity": 0.08
+              }
+            },
+            {
+              "name": "DreamyZoom",
+              "params": {
+                "rotation": 2,
+                "scale": 1.1
+              }
+            },
+            {
+              "name": "Dreamy"
+            }
+          ],
+          "sepia": 0.12,
+          "tint": [
+            1.08,
+            0.98,
+            0.86
+          ],
+          "tintAmt": 0.55,
+          "grain": 0.03,
+          "vignette": 0.55,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#2B1D16",
+              "#4A2E1E"
+            ],
+            "ink": "#FBE9CF",
+            "accent": "#E9B872",
+            "kicker": "Ngày chung đôi",
+            "outro": "Cảm ơn bạn đã đến chung vui"
+          },
+          "swatch": [
+            "#4A2E1E",
+            "#E9B872"
+          ]
+        },
+        {
+          "id": "hien-dai",
+          "name": "Hiện đại",
+          "desc": "Quét chéo · lấp lánh tối giản",
+          "transitions": [
+            {
+              "name": "directionalwipe",
+              "params": {
+                "direction": [
+                  1,
+                  -1
+                ],
+                "smoothness": 0.4
+              }
+            },
+            {
+              "name": "SimpleZoom"
+            },
+            {
+              "name": "LinearBlur"
+            },
+            {
+              "name": "crosswarp"
+            }
+          ],
+          "sepia": 0,
+          "tint": [
+            1,
+            1,
+            1
+          ],
+          "tintAmt": 0,
+          "grain": 0.015,
+          "vignette": 0.2,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#FBFAF8",
+              "#ECE7E1"
+            ],
+            "ink": "#2B2433",
+            "accent": "#B08A4F",
+            "kicker": "We're getting married",
+            "outro": "Thank you · Cảm ơn bạn"
+          },
+          "swatch": [
+            "#ECE7E1",
+            "#2B2433"
+          ]
+        },
+        {
+          "id": "studio",
+          "name": "Studio",
+          "desc": "Màn trập máy ảnh · ánh đèn studio",
+          "transitions": [
+            {
+              "name": "Shutter"
+            },
+            {
+              "name": "SimpleZoom",
+              "params": {
+                "zoom_quickness": 0.6
+              }
+            },
+            {
+              "name": "directionalwipe",
+              "params": {
+                "direction": [
+                  1,
+                  0
+                ],
+                "smoothness": 0.3
+              }
+            },
+            {
+              "name": "LinearBlur"
+            }
+          ],
+          "sepia": 0,
+          "tint": [
+            1,
+            1,
+            1.02
+          ],
+          "tintAmt": 0.2,
+          "grain": 0.015,
+          "vignette": 0.22,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#F2F0ED",
+              "#DAD6D0"
+            ],
+            "ink": "#2A2A2E",
+            "accent": "#B07D3E",
+            "kicker": "Our love story",
+            "outro": "Cảm ơn bạn đã đến chung vui"
+          },
+          "swatch": [
+            "#DAD6D0",
+            "#2A2A2E"
+          ]
+        },
+        {
+          "id": "tinh-nghich",
+          "name": "Tinh nghịch",
+          "desc": "Bật nảy · tim bay vui nhộn",
+          "transitions": [
+            {
+              "name": "Pop"
+            },
+            {
+              "name": "heart"
+            },
+            {
+              "name": "SimpleZoom",
+              "params": {
+                "zoom_quickness": 0.7
+              }
+            },
+            {
+              "name": "crosswarp"
+            }
+          ],
+          "sepia": 0,
+          "tint": [
+            1.04,
+            1,
+            1
+          ],
+          "tintAmt": 0.3,
+          "grain": 0.012,
+          "vignette": 0.12,
+          "flicker": 0,
+          "card": {
+            "bg": [
+              "#FFF4CC",
+              "#FFD3E2"
+            ],
+            "ink": "#5A3A7A",
+            "accent": "#FF4F86",
+            "kicker": "Yêu nhau rồi cưới!",
+            "outro": "Cảm ơn cả nhà đã đến chung vui!"
+          },
+          "swatch": [
+            "#FFE08A",
+            "#FF4F86"
+          ]
+        }
+      ]
+    },
+    "backgrounds": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "url": "https://invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "items": [
+        {
+          "id": "bui-sao",
+          "name": "Bụi sao",
+          "desc": "Lấp lánh trắng bạc",
+          "ink": "#FFFFFF",
+          "accent": "#B08A4F",
+          "dark": true,
+          "dim": 0.85,
+          "videoFile": "/slideshow/bg/bui-sao.mp4",
+          "posterFile": "/slideshow/bg/bui-sao.webp",
+          "thumbnailFile": "/slideshow/bg/bui-sao-thumb.webp"
+        },
+        {
+          "id": "dem-sao",
+          "name": "Đêm sao",
+          "desc": "Sao thưa, ánh ấm",
+          "ink": "#F4EEE6",
+          "accent": "#E8C67E",
+          "dark": true,
+          "dim": 0.85,
+          "videoFile": "/slideshow/bg/dem-sao.mp4",
+          "posterFile": "/slideshow/bg/dem-sao.webp",
+          "thumbnailFile": "/slideshow/bg/dem-sao-thumb.webp"
+        },
+        {
+          "id": "ngan-ha",
+          "name": "Ngân hà",
+          "desc": "Sao xanh dày đặc",
+          "ink": "#EEF3FA",
+          "accent": "#9FC4F0",
+          "dark": true,
+          "dim": 0.85,
+          "videoFile": "/slideshow/bg/ngan-ha.mp4",
+          "posterFile": "/slideshow/bg/ngan-ha.webp",
+          "thumbnailFile": "/slideshow/bg/ngan-ha-thumb.webp"
+        },
+        {
+          "id": "anh-vang",
+          "name": "Ánh vàng",
+          "desc": "Tia sáng vàng, bụi kim tuyến",
+          "ink": "#FFF8EC",
+          "accent": "#E8C67E",
+          "dark": true,
+          "dim": 0.95,
+          "videoFile": "/slideshow/bg/anh-vang.mp4",
+          "posterFile": "/slideshow/bg/anh-vang.webp",
+          "thumbnailFile": "/slideshow/bg/anh-vang-thumb.webp"
+        },
+        {
+          "id": "bokeh-vang",
+          "name": "Bokeh vàng",
+          "desc": "Đốm sáng vàng rực rỡ",
+          "ink": "#FFFFFF",
+          "accent": "#FFE4A8",
+          "dark": true,
+          "dim": 0.62,
+          "videoFile": "/slideshow/bg/bokeh-vang.mp4",
+          "posterFile": "/slideshow/bg/bokeh-vang.webp",
+          "thumbnailFile": "/slideshow/bg/bokeh-vang-thumb.webp"
+        },
+        {
+          "id": "tuyet-roi",
+          "name": "Tuyết rơi",
+          "desc": "Rừng đông, tuyết bay",
+          "ink": "#F4F6F8",
+          "accent": "#D9C7A0",
+          "dark": true,
+          "dim": 0.9,
+          "videoFile": "/slideshow/bg/tuyet-roi.mp4",
+          "posterFile": "/slideshow/bg/tuyet-roi.webp",
+          "thumbnailFile": "/slideshow/bg/tuyet-roi-thumb.webp"
+        },
+        {
+          "id": "suong-bac",
+          "name": "Sương bạc",
+          "desc": "Nền sáng, sao trắng rơi",
+          "ink": "#3A3440",
+          "accent": "#B08A4F",
+          "dark": false,
+          "dim": 1,
+          "videoFile": "/slideshow/bg/suong-bac.mp4",
+          "posterFile": "/slideshow/bg/suong-bac.webp",
+          "thumbnailFile": "/slideshow/bg/suong-bac-thumb.webp"
+        },
+        {
+          "id": "love-hong",
+          "name": "Love hồng",
+          "desc": "Bánh LOVE, cốm hồng rắc",
+          "ink": "#5B3A44",
+          "accent": "#C42F55",
+          "dark": false,
+          "dim": 1,
+          "videoFile": "/slideshow/bg/love-hong.mp4",
+          "posterFile": "/slideshow/bg/love-hong.webp",
+          "thumbnailFile": "/slideshow/bg/love-hong-thumb.webp"
+        },
+        {
+          "id": "sao-bang",
+          "name": "Sao băng",
+          "desc": "Ngân hà, sao băng vụt qua",
+          "ink": "#FFF8EC",
+          "accent": "#E8C67E",
+          "dark": true,
+          "dim": 0.95,
+          "videoFile": "/slideshow/bg/sao-bang.mp4",
+          "posterFile": "/slideshow/bg/sao-bang.webp",
+          "thumbnailFile": "/slideshow/bg/sao-bang-thumb.webp"
+        },
+        {
+          "id": "sanh-sao",
+          "name": "Hồ sao",
+          "desc": "Trần & sàn kim tuyến, sao rơi gợn sóng",
+          "ink": "#FFFFFF",
+          "accent": "#C9D4FF",
+          "dark": true,
+          "dim": 0.95,
+          "videoFile": "/slideshow/bg/sanh-sao.mp4",
+          "posterFile": "/slideshow/bg/sanh-sao.webp",
+          "thumbnailFile": "/slideshow/bg/sanh-sao-thumb.webp"
+        },
+        {
+          "id": "mat-ho-sao",
+          "name": "Sao rơi",
+          "desc": "Trần sao soi bóng mặt hồ, sóng lan",
+          "ink": "#FFFFFF",
+          "accent": "#C9D4FF",
+          "dark": true,
+          "dim": 0.95,
+          "videoFile": "/slideshow/bg/mat-ho-sao.mp4",
+          "posterFile": "/slideshow/bg/mat-ho-sao.webp",
+          "thumbnailFile": "/slideshow/bg/mat-ho-sao-thumb.webp"
+        }
+      ]
+    },
+    "motion": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "url": "https://invio.click/_next/static/chunks/7331-6cb2f9c133a8d84c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "Five explicit motion values; an additional default/automatic option may be represented outside this array.",
+      "items": [
+        "in",
+        "out",
+        "left",
+        "right",
+        "still"
+      ]
+    },
+    "music": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/9255-68c3daa0ea3fc25c.js",
+        "url": "https://invio.click/_next/static/chunks/9255-68c3daa0ea3fc25c.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "File path assembled from the public source path pattern.",
+      "items": [
+        {
+          "id": "pachelbel-canon",
+          "title": "Canon in D",
+          "artist": "Pachelbel · dàn dây",
+          "group": "intl",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+          "file": "/music/pachelbel-canon.m4a"
+        },
+        {
+          "id": "bach-air",
+          "title": "Air on the G String",
+          "artist": "J. S. Bach · dàn dây",
+          "group": "intl",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+          "file": "/music/bach-air.m4a"
+        },
+        {
+          "id": "debussy-clair-de-lune",
+          "title": "Clair de Lune",
+          "artist": "Debussy · piano",
+          "group": "intl",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg",
+          "file": "/music/debussy-clair-de-lune.m4a"
+        },
+        {
+          "id": "satie-gymnopedie-1",
+          "title": "Gymnopédie No. 1",
+          "artist": "Satie · piano",
+          "group": "intl",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1..ogg",
+          "file": "/music/satie-gymnopedie-1.m4a"
+        },
+        {
+          "id": "bach-jesu-joy",
+          "title": "Jesu, Joy of Man's Desiring",
+          "artist": "J. S. Bach · dàn nhạc",
+          "group": "intl",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Bach,_BWV_147,_10._Jesus_bleibet_meine_Freude.ogg",
+          "file": "/music/bach-jesu-joy.m4a"
+        }
+      ]
+    },
+    "synthMelodies": {
+      "source": {
+        "file": "files/invio.click/_next/static/chunks/8978-a0b21b370c7aaad8.js",
+        "url": "https://invio.click/_next/static/chunks/8978-a0b21b370c7aaad8.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "Literal metadata and melodies where present; referenced melody arrays and dynamic chords omitted. Synth tracks are distinct from file-based music.",
+      "items": [
+        {
+          "key": "canon",
+          "id": "canon",
+          "title": "Canon in D",
+          "composer": "Pachelbel",
+          "bpm": 64,
+          "melody": [
+            [
+              "F#5",
+              2
+            ],
+            [
+              "E5",
+              2
+            ],
+            [
+              "D5",
+              2
+            ],
+            [
+              "C#5",
+              2
+            ],
+            [
+              "B4",
+              2
+            ],
+            [
+              "A4",
+              2
+            ],
+            [
+              "B4",
+              2
+            ],
+            [
+              "C#5",
+              2
+            ],
+            [
+              "D5",
+              2
+            ],
+            [
+              "C#5",
+              2
+            ],
+            [
+              "B4",
+              2
+            ],
+            [
+              "A4",
+              2
+            ],
+            [
+              "G4",
+              2
+            ],
+            [
+              "F#4",
+              2
+            ],
+            [
+              "G4",
+              2
+            ],
+            [
+              "E4",
+              2
+            ],
+            [
+              "D4",
+              1
+            ],
+            [
+              "F#4",
+              1
+            ],
+            [
+              "A4",
+              1
+            ],
+            [
+              "G4",
+              1
+            ],
+            [
+              "F#4",
+              1
+            ],
+            [
+              "D4",
+              1
+            ],
+            [
+              "F#4",
+              1
+            ],
+            [
+              "E4",
+              1
+            ],
+            [
+              "D4",
+              1
+            ],
+            [
+              "B3",
+              1
+            ],
+            [
+              "D4",
+              1
+            ],
+            [
+              "A4",
+              1
+            ],
+            [
+              "G4",
+              1
+            ],
+            [
+              "B4",
+              1
+            ],
+            [
+              "A4",
+              1
+            ],
+            [
+              "G4",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "F#5",
+              1
+            ],
+            [
+              "A5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "F#5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "F#5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "B4",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "A5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "B5",
+              1
+            ],
+            [
+              "A5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ]
+          ]
+        },
+        {
+          "key": "bridal",
+          "id": "bridal",
+          "title": "Here Comes the Bride",
+          "composer": "Wagner",
+          "bpm": 70,
+          "melody": [
+            [
+              "C5",
+              1
+            ],
+            [
+              "F5",
+              1.5
+            ],
+            [
+              "F5",
+              0.5
+            ],
+            [
+              "F5",
+              3
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "G5",
+              1.5
+            ],
+            [
+              "E5",
+              0.5
+            ],
+            [
+              "F5",
+              3
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "F5",
+              1.5
+            ],
+            [
+              "Bb5",
+              0.5
+            ],
+            [
+              "Bb5",
+              2
+            ],
+            [
+              "A5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "G5",
+              3
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "F5",
+              1.5
+            ],
+            [
+              "F5",
+              0.5
+            ],
+            [
+              "F5",
+              3
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "G5",
+              1.5
+            ],
+            [
+              "E5",
+              0.5
+            ],
+            [
+              "F5",
+              3
+            ],
+            [
+              "A5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "F5",
+              3
+            ],
+            [
+              null,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "joy",
+          "id": "joy",
+          "title": "Ode to Joy",
+          "composer": "Beethoven",
+          "bpm": 96,
+          "melody": [
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              1.5
+            ],
+            [
+              "D5",
+              0.5
+            ],
+            [
+              "D5",
+              2
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1.5
+            ],
+            [
+              "C5",
+              0.5
+            ],
+            [
+              "C5",
+              2
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "E5",
+              0.5
+            ],
+            [
+              "F5",
+              0.5
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "E5",
+              0.5
+            ],
+            [
+              "F5",
+              0.5
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "G4",
+              2
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "G5",
+              1
+            ],
+            [
+              "F5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "C5",
+              1
+            ],
+            [
+              "D5",
+              1
+            ],
+            [
+              "E5",
+              1
+            ],
+            [
+              "D5",
+              1.5
+            ],
+            [
+              "C5",
+              0.5
+            ],
+            [
+              "C5",
+              2
+            ]
+          ]
+        },
+        {
+          "key": "jesu",
+          "id": "jesu",
+          "title": "Jesu, Joy of Man's Desiring",
+          "composer": "J. S. Bach",
+          "bpm": 66
+        },
+        {
+          "key": "minuet",
+          "id": "minuet",
+          "title": "Minuet in G",
+          "composer": "Petzold · Bach",
+          "bpm": 104
+        }
+      ]
+    }
+  },
+  "led": {
+    "pages": {
+      "source": {
+        "file": "catalog.json",
+        "url": "https://invio.click/man-hinh-led",
+        "confidence": "high: browser observation"
+      },
+      "items": [
+        {
+          "name": "Sao rơi / Mặt hồ sao",
+          "url": "https://invio.click/led/sao-roi-3.html",
+          "canvasCount": 1,
+          "inlineScriptCharacters": 24544,
+          "slideshowVideo": "mat-ho-sao.mp4",
+          "htmlFile": "files/invio.click/led/sao-roi-3.html"
+        },
+        {
+          "name": "Hồ sao / Sảnh sao",
+          "url": "https://invio.click/led/sao-roi-2.html",
+          "canvasCount": 1,
+          "inlineScriptCharacters": 21759,
+          "slideshowVideo": "sanh-sao.mp4",
+          "htmlFile": "files/invio.click/led/sao-roi-2.html"
+        },
+        {
+          "name": "Sao băng",
+          "url": "https://invio.click/led/sao-roi-1.html",
+          "canvasCount": 2,
+          "inlineScriptCharacters": 16396,
+          "slideshowVideo": "sao-bang.mp4",
+          "htmlFile": "files/invio.click/led/sao-roi-1.html"
+        }
+      ]
+    },
+    "configReferences": {
+      "source": {
+        "file": "files/invio.click/led/led-config.js",
+        "url": "https://invio.click/led/led-config.js",
+        "confidence": "high: statically extracted public source"
+      },
+      "notes": "Member names referenced in the apply function; nested schema is not complete.",
+      "items": [
+        "family",
+        "fonts",
+        "fx",
+        "mode",
+        "offset",
+        "play",
+        "scale",
+        "text",
+        "tone",
+        "wm"
+      ]
+    }
+  }
+}

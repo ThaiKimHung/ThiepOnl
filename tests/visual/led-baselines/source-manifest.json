@@ -1,0 +1,728 @@
+{
+  "capturedAt": "2026-12-02T16:58:54.332Z",
+  "method": "Original archived LED HTML, only test step/draw hooks exposed; source Math.random seeded with Mulberry32(1); original rAF suppressed. Background canvases composited at 60 fixed steps/sec. Text/UI excluded; verified separately in local preview/MP4 tests.",
+  "seed": 1,
+  "browserVersion": "156.0.8078.4",
+  "rows": [
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-16x9-0s.png",
+      "baselineSha256": "dbf21a424ed6b85af21c4cbfc2dc4bb0ec01d926efd1fb0382254e9c20effc6b",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-16x9-3s.png",
+      "baselineSha256": "2fcccb24a1e1d6ee5119025b21d4f30882b91f2f587b87e940b158079a1c4a7b",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-16x9-10s.png",
+      "baselineSha256": "f51409c8eb5f4e27a3d9bcd0e00e1b1913d3ee37b8e595dbba311b21e572e215",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-16x9-20s.png",
+      "baselineSha256": "4a943c76acb7d13c5a9c603852b76f1678f30f609126610725c5a9a3a678cb14",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-4x3-0s.png",
+      "baselineSha256": "bb2e8f70317b5da31d51500156449e5d5d21dcc0b125f0d5034e12467fc35585",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-4x3-3s.png",
+      "baselineSha256": "714502116b5e7a2391757eb8a02e1020f8891941c4c7e792a6144287ab32b59a",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-4x3-10s.png",
+      "baselineSha256": "dffe55d7ffd872cff8b4e377f381e5c051332d1ca11017f660e113ad0c0959b4",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-4x3-20s.png",
+      "baselineSha256": "8c04f9b16cb95d97a73042352cb72c507881de006d4bec4af0446f9938d738de",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-9x16-0s.png",
+      "baselineSha256": "741f61e6dc65014ebe7f85d5932a591b5feb863aeacf04b32967f92f1eed7ea7",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-9x16-3s.png",
+      "baselineSha256": "d8d2f6edd5811d8926e050d330c85623caff54de9db500dcb053274b8afeecd0",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-9x16-10s.png",
+      "baselineSha256": "15b3a7af7ae56ff7f2023eaec4e4bdd58ca9a5fb6cd5335d30ba0bfedd489f0c",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-9x16-20s.png",
+      "baselineSha256": "31d92e36962b29ce9dfe30438a487f77cabb1d1de012797ebc93fe494a9f39e6",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-stage3-0s.png",
+      "baselineSha256": "69a2db4a66e95c2e63c386557057095f353cf125fdc57015c7ddba84abe86417",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-stage3-3s.png",
+      "baselineSha256": "a569e68fd9c5dc6e05035d09fa1a395885eb3230e1cda4d38e54d0186167384b",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-stage3-10s.png",
+      "baselineSha256": "b59a5b57403759bc2a91e4c893bf17a499f509bd31fff58ee3e1b6e4560ec710",
+      "missing": []
+    },
+    {
+      "scene": "invio:mat-ho-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-3.html",
+      "sourceHtmlSha256": "8723a00aa6dd9258d3fd354ffb4e1f1795cceb6c6956a6fe3937da4d4dcdd685",
+      "instrumentedHtmlSha256": "de3c906fbbaa8e9482451fecc8bc75d10ed165435adff8083f0ea80d0e65aec6",
+      "baseline": "sao-roi-3-stage3-20s.png",
+      "baselineSha256": "d68f2271e64793f64d1d20cb0533330eeaaa6473d74e26daf5588a7026f37b08",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-16x9-0s.png",
+      "baselineSha256": "a1b4b7115701e46b39c0fdcba8f4341f7bc07f39f08bc7406e4796a0597c17ac",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-16x9-3s.png",
+      "baselineSha256": "4ff37599219f68a618b58c2529f0a81865c800452fbcdbf4ca1aceb654f4caad",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-16x9-10s.png",
+      "baselineSha256": "729836e230b1ca8810335f08ff1f0d8afe07bcfe80fd73f571ee6e8dbd5f4be2",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-16x9-20s.png",
+      "baselineSha256": "52e2ed53c92a4b1128c423c40b948a4ca480a7bc967d8727f7d794dd4bf76b8d",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-4x3-0s.png",
+      "baselineSha256": "b4747b26b61d42b0a3175003b2fb4c2397c3eae03b1cc780b2e52960a69ea03b",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-4x3-3s.png",
+      "baselineSha256": "515061031287217f7d30c3ef45355d03a4ff40c6d6cc6671b7c1987f194c1c42",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-4x3-10s.png",
+      "baselineSha256": "69e137add88bcfe94f6c352617c20d4b14eb6590ac8ef9086448908d5361a1a9",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-4x3-20s.png",
+      "baselineSha256": "aed6e21135ae7f20e187ae7ed62d14e0c29d75087a60ba0956a97b5291c4785f",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-9x16-0s.png",
+      "baselineSha256": "e40d48f70a4ff946825d2488b694109005ef16fa3ff8bffb9fd9a9fb7599e0a0",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-9x16-3s.png",
+      "baselineSha256": "317fc9a454787ba7435bbf626fd01ef04fb3f0bb6730686ba23176998d78ba22",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-9x16-10s.png",
+      "baselineSha256": "7db372b6b4fa3c8ef8e280b1e6e7cf836434685a50b4a58495732e096d9f4bd4",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-9x16-20s.png",
+      "baselineSha256": "bb7f3785bb75ee3f9af635676869d73123f61ab9148a4a4bb02509a7a1fe5890",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-stage3-0s.png",
+      "baselineSha256": "3977b2e95c3da2f3b116ebb96390d928f2664e2b9fd6b23e529ab1c0e4974b07",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-stage3-3s.png",
+      "baselineSha256": "6123cf972f6a2d21c0dc6e73cd76d54406a67d189affd6e4a5d7becdd9905729",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-stage3-10s.png",
+      "baselineSha256": "729a6893e69f1af3db77c8cf8401150583c38223f3cd1c5096ce8a80d81d9570",
+      "missing": []
+    },
+    {
+      "scene": "invio:sanh-sao",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-2.html",
+      "sourceHtmlSha256": "28d63b481331110fe670a5d986ff4982d581fe7e848ebad0fc59afb1bf057867",
+      "instrumentedHtmlSha256": "21fa8b514d3b389c3de20dd169c397f868cadbed793b0f79e57ae9eab09cc3d1",
+      "baseline": "sao-roi-2-stage3-20s.png",
+      "baselineSha256": "cc5542fecfa2598d7e5e4ef653107d3b2cce51f4f106e0b1be8b9ccf955ffff8",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-16x9-0s.png",
+      "baselineSha256": "f7cc4c62832b942e14cc5eeaeed108ffce7d64dec3f5f8aa7c6ced8b88c57d00",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-16x9-3s.png",
+      "baselineSha256": "5b325cbf2ac646838ad8453317667d04f2ef21ed78d85cfa9a591af307c146ab",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-16x9-10s.png",
+      "baselineSha256": "9320e60cc5fa84a4afdacedc8e327bfe9967a752f1ae127f3c47eeadb97b0050",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "16:9",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-16x9-20s.png",
+      "baselineSha256": "8b72da93b41b7f4853e2ec9f572480a6068424832ec78faed1573efef2d1f6a6",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-4x3-0s.png",
+      "baselineSha256": "22a7ea50d093a51389d859c31f495b86511fcb08ad1dd9af2f007925a8c0254e",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-4x3-3s.png",
+      "baselineSha256": "df4411c50644f9d58cbcd0077589e1b0311ce02608a3c014da780dea00a09f00",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-4x3-10s.png",
+      "baselineSha256": "0aaca3aeb503b7563e1f44b25a5b60478f26365396886ccac473fd2640fba9e3",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "4:3",
+      "size": {
+        "width": 960,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-4x3-20s.png",
+      "baselineSha256": "ba5fed539b5f1572ff8e598bbb3d2a77a060408608b81783f514a147c7a2c9e2",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-9x16-0s.png",
+      "baselineSha256": "a7d496c8a7ef5f729b6cc98765438bb13415be64edccf0d21e1421540f27575f",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-9x16-3s.png",
+      "baselineSha256": "c9b1ae0bfcf60acc9268f1665f128064014d1d78bf771d9ace44630d567bb086",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-9x16-10s.png",
+      "baselineSha256": "56482dc5c08f1940ee2dcde71d810e4368b8dcc9ff118f279f9bfec6cbbed803",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "9:16",
+      "size": {
+        "width": 720,
+        "height": 1280
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-9x16-20s.png",
+      "baselineSha256": "bcf1376fae0aaf3a72f80661ffaece4a41130ac7f78aacb0a86471aff56381f7",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 0,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-stage3-0s.png",
+      "baselineSha256": "deb2c1baa74ca6f983db9d5039c98ecd594a7b0eab12fdfd691eb43e230eead3",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 3000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-stage3-3s.png",
+      "baselineSha256": "d6959acd5f46d1729bcc7bd8d7eed3486de264f3357afe96f6b26786aec895e7",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 10000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-stage3-10s.png",
+      "baselineSha256": "ed154fa2cf7854892ccc264100eaa30aa7fb27abe94b914543e28f46f5d9fc70",
+      "missing": []
+    },
+    {
+      "scene": "invio:sao-bang",
+      "ratio": "stage3",
+      "size": {
+        "width": 2126,
+        "height": 720
+      },
+      "tMs": 20000,
+      "sourceUrl": "https://invio.click/led/sao-roi-1.html",
+      "sourceHtmlSha256": "2b9f14faba369ceaff0be8b956e80adad18f39ddf93fb1a7cffb294bbe27f5d4",
+      "instrumentedHtmlSha256": "46cc1c0424f1420e09afc34aa98bd7519f8f35686747dcd0fb579a06f27e7762",
+      "baseline": "sao-roi-1-stage3-20s.png",
+      "baselineSha256": "398ca0685b945fabefdfc5fdd8aa0aa9861d95630807dbbe73303cafdbe2e72b",
+      "missing": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+_ban-cong-cu-khac
+*.tsbuildinfo
+
+research
+.superpowers
+test-results
+playwright-report

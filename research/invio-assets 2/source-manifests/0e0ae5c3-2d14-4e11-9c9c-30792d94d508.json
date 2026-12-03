@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "e3d29b187aa60160",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0e0ae5c3-2d14-4e11-9c9c-30792d94d508/e3d29b187aa60160.webp",
+      "url": "https://invio.click/tpl/tap-chi-2/demo/bia.webp?v=6222b38e"
+    },
+    {
+      "contentType": "text/css",
+      "id": "76efbbf6ebad90d7",
+      "kind": "stylesheet",
+      "name": "1b1a77f527917fbd.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/0e0ae5c3-2d14-4e11-9c9c-30792d94d508/76efbbf6ebad90d7.css",
+      "url": "https://invio.click/_next/static/css/1b1a77f527917fbd.css"
+    }
+  ],
+  "failures": []
+}

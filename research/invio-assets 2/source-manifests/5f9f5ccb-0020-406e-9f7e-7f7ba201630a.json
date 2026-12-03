@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "contentType": "video/mp4",
+      "id": "b8c510f76dd662c5",
+      "kind": "video",
+      "name": "tuyet-roi.mp4",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/5f9f5ccb-0020-406e-9f7e-7f7ba201630a/b8c510f76dd662c5.mp4",
+      "url": "https://invio.click/slideshow/bg/tuyet-roi.mp4"
+    },
+    {
+      "contentType": "video/mp4",
+      "id": "9dd1c9d485eedc0a",
+      "kind": "video",
+      "name": "suong-bac.mp4",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/5f9f5ccb-0020-406e-9f7e-7f7ba201630a/9dd1c9d485eedc0a.mp4",
+      "url": "https://invio.click/slideshow/bg/suong-bac.mp4"
+    }
+  ],
+  "failures": []
+}

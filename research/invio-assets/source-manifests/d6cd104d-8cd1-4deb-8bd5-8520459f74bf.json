@@ -1,0 +1,29 @@
+{
+  "assets": [
+    {
+      "contentType": "text/css",
+      "id": "2596e9030e70f1a8",
+      "kind": "stylesheet",
+      "name": "9bf650a4614ca690.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/d6cd104d-8cd1-4deb-8bd5-8520459f74bf/2596e9030e70f1a8.css",
+      "url": "https://invio.click/_next/static/css/9bf650a4614ca690.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "9801e2a62a189948",
+      "kind": "font",
+      "name": "1926da171a0ba1a5-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/d6cd104d-8cd1-4deb-8bd5-8520459f74bf/9801e2a62a189948.woff2",
+      "url": "https://invio.click/_next/static/media/1926da171a0ba1a5-s.woff2"
+    }
+  ],
+  "failures": [
+    {
+      "contentType": null,
+      "id": "9871081c53fc9b6c",
+      "name": "gate.webp",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: Error: Asset request failed with HTTP 404\n    at s9e (<anonymous>:1:103)",
+      "url": "https://invio.click/templates/song-hy-kim/gate.webp"
+    }
+  ]
+}

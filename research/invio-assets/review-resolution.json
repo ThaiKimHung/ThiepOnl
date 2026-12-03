@@ -1,0 +1,26 @@
+{
+  "reviewer": "GPT-6.1 Sol",
+  "reasoningEffort": "high",
+  "scope": "Implementation design/plans, archive acquisition/verification",
+  "findingsResolved": [
+    {
+      "finding": "LED contract omitted monogram/audio state",
+      "resolution": "Added explicit fields, migration semantics, roundtrip/export tests and audio snapshot resolution"
+    },
+    {
+      "finding": "All download failures were exempted",
+      "resolution": "Structured HTTP status; allow only four exact confirmed404URLs; unexpected failure blocks verification"
+    },
+    {
+      "finding": "HTML masquerading as media could pass",
+      "resolution": "Validate expected URL suffix/content before write/cache and independently during verification"
+    }
+  ],
+  "regressions": {
+    "beforeFix": "4 failing assertions observed",
+    "afterFix": "4/4 pass",
+    "independentReviewerRun": "4/4 pass"
+  },
+  "targetedRereview": "No remaining P1/P2 in the three fixes",
+  "applicationImplementationStatus": "planned, not implemented in this task"
+}

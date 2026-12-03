@@ -1,0 +1,29 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "881c75aae78b7686",
+      "kind": "image",
+      "name": "album-01.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/5beaffb7-646a-4b0d-a0b9-876d6568057c/881c75aae78b7686.webp",
+      "url": "https://invio.click/tpl/huong-cang/demo/album-01.webp?v=8df7659c"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "5708771a3aeee609",
+      "kind": "image",
+      "name": "album-02.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/5beaffb7-646a-4b0d-a0b9-876d6568057c/5708771a3aeee609.webp",
+      "url": "https://invio.click/tpl/huong-cang/demo/album-02.webp?v=1772c9e0"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "0406dd5665fd0293",
+      "kind": "image",
+      "name": "album-03.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/5beaffb7-646a-4b0d-a0b9-876d6568057c/0406dd5665fd0293.webp",
+      "url": "https://invio.click/tpl/huong-cang/demo/album-03.webp?v=86dcb8e0"
+    }
+  ],
+  "failures": []
+}

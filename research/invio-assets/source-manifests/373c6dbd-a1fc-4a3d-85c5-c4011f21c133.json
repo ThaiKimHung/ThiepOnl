@@ -1,0 +1,61 @@
+{
+  "assets": [
+    {
+      "contentType": "text/css",
+      "id": "659d89d7b4c55741",
+      "kind": "stylesheet",
+      "name": "d240e3228e02b39b.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/659d89d7b4c55741.css",
+      "url": "https://invio.click/_next/static/css/d240e3228e02b39b.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "fc564e1c6f5ddb83",
+      "kind": "font",
+      "name": "fb80db0e9f250198-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/fc564e1c6f5ddb83.woff2",
+      "url": "https://invio.click/_next/static/media/fb80db0e9f250198-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "5b6e35d8689ba5e1",
+      "kind": "font",
+      "name": "a65324f02aa278dc-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/5b6e35d8689ba5e1.woff2",
+      "url": "https://invio.click/_next/static/media/a65324f02aa278dc-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "93add1fbb0628597",
+      "kind": "font",
+      "name": "223db0593b777c06-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/93add1fbb0628597.woff2",
+      "url": "https://invio.click/_next/static/media/223db0593b777c06-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "493aef4fdb9dbfd9",
+      "kind": "font",
+      "name": "9c658d69512eff08-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/493aef4fdb9dbfd9.woff2",
+      "url": "https://invio.click/_next/static/media/9c658d69512eff08-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "de0c12b9f4885f59",
+      "kind": "font",
+      "name": "643504413c165422-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/de0c12b9f4885f59.woff2",
+      "url": "https://invio.click/_next/static/media/643504413c165422-s.woff2"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "ca6d952f274b8c00",
+      "kind": "font",
+      "name": "86fbc9d8e118e1a5-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/373c6dbd-a1fc-4a3d-85c5-c4011f21c133/ca6d952f274b8c00.woff2",
+      "url": "https://invio.click/_next/static/media/86fbc9d8e118e1a5-s.woff2"
+    }
+  ],
+  "failures": []
+}

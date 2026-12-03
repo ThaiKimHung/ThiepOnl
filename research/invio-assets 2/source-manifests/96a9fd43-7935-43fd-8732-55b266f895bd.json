@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "8bf7e4587fba639c",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/96a9fd43-7935-43fd-8732-55b266f895bd/8bf7e4587fba639c.webp",
+      "url": "https://invio.click/tpl/tinh-khoi/demo/bia.webp?v=206baec3"
+    },
+    {
+      "contentType": "text/css",
+      "id": "bea49abe1c4bffd1",
+      "kind": "stylesheet",
+      "name": "81b0e4602c7361fb.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/96a9fd43-7935-43fd-8732-55b266f895bd/bea49abe1c4bffd1.css",
+      "url": "https://invio.click/_next/static/css/81b0e4602c7361fb.css"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "7fc84a75a9a0ec03",
+      "kind": "image",
+      "name": "chu-re.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/96a9fd43-7935-43fd-8732-55b266f895bd/7fc84a75a9a0ec03.webp",
+      "url": "https://invio.click/tpl/tinh-khoi/demo/chu-re.webp?v=39b19d0a"
+    },
+    {
+      "contentType": "image/webp",
+      "id": "bc038b48cf94247b",
+      "kind": "image",
+      "name": "co-dau.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/96a9fd43-7935-43fd-8732-55b266f895bd/bc038b48cf94247b.webp",
+      "url": "https://invio.click/tpl/tinh-khoi/demo/co-dau.webp?v=c1bc7c65"
+    }
+  ],
+  "failures": [
+    {
+      "contentType": null,
+      "id": "9baccb51dba8d50e",
+      "name": "gate.webp",
+      "reason": "Loaded resource fetch failed: Asset bundling failed; page fetch failed: Browser Use encountered an error interacting with this webpage: Error: Asset request failed with HTTP 404\n    at s9e (<anonymous>:1:103)",
+      "url": "https://invio.click/templates/tinh-khoi/gate.webp"
+    }
+  ]
+}

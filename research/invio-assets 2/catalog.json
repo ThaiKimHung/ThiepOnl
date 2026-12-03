@@ -1,0 +1,432 @@
+{
+  "capturedDate": "2026-12-02",
+  "templates": [
+    {
+      "slug": "huong-cang",
+      "name": "Hương Cảng Hỷ Sự",
+      "detailUrl": "https://invio.click/mau/huong-cang",
+      "previewUrl": "https://invio.click/mau/huong-cang/xem",
+      "observedUniqueDomImages": null,
+      "archivedObservedDomImages": null,
+      "imageArchiveComplete": null
+    },
+    {
+      "slug": "hoai-niem",
+      "name": "Hoài Niệm",
+      "detailUrl": "https://invio.click/mau/hoai-niem",
+      "previewUrl": "https://invio.click/mau/hoai-niem/xem",
+      "observedUniqueDomImages": 17,
+      "archivedObservedDomImages": 8,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "moc-thu",
+      "name": "Mộc Thư",
+      "detailUrl": "https://invio.click/mau/moc-thu",
+      "previewUrl": "https://invio.click/mau/moc-thu/xem",
+      "observedUniqueDomImages": 15,
+      "archivedObservedDomImages": 15,
+      "imageArchiveComplete": true
+    },
+    {
+      "slug": "hy-su-vintage",
+      "name": "Hỷ Sự Vintage",
+      "detailUrl": "https://invio.click/mau/hy-su-vintage",
+      "previewUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "observedUniqueDomImages": 17,
+      "archivedObservedDomImages": 4,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "vintage-1",
+      "name": "Vintage 1 · Hỷ Sự Xưa",
+      "detailUrl": "https://invio.click/mau/vintage-1",
+      "previewUrl": "https://invio.click/mau/vintage-1/xem",
+      "observedUniqueDomImages": 7,
+      "archivedObservedDomImages": 1,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "do-son",
+      "name": "Đỏ Son",
+      "detailUrl": "https://invio.click/mau/do-son",
+      "previewUrl": "https://invio.click/mau/do-son/xem",
+      "observedUniqueDomImages": 10,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "kem-sua",
+      "name": "Kem Sữa",
+      "detailUrl": "https://invio.click/mau/kem-sua",
+      "previewUrl": "https://invio.click/mau/kem-sua/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "luc-bao",
+      "name": "Lục Bảo",
+      "detailUrl": "https://invio.click/mau/luc-bao",
+      "previewUrl": "https://invio.click/mau/luc-bao/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "bien-hen",
+      "name": "Biển Hẹn",
+      "detailUrl": "https://invio.click/mau/bien-hen",
+      "previewUrl": "https://invio.click/mau/bien-hen/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 4,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "thuoc-phim",
+      "name": "Thước Phim",
+      "detailUrl": "https://invio.click/mau/thuoc-phim",
+      "previewUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 1,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "ngoc-trai",
+      "name": "Ngọc Trai",
+      "detailUrl": "https://invio.click/mau/ngoc-trai",
+      "previewUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "song-hy-kim",
+      "name": "Song Hỷ Kim",
+      "detailUrl": "https://invio.click/mau/song-hy-kim",
+      "previewUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "observedUniqueDomImages": 10,
+      "archivedObservedDomImages": 8,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "keo-ngot",
+      "name": "Kẹo Ngọt",
+      "detailUrl": "https://invio.click/mau/keo-ngot",
+      "previewUrl": "https://invio.click/mau/keo-ngot/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "hoang-gia",
+      "name": "Hoàng Gia",
+      "detailUrl": "https://invio.click/mau/hoang-gia",
+      "previewUrl": "https://invio.click/mau/hoang-gia/xem",
+      "observedUniqueDomImages": 7,
+      "archivedObservedDomImages": 1,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "sao-bang",
+      "name": "Sao Băng",
+      "detailUrl": "https://invio.click/mau/sao-bang",
+      "previewUrl": "https://invio.click/mau/sao-bang/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "thien-ha",
+      "name": "Thiên Hà",
+      "detailUrl": "https://invio.click/mau/thien-ha",
+      "previewUrl": "https://invio.click/mau/thien-ha/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "tap-chi",
+      "name": "Tạp Chí",
+      "detailUrl": "https://invio.click/mau/tap-chi",
+      "previewUrl": "https://invio.click/mau/tap-chi/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 1,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "tap-chi-2",
+      "name": "Tạp Chí 2",
+      "detailUrl": "https://invio.click/mau/tap-chi-2",
+      "previewUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 1,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "dong-co",
+      "name": "Đồng Cỏ",
+      "detailUrl": "https://invio.click/mau/dong-co",
+      "previewUrl": "https://invio.click/mau/dong-co/xem",
+      "observedUniqueDomImages": 14,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "nhung-do",
+      "name": "Nhung Đỏ",
+      "detailUrl": "https://invio.click/mau/nhung-do",
+      "previewUrl": "https://invio.click/mau/nhung-do/xem",
+      "observedUniqueDomImages": 8,
+      "archivedObservedDomImages": 1,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "nhung-hy",
+      "name": "Nhung Hỷ",
+      "detailUrl": "https://invio.click/mau/nhung-hy",
+      "previewUrl": "https://invio.click/mau/nhung-hy/xem",
+      "observedUniqueDomImages": 14,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "o-liu",
+      "name": "Ô Liu",
+      "detailUrl": "https://invio.click/mau/o-liu",
+      "previewUrl": "https://invio.click/mau/o-liu/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 8,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "hong-phan",
+      "name": "Hồng Phấn",
+      "detailUrl": "https://invio.click/mau/hong-phan",
+      "previewUrl": "https://invio.click/mau/hong-phan/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "sen-hac",
+      "name": "Sen Hạc",
+      "detailUrl": "https://invio.click/mau/sen-hac",
+      "previewUrl": "https://invio.click/mau/sen-hac/xem",
+      "observedUniqueDomImages": 27,
+      "archivedObservedDomImages": 15,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "vang-do",
+      "name": "Vang Đỏ",
+      "detailUrl": "https://invio.click/mau/vang-do",
+      "previewUrl": "https://invio.click/mau/vang-do/xem",
+      "observedUniqueDomImages": 17,
+      "archivedObservedDomImages": 10,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "ky-vat",
+      "name": "Kỷ Vật",
+      "detailUrl": "https://invio.click/mau/ky-vat",
+      "previewUrl": "https://invio.click/mau/ky-vat/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "tinh-khoi",
+      "name": "Tinh Khôi",
+      "detailUrl": "https://invio.click/mau/tinh-khoi",
+      "previewUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "observedUniqueDomImages": 9,
+      "archivedObservedDomImages": 3,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "hy-do",
+      "name": "Hỷ Đỏ",
+      "detailUrl": "https://invio.click/mau/hy-do",
+      "previewUrl": "https://invio.click/mau/hy-do/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "sen-hong",
+      "name": "Sen Hồng",
+      "detailUrl": "https://invio.click/mau/sen-hong",
+      "previewUrl": "https://invio.click/mau/sen-hong/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "toi-gian",
+      "name": "Tối Giản",
+      "detailUrl": "https://invio.click/mau/toi-gian",
+      "previewUrl": "https://invio.click/mau/toi-gian/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "vuon-xuan",
+      "name": "Vườn Xuân",
+      "detailUrl": "https://invio.click/mau/vuon-xuan",
+      "previewUrl": "https://invio.click/mau/vuon-xuan/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "dem-sao",
+      "name": "Đêm Sao",
+      "detailUrl": "https://invio.click/mau/dem-sao",
+      "previewUrl": "https://invio.click/mau/dem-sao/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "giay-xua",
+      "name": "Giấy Xưa",
+      "detailUrl": "https://invio.click/mau/giay-xua",
+      "previewUrl": "https://invio.click/mau/giay-xua/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "anh-dao",
+      "name": "Anh Đào",
+      "detailUrl": "https://invio.click/mau/anh-dao",
+      "previewUrl": "https://invio.click/mau/anh-dao/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "ngoc-bich",
+      "name": "Ngọc Bích",
+      "detailUrl": "https://invio.click/mau/ngoc-bich",
+      "previewUrl": "https://invio.click/mau/ngoc-bich/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "vom-dat",
+      "name": "Vòm Đất",
+      "detailUrl": "https://invio.click/mau/vom-dat",
+      "previewUrl": "https://invio.click/mau/vom-dat/xem",
+      "observedUniqueDomImages": 11,
+      "archivedObservedDomImages": 7,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "nang-ha",
+      "name": "Nắng Hạ",
+      "detailUrl": "https://invio.click/mau/nang-ha",
+      "previewUrl": "https://invio.click/mau/nang-ha/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "bien-ngoc",
+      "name": "Biển Ngọc",
+      "detailUrl": "https://invio.click/mau/bien-ngoc",
+      "previewUrl": "https://invio.click/mau/bien-ngoc/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "mau-don",
+      "name": "Mẫu Đơn",
+      "detailUrl": "https://invio.click/mau/mau-don",
+      "previewUrl": "https://invio.click/mau/mau-don/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "tu-dang",
+      "name": "Tử Đằng",
+      "detailUrl": "https://invio.click/mau/tu-dang",
+      "previewUrl": "https://invio.click/mau/tu-dang/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    },
+    {
+      "slug": "macaron",
+      "name": "Macaron",
+      "detailUrl": "https://invio.click/mau/macaron",
+      "previewUrl": "https://invio.click/mau/macaron/xem",
+      "observedUniqueDomImages": 13,
+      "archivedObservedDomImages": 9,
+      "imageArchiveComplete": false
+    }
+  ],
+  "slideshow": {
+    "source": "https://invio.click/trinh-chieu",
+    "presets": [
+      "Album tình yêu",
+      "Sổ tay kỷ niệm",
+      "Thước phim xưa",
+      "Tạp chí cưới",
+      "Studio 3D",
+      "Thiệp cổ điển",
+      "Kỷ niệm polaroid",
+      "Tinh nghịch",
+      "Đêm ánh nến",
+      "Tối giản"
+    ],
+    "layoutCount": 28,
+    "effectPackCount": 8,
+    "backgroundVideoCount": 11,
+    "exportGate": "Confirmed: final MP4 export opens a sign-in/register prompt. No account created.",
+    "musicUrls": [
+      "https://invio.click/music/pachelbel-canon.m4a",
+      "https://invio.click/music/bach-air.m4a",
+      "https://invio.click/music/debussy-clair-de-lune.m4a",
+      "https://invio.click/music/satie-gymnopedie-1.m4a",
+      "https://invio.click/music/bach-jesu-joy.m4a"
+    ],
+    "musicFromInvioDownloaded": false
+  },
+  "led": {
+    "source": "https://invio.click/man-hinh-led",
+    "pages": [
+      {
+        "name": "Sao rơi / Mặt hồ sao",
+        "url": "https://invio.click/led/sao-roi-3.html",
+        "canvasCount": 1,
+        "inlineScriptCharacters": 24544,
+        "slideshowVideo": "mat-ho-sao.mp4"
+      },
+      {
+        "name": "Hồ sao / Sảnh sao",
+        "url": "https://invio.click/led/sao-roi-2.html",
+        "canvasCount": 1,
+        "inlineScriptCharacters": 21759,
+        "slideshowVideo": "sanh-sao.mp4"
+      },
+      {
+        "name": "Sao băng",
+        "url": "https://invio.click/led/sao-roi-1.html",
+        "canvasCount": 2,
+        "inlineScriptCharacters": 16396,
+        "slideshowVideo": "sao-bang.mp4"
+      }
+    ],
+    "sharedScriptUrl": "https://invio.click/led/led-config.js",
+    "originalHtmlAndCodeArchived": false,
+    "note": "Observed public DOM/script references only; background MP4 equivalents are saved."
+  },
+  "knownUniqueDomImageUrlsNotArchived": 161,
+  "coverageCaveat": "Partial browser observation; some lazy images and unvisited UI states may be missing. Coverage counts do not prove original template implementation is archived."
+}

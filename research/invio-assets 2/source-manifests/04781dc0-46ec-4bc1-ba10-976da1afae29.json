@@ -1,0 +1,29 @@
+{
+  "assets": [
+    {
+      "contentType": "image/webp",
+      "id": "842bbd96a656c4eb",
+      "kind": "image",
+      "name": "bia.webp",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/04781dc0-46ec-4bc1-ba10-976da1afae29/842bbd96a656c4eb.webp",
+      "url": "https://invio.click/tpl/tap-chi/demo/bia.webp?v=b2f15cd8"
+    },
+    {
+      "contentType": "text/css",
+      "id": "507489d1dd6db528",
+      "kind": "stylesheet",
+      "name": "d3ba80a40f8b89b1.css",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/04781dc0-46ec-4bc1-ba10-976da1afae29/507489d1dd6db528.css",
+      "url": "https://invio.click/_next/static/css/d3ba80a40f8b89b1.css"
+    },
+    {
+      "contentType": "font/woff2",
+      "id": "b853f80dc8b88c6b",
+      "kind": "font",
+      "name": "21350d82a1f187e9-s.woff2",
+      "path": "/var/folders/y2/y6gz37b5151d5vkpr01c5fwr0000gn/T/browser-use/assets/04781dc0-46ec-4bc1-ba10-976da1afae29/b853f80dc8b88c6b.woff2",
+      "url": "https://invio.click/_next/static/media/21350d82a1f187e9-s.woff2"
+    }
+  ],
+  "failures": []
+}

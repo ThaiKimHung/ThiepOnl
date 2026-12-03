@@ -1,0 +1,9 @@
+# LED L1–L2 — hiện trạng
+
+Ba ID tham chiếu ánh xạ `sao-roi-3`, `sao-roi-2`, `sao-roi-1` và video nền/bản nhẹ cục bộ; tám cảnh cũ vẫn giữ. Editor lưu nhánh LED theo revision, báo lỗi/xung đột, có thử lại/tải lại; player nhận revision mới qua BroadcastChannel và polling ba giây, hỗ trợ H/Space/F/R. Panel xuất gửi revision sau flush, theo dõi/hủy/tải job S3.
+
+Preview và xuất ba mẫu tham chiếu dùng cùng `createReferenceLedRenderer`: khung theo thời gian và seed tường minh, bố cục stage3, chữ, font, offset, monogram, gia đình, bốn nhóm cycle 6.500 ms với fade 750 ms. Video có timeout tải/tìm khung và hủy pending khi dispose. Editor có trường hiệu ứng, font, vị trí, gia đình và cấu hình nhạc riêng; các khoảng slider lấy từ input HTML gốc. Mật độ/mưa/sóng/ánh sáng tác động lên lớp Canvas. Nhạc mặc định tắt; player chỉ tải nguồn nhạc khi được bật và chọn nguồn hỗ trợ.
+
+**Còn hạn chế:** nền dùng MP4 nguồn cộng lớp Canvas tự dựng, chưa port shader/hiệu ứng gốc và chưa có baseline đối chiếu ảnh. Adapter báo lỗi cho tám cảnh cũ khi xuất; video có nội dung ngẫu nhiên đã cố định, seed chỉ tác động lớp phủ. Synth chưa phát trong player; audio export do S3 xử lý. Chưa xác minh mức giống trực quan, resize/thiết bị yếu, toàn bộ trường và 4K/cancel LED; không đánh dấu L1/L2 hoàn tất.
+
+Kiểm tra: unit 4/4, typecheck và build qua; Vite cảnh báo chunk lớn. Visual 1/1 xác nhận khung lặp và slider đổi ảnh trước lần thêm timeout/cycle cuối. E2E Chromium đã qua 1/1 trên API với `DATA_DIR` tạm, xác nhận chọn 3 mẫu, stage3, lưu/reload và đồng bộ browser context khác. Sau đó đã thêm kiểm tra thuộc tính slider: lần đầu lỗi do locator nhãn, đã sửa locator nhưng lần chạy lại bị dừng khi quá lâu; các kiểm tra mới cần chạy lại. Các máy chủ Vite/API thử nghiệm đã dừng. Thử xuất LED 720p thực tế được điều phối viên kiểm tra riêng; chưa có kiểm tra 10s/ffprobe trong phạm vi công việc này.

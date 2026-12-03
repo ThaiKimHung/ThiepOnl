@@ -1,0 +1,69 @@
+KHO THAM CHIẾU INVIO VÀ KẾ HOẠCH TRIỂN KHAI — 02/12/2026
+
+KẾT QUẢ HOÀN THIỆN KHO CÔNG KHAI
+- Đã lưu 1,006 tệp theo URL/định danh (807 nội dung khác nhau theo SHA-256).
+- 402 ảnh WebP/PNG, 154 SVG trích từ DOM, 14 MP4, 5 file nhạc M4A, 182 tệp font, 66 CSS, 90 JavaScript và 93 HTML.
+- Dung lượng tài nguyên nguồn: 105.04 MB; chưa tính 6 bản nhạc cũ được giữ riêng và tài liệu.
+- 89/89 trang seed được lưu, gồm trang chủ/thư viện/trình chiếu/LED, 41 trang chi tiết + 41 trang xem, 3 trang LED độc lập.
+- Toàn bộ 350/350 mục ảnh được kê trong manifest JSON của 41 mẫu đã có file cục bộ (cover/demo/decor); xem template-asset-index.json.
+- Đã theo các tham chiếu tĩnh trong HTML/CSS/JS, runtime chunk và công thức URL/JSON manifest nguồn. Không còn tham chiếu chưa xử lý trong phạm vi kiểm kê này.
+- Đã tải 5 file nhạc thật của Invio; 6 bản nhạc có sẵn trong dự án nằm riêng tại existing-project/music, không đánh đồng các bản thu trùng tên.
+- 14 MP4 gồm 11 nền chính và 3 bản nhẹ *-sm cho LED; không tính bản nhẹ thành mẫu mới.
+
+BỐN FILE KHÔNG TỒN TẠI TRÊN NGUỒN
+- https://invio.click/templates/hoang-gia/gate.webp — xác nhận HTTP 404.
+- https://invio.click/templates/sao-bang/gate.webp — xác nhận HTTP 404.
+- https://invio.click/templates/song-hy-kim/gate.webp — xác nhận HTTP 404.
+- https://invio.click/templates/tinh-khoi/gate.webp — xác nhận HTTP 404.
+Đây là đường dẫn dự phòng trong mã, ngoài 350 ảnh trong manifest khai báo. Không thể tải file gốc không tồn tại; Foundation F1 có nhiệm vụ dựng fallback CSS/SVG tương ứng và ghi rõ replacementFor trước khi nghiệm thu ứng dụng.
+
+THIỆP
+- Có metadata từ mã JS cho đủ 41 mẫu (ID, tên, category, tone, màu, mô tả, thuộc tính) và HTML/CSS/JS tham chiếu.
+- Source danh mục nằm trong reference-data.json; mapping ảnh/kích thước/version/hash trong template-asset-index.json.
+- 161 URL ảnh chưa tải ở lần khảo sát đầu được thay thế bởi lần thu đầy đủ HTML/JS và manifest ảnh nguồn; không dùng số liệu thiếu cũ để mô tả lần tải này.
+
+TRÌNH CHIẾU
+- Dữ liệu trích xuất: 28 layout và số slot/chữ, 10 preset/chuỗi cảnh, 8 effect pack, 21 transition, 11 nền, 19 mục chọn chữ, 5 chuyển động tường minh.
+- Trạng thái motion auto là logic cấu hình, chưa gọi nó thành ID nguồn thứ sáu.
+- 5 bản nhạc file đã lưu; nguồn/giấy phép ghi trong metadata nguồn. Các thông tin giấy phép là dữ liệu của nguồn, không phải kết luận pháp lý độc lập.
+- Có metadata 5 track tổng hợp và toàn bộ chunk tổng hợp âm thanh. Hai track còn biểu thức động nên phần nốt không được giả thành đầy đủ trong JSON; mã melody/chord gốc được giữ để port theo kế hoạch.
+- Nút tải video hoàn chỉnh của dịch vụ yêu cầu đăng nhập. Không tạo tài khoản/thu dữ liệu riêng; công cụ cá nhân sẽ có renderer/export job riêng.
+
+LED
+- Đã tải đủ HTML gốc sao-roi-1/2/3 và led-config.js, các inline renderer, font/style tham chiếu có thể truy xuất và ba MP4 tương ứng.
+- Nguồn có cấu hình text/family/font/tone/scale/offset/mode/fx/play và chức năng xuất; các adapter vào React/Vite nằm trong kế hoạch.
+- Snapshot HTML vẫn chứa đường dẫn và analytics của nguồn, chỉ dùng để đối chiếu; chưa phải một bản ứng dụng offline đã làm sạch.
+
+CẤU TRÚC KHO
+- manifest.json: URL, đường dẫn local, Content-Type, bytes, SHA-256, provenance và trạng thái lỗi HTTP.
+- reference-data.json: metadata trích bằng Babel AST, không thực thi mã tải về.
+- template-asset-index.json: 350 asset khai báo của 41 mẫu và file/hash tương ứng.
+- coverage.json / verification.json: phạm vi tham chiếu và kết quả kiểm tra thực.
+- files/: HTML/JS/CSS/font/ảnh/video/nhạc nguyên bản theo host/path; query được băm để tránh đè phiên bản.
+- acquire_public.py / verify_public.py / extract_reference_catalog.mjs: công cụ chạy lại; test_acquisition.py: bốn hồi quy chống thành công giả.
+- source-manifests/: log tải trình duyệt ban đầu. catalog.browser-audit.initial.json giữ lịch sử; catalog.json là bản đã cập nhật.
+
+KẾ HOẠCH TRIỂN KHAI
+- docs/superpowers/specs/2026-12-02-invio-personal-parity-design.md — phạm vi/kiến trúc/hợp đồng/nghiệm thu.
+- docs/superpowers/plans/2026-12-02-invio-personal-parity.md — kế hoạch tổng và tích hợp.
+- docs/superpowers/plans/2026-12-02-invio-foundation.md — asset, migration, lưu revision/PATCH.
+- docs/superpowers/plans/2026-12-02-invio-cards.md — thư viện 41 mẫu, soạn thiệp, QR mừng và quản lý.
+- docs/superpowers/plans/2026-12-02-invio-slideshow.md — 28 layout, editor, hiệu ứng và MP4.
+- docs/superpowers/plans/2026-12-02-invio-led.md — ba LED gốc, chỉnh sửa/live sync và xuất.
+- docs/reference/template-acceptance.md — 41 dòng nghiệm thu riêng; hiện chưa port/chụp baseline/chạy E2E theo kế hoạch.
+
+KIỂM CHỨNG
+- 1006 file khớp checksum và kích thước; không lỗi parse SVG/font signature hoặc giải mã media.
+- Đã giải mã 421 file ảnh/audio/video thực; zero media failures.
+- Bộ kiểm tra độc lập đối chiếu URL/Content-Type/body/kind: không cho HTML giả MP4/ảnh/JS vượt qua.
+- Chỉ đúng bốn URL 404 trên được miễn; timeout/403/500/404 khác đều làm kiểm tra thất bại.
+- Bốn test hồi quy đã quan sát fail trước sửa, sau sửa đều pass; reviewer GPT-6.1 Sol / High chạy lại độc lập 4/4 pass.
+- Reviewer đã rà phạm vi/kế hoạch, các hợp đồng module và ba phát hiện P2; đã sửa và kiểm tra lại, không còn P1/P2 trong phạm vi review.
+
+GIỚI HẠN VÀ TRẠNG THÁI
+- Hoàn thiện ở đây là toàn bộ đồ thị tài nguyên công khai đã kiểm kê, kể cả URL ghép động từ manifest/công thức nguồn. Không khẳng định tải được backend, database hoặc toàn bộ tài nguyên của các UI sau đăng nhập chưa quan sát.
+- Không sử dụng thông tin đăng nhập, không truy cập API tài khoản/khách hàng riêng, không vượt bước tải video yêu cầu tài khoản.
+- File được tải bằng yêu cầu công khai có User-Agent trình duyệt thông thường; lỗi 403/1010 của client mặc định ở lần đầu đã được xác định và xử lý.
+- Khả năng tải công khai không xác nhận quyền tái sử dụng. manifest giữ reusePermission=not_verified; không tự đổi điều khoản/credit.
+- Nhiệm vụ này chỉ hoàn thiện kho tham chiếu/công cụ kiểm kê và viết kế hoạch. Mã ứng dụng trong src/server chưa triển khai theo kế hoạch mới; không coi ZIP tham chiếu là bản website đã hoạt động đầy đủ.
+- Các kế hoạch đã tách phần source công khai đã đối chiếu với phần editor tài khoản/AI chưa thể xác nhận từng pixel; baseline nguồn độc lập là điều kiện trước khi gọi giao diện tương đương.

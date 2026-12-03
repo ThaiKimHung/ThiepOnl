@@ -1,0 +1,22 @@
+/* Lớp bọc mang cả class root của nguồn; tăng độ ưu tiên để rule root (position/height) không làm cổng cao 0 rồi bị cắt. */
+[data-reference-template] .reference-gate.reference-gate { position: absolute; inset: 0; width: auto; height: auto; min-height: 0; margin: 0; z-index: 50; overflow: hidden; cursor: pointer; }
+/* Nút/link nguồn được dựng thành span tĩnh; giữ display mặc định của thẻ gốc, CSS nguồn vẫn ghi đè được. */
+:where(span[data-src-tag="button"]) { display: inline-block; text-align: center; cursor: inherit; }
+/* overflow:hidden làm card-page thành vùng cuộn của position:sticky → dock nhạc nguồn trôi xuống cuối. */
+[data-reference-template] .card-page { overflow: clip; }
+/* Bảng trượt (gửi lời chúc / xác nhận / quà) theo markup lx-sheet nguồn; quy tắc dưới :where() chỉ là nền dự phòng
+   cho mẫu không nạp CSS thư viện lx-* của nguồn, CSS nguồn luôn thắng. */
+:where(.ref-sheet) { position: sticky; bottom: 0; height: 0; z-index: 60; }
+:where(.ref-sheet) > :where(.lx-sheet-bg) { position: absolute; left: 0; right: 0; bottom: 0; height: 100vh; background: rgba(20, 16, 14, .45); }
+:where(.ref-sheet) > :where(.lx-sheet-in) { position: absolute; left: 0; right: 0; bottom: 0; max-height: min(86svh, 700px); overflow: auto; padding: 14px 22px 26px; background: #fff; color: #2b2522; border-radius: 22px 22px 0 0; text-align: left; }
+:where(.ref-sheet) :where(.lx-sheet-x) { position: absolute; top: 12px; right: 16px; background: none; border: 0; font-size: 18px; }
+:where(.ref-sheet) :where(h3) { margin: 4px 0 14px; text-align: center; font-size: 22px; }
+:where(.ref-sheet) :where(form, .lx-gift-card) { display: flex; flex-direction: column; gap: 12px; }
+:where(.ref-sheet) :where(label) { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+:where(.ref-sheet) :where(input, textarea, select) { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #d8cfc8; border-radius: 10px; width: 100%; background: #fff; color: inherit; }
+:where(.ref-sheet) :where(.lx-choice, .tx-side > div, .lx-tabs) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+:where(.ref-sheet) :where(.lx-choice button, .tx-side-b, .lx-tabs > *, .lx-btn) { min-height: 42px; padding: 0 12px; border: 1px solid #b9aaa0; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+:where(.ref-sheet) :where(.on, .lx-btn) { background: #5b4638; color: #fff; border-color: #5b4638; }
+:where(.ref-sheet) :where(.lx-qr img) { max-width: 240px; margin: 0 auto; }
+:where(.ref-sheet) :where(.lx-msg) { text-align: center; font-size: 13px; min-height: 18px; margin: 0; }
+:where([data-reference-template] button[data-src-tag="button"]) { cursor: pointer; }

@@ -1,0 +1,7 @@
+# Slideshow renderer port
+
+The extraction script parses captured webpack chunks with Babel and emits the source layout, synchronous canvas drawing core and its recursive module binding dependencies, and the transition registry. It does not execute the captured bundles. Run `node scripts/extract-slideshow-renderer.mjs` after updating the capture.
+
+V2 preview and export share `drawV2Frame`. The source drawing core now supplies the actual backgrounds, decorations, frames, perspective, source typography, and source photo crop. Preset backdrops and effect-pack card colors feed the source palette. Untouched text layers use source typography; customized layers and stickers are painted separately. Adjusted photos and motion use an intermediate canvas before source composition, while still, unmodified photos use the source's 22% vertical crop. The legacy renderer remains available for unmodified migrated slides. The WebGL2 transition compositor uses source shaders and falls back to Canvas transitions when unavailable.
+
+This is not a pixel-parity claim. Intermediate photo transforms, typography/font registry mapping, palette selection, animated motion, video backgrounds, and interaction of custom layers with source decorations need visual comparison against the reference. No full 28-layout visual baseline comparison has been performed. Browser-specific shader compilation and fallback behavior also need visual verification.

@@ -1,0 +1,12 @@
+import { useEffect, useState } from 'react';
+import { createExport, pollExport, cancelExport, downloadExport } from '../export/client';
+import type { ExportJob, ExportResolution } from '../export/types';
+import type { LedRatio } from './types';
+import type { WeddingData } from '../lib/types';
+export default function LedExportPanel({slug,ratio,flush}:{slug:string;ratio:LedRatio;flush:()=>Promise<WeddingData>}) {
+ const [resolution,setResolution]=useState<ExportResolution>('1080p');const [duration,setDuration]=useState(30);const [job,setJob]=useState<ExportJob|null>(null);const [error,setError]=useState('');
+ useEffect(()=>{if(!job||!['queued','running'].includes(job.status))return;let active=true;const timer=setInterval(()=>{pollExport(job.id).then(x=>{if(active)setJob(x)}).catch(e=>{if(active)setError(String(e))})},1000);return()=>{active=false;clearInterval(timer)}},[job?.id,job?.status]);
+ const start=async()=>{try{setError('');const w=await flush();setJob(await createExport({kind:'led',weddingSlug:slug,baseRevision:w.revision,resolution,aspect:ratio,durationSeconds:duration}));}catch(e){setError(String(e))}};
+ const download=async()=>{try{const blob=await downloadExport(job!.id);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=job?.fileName||'led.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){setError(String(e))}};
+ return <fieldset className="box"><legend>Xuất video LED</legend>{ratio==='stage3'&&<p>MP4 toàn sân khấu gồm ba vùng.</p>}<label className="field">Độ phân giải<select value={resolution} onChange={e=>setResolution(e.target.value as ExportResolution)}><option value="720p">720p</option><option value="1080p">1080p</option><option value="2k">1440p</option><option value="4k">2160p</option></select></label><label className="field">Thời lượng (giây)<input type="number" min="1" max="600" value={duration} onChange={e=>setDuration(Number(e.target.value))}/></label><button type="button" className="ui-btn" onClick={()=>void start()} disabled={!!job&&['queued','running'].includes(job.status)}>Xuất MP4</button>{job&&<p>{job.status} · {Math.round(job.progress*100)}% {['queued','running'].includes(job.status)&&<button type="button" onClick={()=>void cancelExport(job.id).then(setJob).catch(e=>setError(String(e)))}>Hủy</button>} {job.status==='done'&&<button type="button" onClick={()=>void download()}>Tải video</button>} {job.error}</p>}{error&&<p role="alert">{error}</p>}</fieldset>;
+}
