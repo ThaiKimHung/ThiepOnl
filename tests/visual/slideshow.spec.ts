@@ -6,8 +6,8 @@ const baselineDir=path.resolve('tests/visual/slideshow-baselines');
 const source=JSON.parse(fs.readFileSync(path.join(baselineDir,'source-manifest.json'),'utf8'));
 const assets=JSON.parse(fs.readFileSync('src/assets/reference.generated.json','utf8')).assets;
 const local=new Map(assets.map((a:any)=>[new URL(a.sourceUrl).pathname,a.localUrl]));
-let engine:string,schema:string,rendererSha256:string;
-test.beforeAll(async()=>{[engine,schema]=await Promise.all([browserModule('src/slideshow/engine.ts','BaselineEngine'),browserModule('src/slideshow/schema.ts','BaselineSchema')]);rendererSha256=crypto.createHash('sha256').update(engine).digest('hex');});
+let engine:string,schema:string,rendererSha256:string,schemaSha256:string;
+test.beforeAll(async()=>{[engine,schema]=await Promise.all([browserModule('src/slideshow/engine.ts','BaselineEngine'),browserModule('src/slideshow/schema.ts','BaselineSchema')]);rendererSha256=crypto.createHash('sha256').update(engine).digest('hex');schemaSha256=crypto.createHash('sha256').update(schema).digest('hex');});
 for(const row of source.scenes)test(`source slideshow ${row.layout} ${row.size.width}x${row.size.height}`,async({page},info)=>{
  const fingerprint=buildFingerprint(path.resolve('dist'));
  expect(crypto.createHash('sha256').update(fs.readFileSync(path.join(baselineDir,row.baseline))).digest('hex')).toBe(row.sha256);
@@ -21,11 +21,14 @@ for(const row of source.scenes)test(`source slideshow ${row.layout} ${row.size.w
   const config=migrateSlideshow({schemaVersion:2,presetId:source.template.id,effectPackId:source.style.id,scenes:[{id:'fixture',layoutId:row.layout,photos,text:row.scene.texts,duration:5,motion:'still'}]});
   await ensureFonts();await ensureSourceFonts();const images=await loadImages(photos);drawV2SceneRaster(canvas.getContext('2d'),config,config.scenes[0],images,1000,null);
  },{row,source,photos});
+ const png=await page.locator('#source-comparison').screenshot({animations:'disabled'});
+ const dir=path.resolve('test-results/slideshow-parity');fs.mkdirSync(dir,{recursive:true});
+ const actual=path.join(dir,row.baseline);fs.writeFileSync(actual,png);
  let passed=false;
  try{
-  await expect(page.locator('#source-comparison')).toHaveScreenshot(row.baseline,{threshold:.2,maxDiffPixelRatio:.01,animations:'disabled'});passed=true;
+  expect(png).toMatchSnapshot(row.baseline,{threshold:.2,maxDiffPixelRatio:.01});passed=true;
  }finally{
-  const dir=path.resolve('test-results/slideshow-parity');fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,row.baseline.replace('.png','.json')),JSON.stringify({phase:'scene-raster',layout:row.layout,size:row.size,baselineSha256:row.sha256,buildFingerprint:fingerprint,rendererSha256,passed,checkedAt:new Date().toISOString(),artifacts:info.outputDir},null,2));
+  fs.writeFileSync(path.join(dir,row.baseline.replace('.png','.json')),JSON.stringify({phase:'scene-raster',layout:row.layout,size:row.size,baselineSha256:row.sha256,buildFingerprint:fingerprint,buildFingerprintAfter:buildFingerprint(path.resolve('dist')),localImage:path.relative(process.cwd(),actual),localSha256:crypto.createHash('sha256').update(png).digest('hex'),rendererSha256,schemaSha256,passed,checkedAt:new Date().toISOString(),artifacts:info.outputDir},null,2));
  }
+ expect(buildFingerprint(path.resolve('dist'))).toBe(fingerprint);
 });

@@ -1,0 +1,4766 @@
+{
+  "generatedAt": "2026-12-03T18:04:43.033Z",
+  "method": {
+    "source": "kho research/invio-assets, ngoại tuyến; Math.random gieo cố định; invio-consent chỉ cần thiết",
+    "clock": "page.clock đứng yên từ trước khi tải (performance.now và rAF suy từ Date.now giả); sau load chạy 3500ms (bước 100ms), sau bấm chạy bước 20ms",
+    "animations": "CSS/transition/WAAPI tạm dừng sau mỗi bước, currentTime = thời gian ảo từ lúc xuất hiện; lặp vô hạn: currentTime = ms từ lúc bấm",
+    "milestones": "t0 = 20ms (khung đầu sau bấm). Màn mở: tmid = leaveMs/2, tend = max(leaveMs, lúc nguồn gỡ màn mở) làm tròn 100ms + 100ms. Nút trong bìa/màn mở không gỡ: tend = lúc hết đợt hoạt ảnh quan sát trên nguồn (khoảng lặng đầu ≥ 800ms, bỏ hiệu ứng lặp) + 100ms, tmid = tend/2",
+    "shift": "nút mở trong bìa: nhấn Shift tại 300ms (huỷ tự cuộn)",
+    "masking": "không che vùng nào"
+  },
+  "rows": [
+    {
+      "id": "huong-cang",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "huong-cang/390x844-t0.png",
+      "baselineSha256": "c695af159becae362193c17ae0ef2bc0ae9e9cb15e272b04705db22eb99caa07",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/huong-cang/xem",
+      "sourceHtmlSha256": "84b645dad015ab184266f312de8e77630fd2fa2720fd951c49e7e8c5966b6a22",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:23.719Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "huong-cang",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1460,
+      "baseline": "huong-cang/390x844-tmid.png",
+      "baselineSha256": "36c1fc6e30688b4eb20279977fa27cda90b956fbd3ff1498e5b48185d3bd29ff",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/huong-cang/xem",
+      "sourceHtmlSha256": "84b645dad015ab184266f312de8e77630fd2fa2720fd951c49e7e8c5966b6a22",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:23.719Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "huong-cang",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "huong-cang/390x844-tend.png",
+      "baselineSha256": "2aaec34dd9018dd8bdec07cd05f5c9b7b284307c4770eb593d6fa2aa1a86ecbc",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/huong-cang/xem",
+      "sourceHtmlSha256": "84b645dad015ab184266f312de8e77630fd2fa2720fd951c49e7e8c5966b6a22",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:23.720Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "huong-cang",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "huong-cang/1440x900-t0.png",
+      "baselineSha256": "e94256602ffc25893db52191bc75b90174b7b82a0d22b3071f07c3b9edbe4f1e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/huong-cang/xem",
+      "sourceHtmlSha256": "84b645dad015ab184266f312de8e77630fd2fa2720fd951c49e7e8c5966b6a22",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:23.994Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "huong-cang",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1460,
+      "baseline": "huong-cang/1440x900-tmid.png",
+      "baselineSha256": "309620b107e8bbc21097f6d1f223a337f7417db2978574e748bcd1dec2c7fe9b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/huong-cang/xem",
+      "sourceHtmlSha256": "84b645dad015ab184266f312de8e77630fd2fa2720fd951c49e7e8c5966b6a22",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:23.994Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "huong-cang",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "huong-cang/1440x900-tend.png",
+      "baselineSha256": "df0dd654f6d2c4374b351dcb05a5cf09c3326e009f2c026b7338d6754477b12b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/huong-cang/xem",
+      "sourceHtmlSha256": "84b645dad015ab184266f312de8e77630fd2fa2720fd951c49e7e8c5966b6a22",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:23.995Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoai-niem",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hoai-niem/390x844-t0.png",
+      "baselineSha256": "5a60aad0cafa9fd85ff21c2d97fb9c3828780f3ebc2a372cf196b57df4761f88",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3560,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoai-niem/xem",
+      "sourceHtmlSha256": "9db312ede90ba6ade476242b71479f86c1c72666684ad0f7b65484663932a729",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:29.846Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoai-niem",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1960,
+      "baseline": "hoai-niem/390x844-tmid.png",
+      "baselineSha256": "2c6cb303e567e28c14e773cc0f0fd7724fef5ea35b887b75f6c458c9057b867e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3560,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoai-niem/xem",
+      "sourceHtmlSha256": "9db312ede90ba6ade476242b71479f86c1c72666684ad0f7b65484663932a729",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:29.846Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoai-niem",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 4000,
+      "baseline": "hoai-niem/390x844-tend.png",
+      "baselineSha256": "25c1e3cff9aaceaa69cc3277e9ddcca8cb348a5e192fe2273b3f9356494ca376",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3560,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoai-niem/xem",
+      "sourceHtmlSha256": "9db312ede90ba6ade476242b71479f86c1c72666684ad0f7b65484663932a729",
+      "clockTime": "2026-12-03T17:52:46.000Z",
+      "capturedAt": "2026-12-03T17:53:29.847Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoai-niem",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hoai-niem/1440x900-t0.png",
+      "baselineSha256": "97f988fe37e68df1e9b50fd8dcea4279b85991d1cc2d5ba6b2e63b6ac92bda0f",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3560,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoai-niem/xem",
+      "sourceHtmlSha256": "9db312ede90ba6ade476242b71479f86c1c72666684ad0f7b65484663932a729",
+      "clockTime": "2026-12-03T17:53:23.000Z",
+      "capturedAt": "2026-12-03T17:54:07.812Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoai-niem",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1960,
+      "baseline": "hoai-niem/1440x900-tmid.png",
+      "baselineSha256": "46727181607a2d1f8f27d981ca27c685409577c321e652d44978d68189d4628b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3560,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoai-niem/xem",
+      "sourceHtmlSha256": "9db312ede90ba6ade476242b71479f86c1c72666684ad0f7b65484663932a729",
+      "clockTime": "2026-12-03T17:53:23.000Z",
+      "capturedAt": "2026-12-03T17:54:07.813Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoai-niem",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 4000,
+      "baseline": "hoai-niem/1440x900-tend.png",
+      "baselineSha256": "52d9e29469829d1aadbd91185b445f682fe15b933582c81edb38e5704d3690af",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3560,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoai-niem/xem",
+      "sourceHtmlSha256": "9db312ede90ba6ade476242b71479f86c1c72666684ad0f7b65484663932a729",
+      "clockTime": "2026-12-03T17:53:23.000Z",
+      "capturedAt": "2026-12-03T17:54:07.814Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "moc-thu",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "moc-thu/390x844-t0.png",
+      "baselineSha256": "d44cae9ce7a0702212e97007821948be304b28dcc31bef823ccc1602f626fa5a",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2180,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/moc-thu/xem",
+      "sourceHtmlSha256": "5e75e3e220513b2bf2dcbce45585a722b12ed929b8975633386459dda93163d2",
+      "clockTime": "2026-12-03T17:53:23.000Z",
+      "capturedAt": "2026-12-03T17:53:57.263Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "moc-thu",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "moc-thu/390x844-tmid.png",
+      "baselineSha256": "658fceb5b3d348981b795b8bbaffc30054f7332a51af4977c9d6ce1938feae76",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2180,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/moc-thu/xem",
+      "sourceHtmlSha256": "5e75e3e220513b2bf2dcbce45585a722b12ed929b8975633386459dda93163d2",
+      "clockTime": "2026-12-03T17:53:23.000Z",
+      "capturedAt": "2026-12-03T17:53:57.263Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "moc-thu",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "moc-thu/390x844-tend.png",
+      "baselineSha256": "0c985532521c260793a4f435c95a34edebf20e8fb4b8b0190be6dcacc4b86d15",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2180,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/moc-thu/xem",
+      "sourceHtmlSha256": "5e75e3e220513b2bf2dcbce45585a722b12ed929b8975633386459dda93163d2",
+      "clockTime": "2026-12-03T17:53:23.000Z",
+      "capturedAt": "2026-12-03T17:53:57.264Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "moc-thu",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "moc-thu/1440x900-t0.png",
+      "baselineSha256": "e07d44377ac68d3ae108e1fe7ba47d855ec0fcb0af836ee75d78676698cdaef6",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2180,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/moc-thu/xem",
+      "sourceHtmlSha256": "5e75e3e220513b2bf2dcbce45585a722b12ed929b8975633386459dda93163d2",
+      "clockTime": "2026-12-03T17:53:29.000Z",
+      "capturedAt": "2026-12-03T17:54:04.626Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "moc-thu",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "moc-thu/1440x900-tmid.png",
+      "baselineSha256": "919d4c0a63c918fc83bd2604cf60aefe38147891165c9b9c691264dc2348ef48",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2180,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/moc-thu/xem",
+      "sourceHtmlSha256": "5e75e3e220513b2bf2dcbce45585a722b12ed929b8975633386459dda93163d2",
+      "clockTime": "2026-12-03T17:53:29.000Z",
+      "capturedAt": "2026-12-03T17:54:04.627Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "moc-thu",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "moc-thu/1440x900-tend.png",
+      "baselineSha256": "3031232d8c9e2284c15fee4ade31247c3025a8ece5e021606e77790a5f5b83f7",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2180,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/moc-thu/xem",
+      "sourceHtmlSha256": "5e75e3e220513b2bf2dcbce45585a722b12ed929b8975633386459dda93163d2",
+      "clockTime": "2026-12-03T17:53:29.000Z",
+      "capturedAt": "2026-12-03T17:54:04.628Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hy-su-vintage",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hy-su-vintage/390x844-t0.png",
+      "baselineSha256": "a88f0476adf614bd7625b864c143f38ec2337a7cedafbf97e6006fd5b74b1987",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1900,
+      "sourceDetachMs": 1620,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "sourceHtmlSha256": "7d8a5136d4fed3644d24e33aec2f57da7f4115cbd0f9e21cb3bac48170c31408",
+      "clockTime": "2026-12-03T17:53:57.000Z",
+      "capturedAt": "2026-12-03T17:54:28.739Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hy-su-vintage",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 960,
+      "baseline": "hy-su-vintage/390x844-tmid.png",
+      "baselineSha256": "65eb5ccd514f8fb4ed9f6b71f4dcd4537e693df513b571d6b11b204021c3b883",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1900,
+      "sourceDetachMs": 1620,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "sourceHtmlSha256": "7d8a5136d4fed3644d24e33aec2f57da7f4115cbd0f9e21cb3bac48170c31408",
+      "clockTime": "2026-12-03T17:53:57.000Z",
+      "capturedAt": "2026-12-03T17:54:28.740Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hy-su-vintage",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2000,
+      "baseline": "hy-su-vintage/390x844-tend.png",
+      "baselineSha256": "d1fa7bb6efb64d1975d9f35e91745326585ab4dd38f06ac376b7899d7a7b7253",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1900,
+      "sourceDetachMs": 1620,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "sourceHtmlSha256": "7d8a5136d4fed3644d24e33aec2f57da7f4115cbd0f9e21cb3bac48170c31408",
+      "clockTime": "2026-12-03T17:53:57.000Z",
+      "capturedAt": "2026-12-03T17:54:28.740Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hy-su-vintage",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hy-su-vintage/1440x900-t0.png",
+      "baselineSha256": "2a97a6febe1e3e4490459c56d1721751d0f1eb3753a044dc1ad1fffcdd95f2dc",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1900,
+      "sourceDetachMs": 1620,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "sourceHtmlSha256": "7d8a5136d4fed3644d24e33aec2f57da7f4115cbd0f9e21cb3bac48170c31408",
+      "clockTime": "2026-12-03T17:54:04.000Z",
+      "capturedAt": "2026-12-03T17:54:35.494Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hy-su-vintage",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 960,
+      "baseline": "hy-su-vintage/1440x900-tmid.png",
+      "baselineSha256": "6b6bdf94d1b1ff1afef646e1a4f2cb5d28d1653441c94d834457a1f7c26eacb8",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1900,
+      "sourceDetachMs": 1620,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "sourceHtmlSha256": "7d8a5136d4fed3644d24e33aec2f57da7f4115cbd0f9e21cb3bac48170c31408",
+      "clockTime": "2026-12-03T17:54:04.000Z",
+      "capturedAt": "2026-12-03T17:54:35.495Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hy-su-vintage",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2000,
+      "baseline": "hy-su-vintage/1440x900-tend.png",
+      "baselineSha256": "debb6d557060de99d3905166bf9238f8a545276239a6285da092466c3418ba40",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1900,
+      "sourceDetachMs": 1620,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hy-su-vintage/xem",
+      "sourceHtmlSha256": "7d8a5136d4fed3644d24e33aec2f57da7f4115cbd0f9e21cb3bac48170c31408",
+      "clockTime": "2026-12-03T17:54:04.000Z",
+      "capturedAt": "2026-12-03T17:54:35.495Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vintage-1",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "vintage-1/390x844-t0.png",
+      "baselineSha256": "05c72a0faf29d0532e9c997f2909fb4ce90207a5974dd64e5e12ee152061264d",
+      "opening": "persistent-gate",
+      "shift": false,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3240,
+      "sourceUrl": "https://invio.click/mau/vintage-1/xem",
+      "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
+      "clockTime": "2026-12-03T17:54:07.000Z",
+      "capturedAt": "2026-12-03T17:55:07.626Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vintage-1",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1700,
+      "baseline": "vintage-1/390x844-tmid.png",
+      "baselineSha256": "fa371db128685f135eb797e117362a667d7270d028d1e867363c06f1f37b8c9e",
+      "opening": "persistent-gate",
+      "shift": false,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3240,
+      "sourceUrl": "https://invio.click/mau/vintage-1/xem",
+      "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
+      "clockTime": "2026-12-03T17:54:07.000Z",
+      "capturedAt": "2026-12-03T17:55:07.627Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vintage-1",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 3400,
+      "baseline": "vintage-1/390x844-tend.png",
+      "baselineSha256": "a969ad2fcc3c0219aafec74ff6d37f8104249a096a7e0d56957dbb93f5ddf03e",
+      "opening": "persistent-gate",
+      "shift": false,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3240,
+      "sourceUrl": "https://invio.click/mau/vintage-1/xem",
+      "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
+      "clockTime": "2026-12-03T17:54:07.000Z",
+      "capturedAt": "2026-12-03T17:55:07.627Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vintage-1",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "vintage-1/1440x900-t0.png",
+      "baselineSha256": "2fc7482fcc5342c939160b00f6383450b6217b96f44633522ce982462d8c44ba",
+      "opening": "persistent-gate",
+      "shift": false,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3240,
+      "sourceUrl": "https://invio.click/mau/vintage-1/xem",
+      "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
+      "clockTime": "2026-12-03T17:54:28.000Z",
+      "capturedAt": "2026-12-03T17:55:28.819Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vintage-1",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1700,
+      "baseline": "vintage-1/1440x900-tmid.png",
+      "baselineSha256": "4014755026e196fe93887c091c971153867b61be3a6ac9c9b207e77557119c95",
+      "opening": "persistent-gate",
+      "shift": false,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3240,
+      "sourceUrl": "https://invio.click/mau/vintage-1/xem",
+      "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
+      "clockTime": "2026-12-03T17:54:28.000Z",
+      "capturedAt": "2026-12-03T17:55:28.819Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vintage-1",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 3400,
+      "baseline": "vintage-1/1440x900-tend.png",
+      "baselineSha256": "96f61dea8128eacd382b4e8ba49a279d4e0a1e0b1c468ba308dafc57cbb01fa4",
+      "opening": "persistent-gate",
+      "shift": false,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3240,
+      "sourceUrl": "https://invio.click/mau/vintage-1/xem",
+      "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
+      "clockTime": "2026-12-03T17:54:28.000Z",
+      "capturedAt": "2026-12-03T17:55:28.820Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "do-son",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "do-son/390x844-t0.png",
+      "baselineSha256": "baa04e2c5b76f3db299b464e49a70e89a1d7df2ac06357020c862004bf42a205",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2350,
+      "sourceDetachMs": 1960,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/do-son/xem",
+      "sourceHtmlSha256": "189b501f76e543b2100fab1ca50ce238aaea3cfb96decab4a49a41fb77856192",
+      "clockTime": "2026-12-03T17:54:35.000Z",
+      "capturedAt": "2026-12-03T17:55:07.079Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "do-son",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1180,
+      "baseline": "do-son/390x844-tmid.png",
+      "baselineSha256": "a1bd20d2e8e47c048b05068d1cc736127e3928bfdd3a6df1c0846bd4f72cc92a",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2350,
+      "sourceDetachMs": 1960,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/do-son/xem",
+      "sourceHtmlSha256": "189b501f76e543b2100fab1ca50ce238aaea3cfb96decab4a49a41fb77856192",
+      "clockTime": "2026-12-03T17:54:35.000Z",
+      "capturedAt": "2026-12-03T17:55:07.079Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "do-son",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "do-son/390x844-tend.png",
+      "baselineSha256": "32563e7a9fd1324da4d07e444da1305acfb229e93aebf63ffcfff908363cb68d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2350,
+      "sourceDetachMs": 1960,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/do-son/xem",
+      "sourceHtmlSha256": "189b501f76e543b2100fab1ca50ce238aaea3cfb96decab4a49a41fb77856192",
+      "clockTime": "2026-12-03T17:54:35.000Z",
+      "capturedAt": "2026-12-03T17:55:07.080Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "do-son",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "do-son/1440x900-t0.png",
+      "baselineSha256": "5b3b7b2d7830bd0d99565719b41afb50757b7fea770f07148b7f236a672bc5fe",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2350,
+      "sourceDetachMs": 1960,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/do-son/xem",
+      "sourceHtmlSha256": "189b501f76e543b2100fab1ca50ce238aaea3cfb96decab4a49a41fb77856192",
+      "clockTime": "2026-12-03T17:55:07.000Z",
+      "capturedAt": "2026-12-03T17:55:40.944Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "do-son",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1180,
+      "baseline": "do-son/1440x900-tmid.png",
+      "baselineSha256": "a8c37b8c757307de0094f44756ffc27ecfa537f1cf392252df392258a81af8d0",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2350,
+      "sourceDetachMs": 1960,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/do-son/xem",
+      "sourceHtmlSha256": "189b501f76e543b2100fab1ca50ce238aaea3cfb96decab4a49a41fb77856192",
+      "clockTime": "2026-12-03T17:55:07.000Z",
+      "capturedAt": "2026-12-03T17:55:40.944Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "do-son",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "do-son/1440x900-tend.png",
+      "baselineSha256": "f16cf96900e7865e69a57ae8ddc836e957dede59244dad522ce52560b374704c",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2350,
+      "sourceDetachMs": 1960,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/do-son/xem",
+      "sourceHtmlSha256": "189b501f76e543b2100fab1ca50ce238aaea3cfb96decab4a49a41fb77856192",
+      "clockTime": "2026-12-03T17:55:07.000Z",
+      "capturedAt": "2026-12-03T17:55:40.945Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "kem-sua",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "kem-sua/390x844-t0.png",
+      "baselineSha256": "92c923c078f9ac3beaf4dd382764017d44168eb1820bdf46603f59492847f361",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2720,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/kem-sua/xem",
+      "sourceHtmlSha256": "40f6a94f31d81f5e393545c8ece0f2e9d93fa3cce6c6dc087822453c44c654c8",
+      "clockTime": "2026-12-03T17:55:07.000Z",
+      "capturedAt": "2026-12-03T17:55:44.097Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "kem-sua",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1460,
+      "baseline": "kem-sua/390x844-tmid.png",
+      "baselineSha256": "2f392978b210e66fc6d68bb5adc11c00365a0a6d0d42ab4d9650bf105a2d1899",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2720,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/kem-sua/xem",
+      "sourceHtmlSha256": "40f6a94f31d81f5e393545c8ece0f2e9d93fa3cce6c6dc087822453c44c654c8",
+      "clockTime": "2026-12-03T17:55:07.000Z",
+      "capturedAt": "2026-12-03T17:55:44.097Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "kem-sua",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "kem-sua/390x844-tend.png",
+      "baselineSha256": "719198496a04c37a5301a16c9d1c401ccd3c0b873623106c1fa7cf236dd1c806",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2720,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/kem-sua/xem",
+      "sourceHtmlSha256": "40f6a94f31d81f5e393545c8ece0f2e9d93fa3cce6c6dc087822453c44c654c8",
+      "clockTime": "2026-12-03T17:55:07.000Z",
+      "capturedAt": "2026-12-03T17:55:44.097Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "kem-sua",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "kem-sua/1440x900-t0.png",
+      "baselineSha256": "c70aded7d06820796a99be8ffc9841f08e593368ea64488dd1dc446060a31c6d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2720,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/kem-sua/xem",
+      "sourceHtmlSha256": "40f6a94f31d81f5e393545c8ece0f2e9d93fa3cce6c6dc087822453c44c654c8",
+      "clockTime": "2026-12-03T17:55:28.000Z",
+      "capturedAt": "2026-12-03T17:56:05.390Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "kem-sua",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1460,
+      "baseline": "kem-sua/1440x900-tmid.png",
+      "baselineSha256": "53e8fea27d544f3d69874b9d71acc501f561909985a904a13492e3dbf372f566",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2720,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/kem-sua/xem",
+      "sourceHtmlSha256": "40f6a94f31d81f5e393545c8ece0f2e9d93fa3cce6c6dc087822453c44c654c8",
+      "clockTime": "2026-12-03T17:55:28.000Z",
+      "capturedAt": "2026-12-03T17:56:05.390Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "kem-sua",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "kem-sua/1440x900-tend.png",
+      "baselineSha256": "fdbe765a2010af4fbe907e2746a52a88cd45835de6e47d8509121e4445394220",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2720,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/kem-sua/xem",
+      "sourceHtmlSha256": "40f6a94f31d81f5e393545c8ece0f2e9d93fa3cce6c6dc087822453c44c654c8",
+      "clockTime": "2026-12-03T17:55:28.000Z",
+      "capturedAt": "2026-12-03T17:56:05.391Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "luc-bao",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "luc-bao/390x844-t0.png",
+      "baselineSha256": "c9cd03d3aa87060e31f1bf66d6cced965f7303597bda862aedae8f0d1b898b7d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/luc-bao/xem",
+      "sourceHtmlSha256": "3196c9b888fa42d4afd02f185f56547138dbe6fb6f9a7d30fd87f5e086d5120e",
+      "clockTime": "2026-12-03T17:55:40.000Z",
+      "capturedAt": "2026-12-03T17:56:12.345Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "luc-bao",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 920,
+      "baseline": "luc-bao/390x844-tmid.png",
+      "baselineSha256": "b2c4981182c80bbf0d29e4015a57046ed81691319b3927f5b08104a16c271516",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/luc-bao/xem",
+      "sourceHtmlSha256": "3196c9b888fa42d4afd02f185f56547138dbe6fb6f9a7d30fd87f5e086d5120e",
+      "clockTime": "2026-12-03T17:55:40.000Z",
+      "capturedAt": "2026-12-03T17:56:12.346Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "luc-bao",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2000,
+      "baseline": "luc-bao/390x844-tend.png",
+      "baselineSha256": "4868b1543b313beb84ca2ec6478b0f44a954a1d7fda6c9df1993993ed492ae30",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/luc-bao/xem",
+      "sourceHtmlSha256": "3196c9b888fa42d4afd02f185f56547138dbe6fb6f9a7d30fd87f5e086d5120e",
+      "clockTime": "2026-12-03T17:55:40.000Z",
+      "capturedAt": "2026-12-03T17:56:12.346Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "luc-bao",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "luc-bao/1440x900-t0.png",
+      "baselineSha256": "6bb5c6a49f5adcf7ad7a168cd9833065fd6e0da7f39f2e7580683628f489f2e1",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/luc-bao/xem",
+      "sourceHtmlSha256": "3196c9b888fa42d4afd02f185f56547138dbe6fb6f9a7d30fd87f5e086d5120e",
+      "clockTime": "2026-12-03T17:55:44.000Z",
+      "capturedAt": "2026-12-03T17:56:17.446Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "luc-bao",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 920,
+      "baseline": "luc-bao/1440x900-tmid.png",
+      "baselineSha256": "90287cad8c49a7a39fc8c8ff11ba8f3370cede7b093ea7daa0318fbde4e2765e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/luc-bao/xem",
+      "sourceHtmlSha256": "3196c9b888fa42d4afd02f185f56547138dbe6fb6f9a7d30fd87f5e086d5120e",
+      "clockTime": "2026-12-03T17:55:44.000Z",
+      "capturedAt": "2026-12-03T17:56:17.447Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "luc-bao",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2000,
+      "baseline": "luc-bao/1440x900-tend.png",
+      "baselineSha256": "975863bd43179c60bdb00b562403ab1b2e8e40c33aabf2753cd46c884c1cb4e3",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/luc-bao/xem",
+      "sourceHtmlSha256": "3196c9b888fa42d4afd02f185f56547138dbe6fb6f9a7d30fd87f5e086d5120e",
+      "clockTime": "2026-12-03T17:55:44.000Z",
+      "capturedAt": "2026-12-03T17:56:17.447Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "bien-hen",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "bien-hen/390x844-t0.png",
+      "baselineSha256": "c24dba75f09277a846f29a7fa3cb79bdb330820509113819c0ffd2e7e4d447f0",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2000,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/bien-hen/xem",
+      "sourceHtmlSha256": "ca012e22efbc268430cd59871188dc964c1f9f441b113bea0104ea2cbb2e9203",
+      "clockTime": "2026-12-03T18:04:11.000Z",
+      "capturedAt": "2026-12-03T18:04:42.987Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "bien-hen",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "bien-hen/390x844-tmid.png",
+      "baselineSha256": "671185e7742cc8f56f1eee211245f099a199f5ccc4782d925b72b46c487000ad",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2000,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/bien-hen/xem",
+      "sourceHtmlSha256": "ca012e22efbc268430cd59871188dc964c1f9f441b113bea0104ea2cbb2e9203",
+      "clockTime": "2026-12-03T18:04:11.000Z",
+      "capturedAt": "2026-12-03T18:04:42.987Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "bien-hen",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "bien-hen/390x844-tend.png",
+      "baselineSha256": "c8065c27520488292e6d3542d4d33e4dc22edd55c09f42cf165e71daa4858aac",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2000,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/bien-hen/xem",
+      "sourceHtmlSha256": "ca012e22efbc268430cd59871188dc964c1f9f441b113bea0104ea2cbb2e9203",
+      "clockTime": "2026-12-03T18:04:11.000Z",
+      "capturedAt": "2026-12-03T18:04:42.987Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "bien-hen",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "bien-hen/1440x900-t0.png",
+      "baselineSha256": "ee385b3d6a6b2c6dfb6d389f48dd16f0e70200ffd5e0a7cc55840ffeacae446c",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2000,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/bien-hen/xem",
+      "sourceHtmlSha256": "ca012e22efbc268430cd59871188dc964c1f9f441b113bea0104ea2cbb2e9203",
+      "clockTime": "2026-12-03T17:56:12.000Z",
+      "capturedAt": "2026-12-03T17:56:45.892Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "bien-hen",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "bien-hen/1440x900-tmid.png",
+      "baselineSha256": "15f0bd4c262e098f5e3157094c44e8374634d37be82513d8b9e0abc014cd249b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2000,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/bien-hen/xem",
+      "sourceHtmlSha256": "ca012e22efbc268430cd59871188dc964c1f9f441b113bea0104ea2cbb2e9203",
+      "clockTime": "2026-12-03T17:56:12.000Z",
+      "capturedAt": "2026-12-03T17:56:45.893Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "bien-hen",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "bien-hen/1440x900-tend.png",
+      "baselineSha256": "bf71db336e9444caa4473f7408fb237fe317e59c6e3e82ddc78ff014b5f93b83",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2000,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/bien-hen/xem",
+      "sourceHtmlSha256": "ca012e22efbc268430cd59871188dc964c1f9f441b113bea0104ea2cbb2e9203",
+      "clockTime": "2026-12-03T17:56:12.000Z",
+      "capturedAt": "2026-12-03T17:56:45.893Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thuoc-phim",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "thuoc-phim/390x844-t0.png",
+      "baselineSha256": "fc659bf2e4faab3424035fe6242b44358e709351657828096998291f94c3bcdb",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 5000,
+      "sourceDetachMs": 4500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "sourceHtmlSha256": "b0e5834f7713cc8873e44814b6423570ba477161753b57e6fdb01f9768854973",
+      "clockTime": "2026-12-03T17:56:17.000Z",
+      "capturedAt": "2026-12-03T17:57:03.973Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thuoc-phim",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 2500,
+      "baseline": "thuoc-phim/390x844-tmid.png",
+      "baselineSha256": "52d2216fed2e2ad5650ea0d19cecad8158ad99d5993b1ebac84469a374a985a9",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 5000,
+      "sourceDetachMs": 4500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "sourceHtmlSha256": "b0e5834f7713cc8873e44814b6423570ba477161753b57e6fdb01f9768854973",
+      "clockTime": "2026-12-03T17:56:17.000Z",
+      "capturedAt": "2026-12-03T17:57:03.974Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thuoc-phim",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 5100,
+      "baseline": "thuoc-phim/390x844-tend.png",
+      "baselineSha256": "7b4bbd7e4b84125f6de6e6d811c0fa4c2155fc2e5352a0e5ea6369055f030116",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 5000,
+      "sourceDetachMs": 4500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "sourceHtmlSha256": "b0e5834f7713cc8873e44814b6423570ba477161753b57e6fdb01f9768854973",
+      "clockTime": "2026-12-03T17:56:17.000Z",
+      "capturedAt": "2026-12-03T17:57:03.974Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thuoc-phim",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "thuoc-phim/1440x900-t0.png",
+      "baselineSha256": "d8cb45a769f17df8779ca9b53b94a6f16b6291f3790befec4a19fddc546355d7",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 5000,
+      "sourceDetachMs": 4500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "sourceHtmlSha256": "b0e5834f7713cc8873e44814b6423570ba477161753b57e6fdb01f9768854973",
+      "clockTime": "2026-12-03T17:56:38.000Z",
+      "capturedAt": "2026-12-03T17:57:25.881Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thuoc-phim",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 2500,
+      "baseline": "thuoc-phim/1440x900-tmid.png",
+      "baselineSha256": "38cc0f7801cd844d972ded110d3311decfe84531467f0cd87683be6da4258f64",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 5000,
+      "sourceDetachMs": 4500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "sourceHtmlSha256": "b0e5834f7713cc8873e44814b6423570ba477161753b57e6fdb01f9768854973",
+      "clockTime": "2026-12-03T17:56:38.000Z",
+      "capturedAt": "2026-12-03T17:57:25.882Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thuoc-phim",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 5100,
+      "baseline": "thuoc-phim/1440x900-tend.png",
+      "baselineSha256": "b271056dc7d2513def54d6b75bff18cde4a345e2a8ceafcedb9769bfb4d2d492",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 5000,
+      "sourceDetachMs": 4500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thuoc-phim/xem",
+      "sourceHtmlSha256": "b0e5834f7713cc8873e44814b6423570ba477161753b57e6fdb01f9768854973",
+      "clockTime": "2026-12-03T17:56:38.000Z",
+      "capturedAt": "2026-12-03T17:57:25.883Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "ngoc-trai",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "ngoc-trai/390x844-t0.png",
+      "baselineSha256": "b22ecf91e2181e95bef38c028c8a4419b71af3ddff593520652bfff39530cb12",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2020,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "sourceHtmlSha256": "0d45279f5b1868d449baf2f258af09b2cdc97f683422661abdcbbadf5812bb85",
+      "clockTime": "2026-12-03T17:56:45.000Z",
+      "capturedAt": "2026-12-03T17:57:18.011Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "ngoc-trai",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "ngoc-trai/390x844-tmid.png",
+      "baselineSha256": "54c5a5f94608f8ccbdf81f8e62fdacd11e615b1c075689e9416a281c16b20ac2",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2020,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "sourceHtmlSha256": "0d45279f5b1868d449baf2f258af09b2cdc97f683422661abdcbbadf5812bb85",
+      "clockTime": "2026-12-03T17:56:45.000Z",
+      "capturedAt": "2026-12-03T17:57:18.011Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "ngoc-trai",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "ngoc-trai/390x844-tend.png",
+      "baselineSha256": "1c60bb48353647abfdf6fb7453e80b10f3373c689818cd41b4424186dcdb884f",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2020,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "sourceHtmlSha256": "0d45279f5b1868d449baf2f258af09b2cdc97f683422661abdcbbadf5812bb85",
+      "clockTime": "2026-12-03T17:56:45.000Z",
+      "capturedAt": "2026-12-03T17:57:18.012Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "ngoc-trai",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "ngoc-trai/1440x900-t0.png",
+      "baselineSha256": "8cbdc1797f140ace04abb8bc898875c03bf83cf5f264c0da27222e04cc8cd7cb",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2020,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "sourceHtmlSha256": "0d45279f5b1868d449baf2f258af09b2cdc97f683422661abdcbbadf5812bb85",
+      "clockTime": "2026-12-03T17:57:03.000Z",
+      "capturedAt": "2026-12-03T17:57:37.860Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "ngoc-trai",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "ngoc-trai/1440x900-tmid.png",
+      "baselineSha256": "0ec04686fd308cdd949b1b972e20dec0a703d24de6d7cb232072ed27bccee972",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2020,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "sourceHtmlSha256": "0d45279f5b1868d449baf2f258af09b2cdc97f683422661abdcbbadf5812bb85",
+      "clockTime": "2026-12-03T17:57:03.000Z",
+      "capturedAt": "2026-12-03T17:57:37.861Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "ngoc-trai",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "ngoc-trai/1440x900-tend.png",
+      "baselineSha256": "6d42021ae8c2545360737798b0cf0c0af3035e72ae8db88d6ab30ec7e058159d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2020,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/ngoc-trai/xem",
+      "sourceHtmlSha256": "0d45279f5b1868d449baf2f258af09b2cdc97f683422661abdcbbadf5812bb85",
+      "clockTime": "2026-12-03T17:57:03.000Z",
+      "capturedAt": "2026-12-03T17:57:37.862Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "song-hy-kim",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "song-hy-kim/390x844-t0.png",
+      "baselineSha256": "22280636ae0b0341b685210725496b1aeaaa4038cd97e75b8c257e518ecb5801",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 4900,
+      "sourceDetachMs": 4760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "sourceHtmlSha256": "bbcade01b0fa5a76f231415b59c956251a2d2de42b9d2f01d1fa59644652539f",
+      "clockTime": "2026-12-03T17:57:18.000Z",
+      "capturedAt": "2026-12-03T17:58:04.724Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "song-hy-kim",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 2460,
+      "baseline": "song-hy-kim/390x844-tmid.png",
+      "baselineSha256": "71d5fffb4380f13b126993d8621043fe812ff473de41ef2fd6242ba5ff0c0fc0",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 4900,
+      "sourceDetachMs": 4760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "sourceHtmlSha256": "bbcade01b0fa5a76f231415b59c956251a2d2de42b9d2f01d1fa59644652539f",
+      "clockTime": "2026-12-03T17:57:18.000Z",
+      "capturedAt": "2026-12-03T17:58:04.724Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "song-hy-kim",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 5000,
+      "baseline": "song-hy-kim/390x844-tend.png",
+      "baselineSha256": "518fe9505e9fefeb3f7aaca61d0dcbdeb2be7e04a7054fed48a520b7f2130212",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 4900,
+      "sourceDetachMs": 4760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "sourceHtmlSha256": "bbcade01b0fa5a76f231415b59c956251a2d2de42b9d2f01d1fa59644652539f",
+      "clockTime": "2026-12-03T17:57:18.000Z",
+      "capturedAt": "2026-12-03T17:58:04.724Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "song-hy-kim",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "song-hy-kim/1440x900-t0.png",
+      "baselineSha256": "966915eb52bf5dd92c5933dcf95c48d7716ed2e7a747ec33f8a0b1e4803a3b0d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 4900,
+      "sourceDetachMs": 4760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "sourceHtmlSha256": "bbcade01b0fa5a76f231415b59c956251a2d2de42b9d2f01d1fa59644652539f",
+      "clockTime": "2026-12-03T17:57:25.000Z",
+      "capturedAt": "2026-12-03T17:58:12.773Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "song-hy-kim",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 2460,
+      "baseline": "song-hy-kim/1440x900-tmid.png",
+      "baselineSha256": "f810104b630bd39815831ac1e4c8cd7a0deb0e2b99cd677dbc73e5f4725d5aef",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 4900,
+      "sourceDetachMs": 4760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "sourceHtmlSha256": "bbcade01b0fa5a76f231415b59c956251a2d2de42b9d2f01d1fa59644652539f",
+      "clockTime": "2026-12-03T17:57:25.000Z",
+      "capturedAt": "2026-12-03T17:58:12.773Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "song-hy-kim",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 5000,
+      "baseline": "song-hy-kim/1440x900-tend.png",
+      "baselineSha256": "e7d3bd3852e8ce7e39a8f18e25c55bcf072c81d55b550257f23307d55697e02a",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 4900,
+      "sourceDetachMs": 4760,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/song-hy-kim/xem",
+      "sourceHtmlSha256": "bbcade01b0fa5a76f231415b59c956251a2d2de42b9d2f01d1fa59644652539f",
+      "clockTime": "2026-12-03T17:57:25.000Z",
+      "capturedAt": "2026-12-03T17:58:12.774Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "keo-ngot",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "keo-ngot/390x844-t0.png",
+      "baselineSha256": "373201451d6f85a78572b86a36b9bf94034bf7bfa6998a06b002f7209c897149",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2100,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/keo-ngot/xem",
+      "sourceHtmlSha256": "7cc2d318b5effae4c480f7f106c7ed3416182d623d957e4a678ce77c0d76230d",
+      "clockTime": "2026-12-03T17:57:37.000Z",
+      "capturedAt": "2026-12-03T17:58:09.946Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "keo-ngot",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "keo-ngot/390x844-tmid.png",
+      "baselineSha256": "f9bdeddf7eae849327f983a647cabe9de18d9efdc1ff931d3e988f4f68491d2a",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2100,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/keo-ngot/xem",
+      "sourceHtmlSha256": "7cc2d318b5effae4c480f7f106c7ed3416182d623d957e4a678ce77c0d76230d",
+      "clockTime": "2026-12-03T17:57:37.000Z",
+      "capturedAt": "2026-12-03T17:58:09.946Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "keo-ngot",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "keo-ngot/390x844-tend.png",
+      "baselineSha256": "e223a0b7d3ff1b8abaad4388a8727561d029ee465c6906f76be6b54b0452a37f",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2100,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/keo-ngot/xem",
+      "sourceHtmlSha256": "7cc2d318b5effae4c480f7f106c7ed3416182d623d957e4a678ce77c0d76230d",
+      "clockTime": "2026-12-03T17:57:37.000Z",
+      "capturedAt": "2026-12-03T17:58:09.946Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "keo-ngot",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "keo-ngot/1440x900-t0.png",
+      "baselineSha256": "36502407bb790e7773c3fc5fcb47116f3c341ecd4398a08a1883a732846a205c",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2100,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/keo-ngot/xem",
+      "sourceHtmlSha256": "7cc2d318b5effae4c480f7f106c7ed3416182d623d957e4a678ce77c0d76230d",
+      "clockTime": "2026-12-03T17:58:04.000Z",
+      "capturedAt": "2026-12-03T17:58:38.695Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "keo-ngot",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "keo-ngot/1440x900-tmid.png",
+      "baselineSha256": "cb3cf146df0227240b8a0afe29837241173ef85df2f49c68bb948d605138dc7e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2100,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/keo-ngot/xem",
+      "sourceHtmlSha256": "7cc2d318b5effae4c480f7f106c7ed3416182d623d957e4a678ce77c0d76230d",
+      "clockTime": "2026-12-03T17:58:04.000Z",
+      "capturedAt": "2026-12-03T17:58:38.696Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "keo-ngot",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "keo-ngot/1440x900-tend.png",
+      "baselineSha256": "9b689784a124d922dafc95bfa99798fa5e2c030d54476c19ae7b44aa2f93c0fb",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2100,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/keo-ngot/xem",
+      "sourceHtmlSha256": "7cc2d318b5effae4c480f7f106c7ed3416182d623d957e4a678ce77c0d76230d",
+      "clockTime": "2026-12-03T17:58:04.000Z",
+      "capturedAt": "2026-12-03T17:58:38.696Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoang-gia",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hoang-gia/390x844-t0.png",
+      "baselineSha256": "00ebf03eafeada3d2361bc5568deacc5a9909cf8e4337583cf3b03c44acdaf59",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2520,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoang-gia/xem",
+      "sourceHtmlSha256": "f92be325df89107196ba0bbc8609f760c576c0ac09c188b955ff969ef34925d4",
+      "clockTime": "2026-12-03T17:58:09.000Z",
+      "capturedAt": "2026-12-03T17:58:45.477Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoang-gia",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1460,
+      "baseline": "hoang-gia/390x844-tmid.png",
+      "baselineSha256": "383d7875e5482ae7bb2b70d3745d563a9768e33173f313c5e47412399f23f675",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2520,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoang-gia/xem",
+      "sourceHtmlSha256": "f92be325df89107196ba0bbc8609f760c576c0ac09c188b955ff969ef34925d4",
+      "clockTime": "2026-12-03T17:58:09.000Z",
+      "capturedAt": "2026-12-03T17:58:45.477Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoang-gia",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "hoang-gia/390x844-tend.png",
+      "baselineSha256": "3cf48e8c8a31ea4d8c6f1d9ea1f7405f44df2d266e5cf50e3f7d3d8a59160011",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2520,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoang-gia/xem",
+      "sourceHtmlSha256": "f92be325df89107196ba0bbc8609f760c576c0ac09c188b955ff969ef34925d4",
+      "clockTime": "2026-12-03T17:58:09.000Z",
+      "capturedAt": "2026-12-03T17:58:45.477Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoang-gia",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hoang-gia/1440x900-t0.png",
+      "baselineSha256": "9727107e2958107a0eba992ff12c147e532b9f2c67e51630c8434b61dd61932c",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2520,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoang-gia/xem",
+      "sourceHtmlSha256": "f92be325df89107196ba0bbc8609f760c576c0ac09c188b955ff969ef34925d4",
+      "clockTime": "2026-12-03T17:58:12.000Z",
+      "capturedAt": "2026-12-03T17:58:48.648Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoang-gia",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1460,
+      "baseline": "hoang-gia/1440x900-tmid.png",
+      "baselineSha256": "918cb804cc9b9db671fb046e98a2fafdef9284cb639160c61ef2644e67846c8b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2520,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoang-gia/xem",
+      "sourceHtmlSha256": "f92be325df89107196ba0bbc8609f760c576c0ac09c188b955ff969ef34925d4",
+      "clockTime": "2026-12-03T17:58:12.000Z",
+      "capturedAt": "2026-12-03T17:58:48.649Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hoang-gia",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "hoang-gia/1440x900-tend.png",
+      "baselineSha256": "a2f616326e0febe1dfb1d9e39c7000ae82cd9aff3c07181e0bc66c6a858351f4",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2900,
+      "sourceDetachMs": 2520,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hoang-gia/xem",
+      "sourceHtmlSha256": "f92be325df89107196ba0bbc8609f760c576c0ac09c188b955ff969ef34925d4",
+      "clockTime": "2026-12-03T17:58:12.000Z",
+      "capturedAt": "2026-12-03T17:58:48.650Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "sao-bang",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "sao-bang/390x844-t0.png",
+      "baselineSha256": "46b8fc612e8a92878c2a794503818cde3efbbbd0d873c679751d4cb94e0c329f",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1950,
+      "sourceDetachMs": 1820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/sao-bang/xem",
+      "sourceHtmlSha256": "04b1da6318aa1ccdf6eab098667e505a523ce0477dcdb68566aec6ff213a7a7c",
+      "clockTime": "2026-12-03T17:58:38.000Z",
+      "capturedAt": "2026-12-03T17:59:09.846Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "sao-bang",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 980,
+      "baseline": "sao-bang/390x844-tmid.png",
+      "baselineSha256": "c5b430e20eab6e4c75334b7b8c3df2680da96dcbf9a3ca619e574b689895c4e2",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1950,
+      "sourceDetachMs": 1820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/sao-bang/xem",
+      "sourceHtmlSha256": "04b1da6318aa1ccdf6eab098667e505a523ce0477dcdb68566aec6ff213a7a7c",
+      "clockTime": "2026-12-03T17:58:38.000Z",
+      "capturedAt": "2026-12-03T17:59:09.846Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "sao-bang",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2100,
+      "baseline": "sao-bang/390x844-tend.png",
+      "baselineSha256": "d67dcca80caddb2a12b96be6252927701b388bfd435c3b8a3b051d3df0529791",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1950,
+      "sourceDetachMs": 1820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/sao-bang/xem",
+      "sourceHtmlSha256": "04b1da6318aa1ccdf6eab098667e505a523ce0477dcdb68566aec6ff213a7a7c",
+      "clockTime": "2026-12-03T17:58:38.000Z",
+      "capturedAt": "2026-12-03T17:59:09.846Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "sao-bang",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "sao-bang/1440x900-t0.png",
+      "baselineSha256": "3b51946f54a585c2bb70e4a798e0ea0793af9f6f8e99d6f5528af55f5a29c5ce",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1950,
+      "sourceDetachMs": 1820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/sao-bang/xem",
+      "sourceHtmlSha256": "04b1da6318aa1ccdf6eab098667e505a523ce0477dcdb68566aec6ff213a7a7c",
+      "clockTime": "2026-12-03T17:58:45.000Z",
+      "capturedAt": "2026-12-03T17:59:15.929Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "sao-bang",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 980,
+      "baseline": "sao-bang/1440x900-tmid.png",
+      "baselineSha256": "0974216195d3811d70a7de176b0eb15fed681154ed67ae2e8ac8f2a08fdf7781",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1950,
+      "sourceDetachMs": 1820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/sao-bang/xem",
+      "sourceHtmlSha256": "04b1da6318aa1ccdf6eab098667e505a523ce0477dcdb68566aec6ff213a7a7c",
+      "clockTime": "2026-12-03T17:58:45.000Z",
+      "capturedAt": "2026-12-03T17:59:15.929Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "sao-bang",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2100,
+      "baseline": "sao-bang/1440x900-tend.png",
+      "baselineSha256": "03e5f054655116c2915b2a5f3f324165ee252862ada7dbba0cbb4be5ee5034e7",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1950,
+      "sourceDetachMs": 1820,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/sao-bang/xem",
+      "sourceHtmlSha256": "04b1da6318aa1ccdf6eab098667e505a523ce0477dcdb68566aec6ff213a7a7c",
+      "clockTime": "2026-12-03T17:58:45.000Z",
+      "capturedAt": "2026-12-03T17:59:15.930Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thien-ha",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "thien-ha/390x844-t0.png",
+      "baselineSha256": "986dd22b77f7232fb50056c793353be23c8406d06c39ca64c495243f4d5110c4",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1380,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thien-ha/xem",
+      "sourceHtmlSha256": "d9d4b028073eed65f5e3836ef15f57efd3cefab2751d97e5f562536a7794f5d4",
+      "clockTime": "2026-12-03T17:58:48.000Z",
+      "capturedAt": "2026-12-03T17:59:18.328Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thien-ha",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 920,
+      "baseline": "thien-ha/390x844-tmid.png",
+      "baselineSha256": "d75d434961c4c4cab4bf14e651bf19fc6e13c8796dcc11232bc053c1b19f57af",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1380,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thien-ha/xem",
+      "sourceHtmlSha256": "d9d4b028073eed65f5e3836ef15f57efd3cefab2751d97e5f562536a7794f5d4",
+      "clockTime": "2026-12-03T17:58:48.000Z",
+      "capturedAt": "2026-12-03T17:59:18.328Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thien-ha",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2000,
+      "baseline": "thien-ha/390x844-tend.png",
+      "baselineSha256": "14aaf0d7eb887ce44cadf17648ea9651826d0dbbd86aa47be80e3fddab971a41",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1380,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thien-ha/xem",
+      "sourceHtmlSha256": "d9d4b028073eed65f5e3836ef15f57efd3cefab2751d97e5f562536a7794f5d4",
+      "clockTime": "2026-12-03T17:58:48.000Z",
+      "capturedAt": "2026-12-03T17:59:18.328Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thien-ha",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "thien-ha/1440x900-t0.png",
+      "baselineSha256": "f27d51e70ce58791b1c9a4c356ba7bf2f477a6e92cebae0ee56341931dc2010e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1380,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thien-ha/xem",
+      "sourceHtmlSha256": "d9d4b028073eed65f5e3836ef15f57efd3cefab2751d97e5f562536a7794f5d4",
+      "clockTime": "2026-12-03T17:59:09.000Z",
+      "capturedAt": "2026-12-03T17:59:41.313Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thien-ha",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 920,
+      "baseline": "thien-ha/1440x900-tmid.png",
+      "baselineSha256": "5f85234ad48dc3beb1d09098c8ba7830f518e2cdfb09c9df5fc20e6aa37e8b55",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1380,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thien-ha/xem",
+      "sourceHtmlSha256": "d9d4b028073eed65f5e3836ef15f57efd3cefab2751d97e5f562536a7794f5d4",
+      "clockTime": "2026-12-03T17:59:09.000Z",
+      "capturedAt": "2026-12-03T17:59:41.313Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thien-ha",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2000,
+      "baseline": "thien-ha/1440x900-tend.png",
+      "baselineSha256": "9fc6a3c2d7a3aa6d4397711078ae90d89e50c130346e214762ca8e49d2f88fd6",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1850,
+      "sourceDetachMs": 1380,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/thien-ha/xem",
+      "sourceHtmlSha256": "d9d4b028073eed65f5e3836ef15f57efd3cefab2751d97e5f562536a7794f5d4",
+      "clockTime": "2026-12-03T17:59:09.000Z",
+      "capturedAt": "2026-12-03T17:59:41.314Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "tap-chi/390x844-t0.png",
+      "baselineSha256": "aae790024448e0c9b87e1b8f0e58bc7c401a2b86e3fdebb7e13f80a2ab44a4af",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1350,
+      "sourceDetachMs": 1260,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi/xem",
+      "sourceHtmlSha256": "e11750206cdbca9e3ef6db68618c232c2328cde7b82682c1604ea8a12a8973f1",
+      "clockTime": "2026-12-03T17:59:15.000Z",
+      "capturedAt": "2026-12-03T17:59:43.631Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 680,
+      "baseline": "tap-chi/390x844-tmid.png",
+      "baselineSha256": "1bdfae792c1d264add6e1f0c054993422ee1501bf9237f9f3ed358d9ecca9f11",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1350,
+      "sourceDetachMs": 1260,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi/xem",
+      "sourceHtmlSha256": "e11750206cdbca9e3ef6db68618c232c2328cde7b82682c1604ea8a12a8973f1",
+      "clockTime": "2026-12-03T17:59:15.000Z",
+      "capturedAt": "2026-12-03T17:59:43.632Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 1500,
+      "baseline": "tap-chi/390x844-tend.png",
+      "baselineSha256": "d0d9c9db49ad76debe5dfa5b1ad87c7b29addf3367359f9ef97b016c68a645ae",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1350,
+      "sourceDetachMs": 1260,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi/xem",
+      "sourceHtmlSha256": "e11750206cdbca9e3ef6db68618c232c2328cde7b82682c1604ea8a12a8973f1",
+      "clockTime": "2026-12-03T17:59:15.000Z",
+      "capturedAt": "2026-12-03T17:59:43.632Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "tap-chi/1440x900-t0.png",
+      "baselineSha256": "de62b5cd8a97a918dbf31541f14bb97b53567ceeecd1597a8dcb23a6a09f32a0",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1350,
+      "sourceDetachMs": 1260,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi/xem",
+      "sourceHtmlSha256": "e11750206cdbca9e3ef6db68618c232c2328cde7b82682c1604ea8a12a8973f1",
+      "clockTime": "2026-12-03T17:59:18.000Z",
+      "capturedAt": "2026-12-03T17:59:47.236Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 680,
+      "baseline": "tap-chi/1440x900-tmid.png",
+      "baselineSha256": "4896fa5c569ffce39bd4c6d2e2304836340b3a0842849b78673bb7034e8e4b1c",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1350,
+      "sourceDetachMs": 1260,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi/xem",
+      "sourceHtmlSha256": "e11750206cdbca9e3ef6db68618c232c2328cde7b82682c1604ea8a12a8973f1",
+      "clockTime": "2026-12-03T17:59:18.000Z",
+      "capturedAt": "2026-12-03T17:59:47.237Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 1500,
+      "baseline": "tap-chi/1440x900-tend.png",
+      "baselineSha256": "85de228c8c07da0191ed2c1981ff9ad317bf4526950daef2ddf17e52c81e1ccf",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1350,
+      "sourceDetachMs": 1260,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi/xem",
+      "sourceHtmlSha256": "e11750206cdbca9e3ef6db68618c232c2328cde7b82682c1604ea8a12a8973f1",
+      "clockTime": "2026-12-03T17:59:18.000Z",
+      "capturedAt": "2026-12-03T17:59:47.238Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi-2",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "tap-chi-2/390x844-t0.png",
+      "baselineSha256": "19773b094c2a05d132fb5ff8b37ea4a9a925c63a7e43820c1792117de692c86d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 1220,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "sourceHtmlSha256": "41379fa6953e8ad1340888a4a0770b0dc3853f6d72cdc3515735fc0fca2e7f6b",
+      "clockTime": "2026-12-03T17:59:41.000Z",
+      "capturedAt": "2026-12-03T18:00:09.370Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi-2",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 720,
+      "baseline": "tap-chi-2/390x844-tmid.png",
+      "baselineSha256": "80e85d2dbcd67164acc5e72ec5e3897377696dd753dcb2bbb01993c2c48a5b97",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 1220,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "sourceHtmlSha256": "41379fa6953e8ad1340888a4a0770b0dc3853f6d72cdc3515735fc0fca2e7f6b",
+      "clockTime": "2026-12-03T17:59:41.000Z",
+      "capturedAt": "2026-12-03T18:00:09.370Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi-2",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 1600,
+      "baseline": "tap-chi-2/390x844-tend.png",
+      "baselineSha256": "501c50b858fd8df49f14c00a3e7079ebefa3242039a2f6601b5bf888570e3d8e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 1220,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "sourceHtmlSha256": "41379fa6953e8ad1340888a4a0770b0dc3853f6d72cdc3515735fc0fca2e7f6b",
+      "clockTime": "2026-12-03T17:59:41.000Z",
+      "capturedAt": "2026-12-03T18:00:09.371Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi-2",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "tap-chi-2/1440x900-t0.png",
+      "baselineSha256": "eecca583be04fab56179973e384a8cd52a6dedc329b7b2d6eeeb05de73332566",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 1220,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "sourceHtmlSha256": "41379fa6953e8ad1340888a4a0770b0dc3853f6d72cdc3515735fc0fca2e7f6b",
+      "clockTime": "2026-12-03T17:59:43.000Z",
+      "capturedAt": "2026-12-03T18:00:13.001Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi-2",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 720,
+      "baseline": "tap-chi-2/1440x900-tmid.png",
+      "baselineSha256": "b2f52a8051230f7ef2a7715ff349c14044c73f3b558c67708c9dcd4bb3d5f19b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 1220,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "sourceHtmlSha256": "41379fa6953e8ad1340888a4a0770b0dc3853f6d72cdc3515735fc0fca2e7f6b",
+      "clockTime": "2026-12-03T17:59:43.000Z",
+      "capturedAt": "2026-12-03T18:00:13.002Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tap-chi-2",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 1600,
+      "baseline": "tap-chi-2/1440x900-tend.png",
+      "baselineSha256": "8198d15cebcde86542105ec45909b3d3b1ea6242c7db7a641f824ad7af5a57c1",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 1220,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tap-chi-2/xem",
+      "sourceHtmlSha256": "41379fa6953e8ad1340888a4a0770b0dc3853f6d72cdc3515735fc0fca2e7f6b",
+      "clockTime": "2026-12-03T17:59:43.000Z",
+      "capturedAt": "2026-12-03T18:00:13.003Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-do",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "nhung-do/390x844-t0.png",
+      "baselineSha256": "1599404565b47e652cdaa6b145a5bc3d28a9350a24f74ef94ab21cb6d05a669b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 980,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/nhung-do/xem",
+      "sourceHtmlSha256": "dc80624d64ba9906dec50a224e37814a80cdf4c42701ddd6c8f3ebe24d45ee58",
+      "clockTime": "2026-12-03T17:59:58.000Z",
+      "capturedAt": "2026-12-03T18:00:26.460Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-do",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 720,
+      "baseline": "nhung-do/390x844-tmid.png",
+      "baselineSha256": "a5156a1724a64cf7eba342822d7f3ac92598b22fa6770d675138a1e431f46890",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 980,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/nhung-do/xem",
+      "sourceHtmlSha256": "dc80624d64ba9906dec50a224e37814a80cdf4c42701ddd6c8f3ebe24d45ee58",
+      "clockTime": "2026-12-03T17:59:58.000Z",
+      "capturedAt": "2026-12-03T18:00:26.460Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-do",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 1600,
+      "baseline": "nhung-do/390x844-tend.png",
+      "baselineSha256": "21145eb10376adf77b7f696ee18fcf9feb6a47ec16fdb03b216a5265a88557e2",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 980,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/nhung-do/xem",
+      "sourceHtmlSha256": "dc80624d64ba9906dec50a224e37814a80cdf4c42701ddd6c8f3ebe24d45ee58",
+      "clockTime": "2026-12-03T17:59:58.000Z",
+      "capturedAt": "2026-12-03T18:00:26.461Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-do",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "nhung-do/1440x900-t0.png",
+      "baselineSha256": "3cc4e4beb8b8afe46ca49ad5f42270dd63c918b1f43718655cec5336f20b64e1",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 980,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/nhung-do/xem",
+      "sourceHtmlSha256": "dc80624d64ba9906dec50a224e37814a80cdf4c42701ddd6c8f3ebe24d45ee58",
+      "clockTime": "2026-12-03T18:00:09.000Z",
+      "capturedAt": "2026-12-03T18:00:38.148Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-do",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 720,
+      "baseline": "nhung-do/1440x900-tmid.png",
+      "baselineSha256": "a3958db6f86559921cb75734a192d8d6c723225124b8fbc285097bc4fa57954b",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 980,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/nhung-do/xem",
+      "sourceHtmlSha256": "dc80624d64ba9906dec50a224e37814a80cdf4c42701ddd6c8f3ebe24d45ee58",
+      "clockTime": "2026-12-03T18:00:09.000Z",
+      "capturedAt": "2026-12-03T18:00:38.148Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-do",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 1600,
+      "baseline": "nhung-do/1440x900-tend.png",
+      "baselineSha256": "a7e13d3fb64b096a84131a7b4544f83d8184038158c452e9aeabd908754903f4",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 1450,
+      "sourceDetachMs": 980,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/nhung-do/xem",
+      "sourceHtmlSha256": "dc80624d64ba9906dec50a224e37814a80cdf4c42701ddd6c8f3ebe24d45ee58",
+      "clockTime": "2026-12-03T18:00:09.000Z",
+      "capturedAt": "2026-12-03T18:00:38.149Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-hy",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "nhung-hy/390x844-t0.png",
+      "baselineSha256": "cdac61823e3d406c7847b07e3c62756d90b8d3dfc05b601caf4d2af1095e6502",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3500,
+      "sourceUrl": "https://invio.click/mau/nhung-hy/xem",
+      "sourceHtmlSha256": "96a51ce31010f1ca87bf30e29338264fb93629ea87864a2ba5bffb74c1f64cb5",
+      "clockTime": "2026-12-03T18:00:13.000Z",
+      "capturedAt": "2026-12-03T18:01:03.236Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-hy",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1800,
+      "baseline": "nhung-hy/390x844-tmid.png",
+      "baselineSha256": "cf6539869bef255851089eaeb6d48c96f0d3714186753d335ca7f6ab2d734a8a",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3500,
+      "sourceUrl": "https://invio.click/mau/nhung-hy/xem",
+      "sourceHtmlSha256": "96a51ce31010f1ca87bf30e29338264fb93629ea87864a2ba5bffb74c1f64cb5",
+      "clockTime": "2026-12-03T18:00:13.000Z",
+      "capturedAt": "2026-12-03T18:01:03.237Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-hy",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 3600,
+      "baseline": "nhung-hy/390x844-tend.png",
+      "baselineSha256": "da7cea6def7c9cbfcfb81e2582b2831d6abae4a0b3c8b2a456f571e386455cfa",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3500,
+      "sourceUrl": "https://invio.click/mau/nhung-hy/xem",
+      "sourceHtmlSha256": "96a51ce31010f1ca87bf30e29338264fb93629ea87864a2ba5bffb74c1f64cb5",
+      "clockTime": "2026-12-03T18:00:13.000Z",
+      "capturedAt": "2026-12-03T18:01:03.238Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-hy",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "nhung-hy/1440x900-t0.png",
+      "baselineSha256": "608a7298db4faf3ab633f47f03af59fab1fdcd03e76525b859fe5557f16bcfb2",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3500,
+      "sourceUrl": "https://invio.click/mau/nhung-hy/xem",
+      "sourceHtmlSha256": "96a51ce31010f1ca87bf30e29338264fb93629ea87864a2ba5bffb74c1f64cb5",
+      "clockTime": "2026-12-03T18:00:26.000Z",
+      "capturedAt": "2026-12-03T18:01:17.033Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-hy",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1800,
+      "baseline": "nhung-hy/1440x900-tmid.png",
+      "baselineSha256": "cfbed50cd26b404e5912144419a3d5f65e3f8cb338abf4c8edef24789ca792a5",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3500,
+      "sourceUrl": "https://invio.click/mau/nhung-hy/xem",
+      "sourceHtmlSha256": "96a51ce31010f1ca87bf30e29338264fb93629ea87864a2ba5bffb74c1f64cb5",
+      "clockTime": "2026-12-03T18:00:26.000Z",
+      "capturedAt": "2026-12-03T18:01:17.034Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "nhung-hy",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 3600,
+      "baseline": "nhung-hy/1440x900-tend.png",
+      "baselineSha256": "6dd9b875963ca0fb16ca2346fe0f35d85727d7068c95f5c7057a82d7cd95dfe7",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 3500,
+      "sourceUrl": "https://invio.click/mau/nhung-hy/xem",
+      "sourceHtmlSha256": "96a51ce31010f1ca87bf30e29338264fb93629ea87864a2ba5bffb74c1f64cb5",
+      "clockTime": "2026-12-03T18:00:26.000Z",
+      "capturedAt": "2026-12-03T18:01:17.036Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "o-liu",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "o-liu/390x844-t0.png",
+      "baselineSha256": "614656fe68d17e0cc2f47e5778a664c1b3b3d8d18bae256a3d0031ac2e8bdb46",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 2850,
+      "sourceUrl": "https://invio.click/mau/o-liu/xem",
+      "sourceHtmlSha256": "a580c3e17cfe86c272f1e4d03966e63a69495ec603e82b40346b3780a44cd427",
+      "clockTime": "2026-12-03T18:00:38.000Z",
+      "capturedAt": "2026-12-03T18:01:24.887Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "o-liu",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1500,
+      "baseline": "o-liu/390x844-tmid.png",
+      "baselineSha256": "b750c414758ef77b937dad728ccf01655a10c2e807d555d2a2f26046f6c7267a",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 2850,
+      "sourceUrl": "https://invio.click/mau/o-liu/xem",
+      "sourceHtmlSha256": "a580c3e17cfe86c272f1e4d03966e63a69495ec603e82b40346b3780a44cd427",
+      "clockTime": "2026-12-03T18:00:38.000Z",
+      "capturedAt": "2026-12-03T18:01:24.888Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "o-liu",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "o-liu/390x844-tend.png",
+      "baselineSha256": "1e0f8c2f7e6d8ab1d2a500ddcc63191d410a6fde85542fed5a199c77a9fc0468",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 2850,
+      "sourceUrl": "https://invio.click/mau/o-liu/xem",
+      "sourceHtmlSha256": "a580c3e17cfe86c272f1e4d03966e63a69495ec603e82b40346b3780a44cd427",
+      "clockTime": "2026-12-03T18:00:38.000Z",
+      "capturedAt": "2026-12-03T18:01:24.888Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "o-liu",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "o-liu/1440x900-t0.png",
+      "baselineSha256": "9448ef47c8e52b6b9f5efc5eac4be073e15e6c918fc1b472900e15d0412ca964",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 2850,
+      "sourceUrl": "https://invio.click/mau/o-liu/xem",
+      "sourceHtmlSha256": "a580c3e17cfe86c272f1e4d03966e63a69495ec603e82b40346b3780a44cd427",
+      "clockTime": "2026-12-03T18:01:03.000Z",
+      "capturedAt": "2026-12-03T18:01:53.300Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "o-liu",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1500,
+      "baseline": "o-liu/1440x900-tmid.png",
+      "baselineSha256": "40c79d91106cd0abe8fc7dc024bf7fe8fdd80451f84b86893f87b43c6e9691ec",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 2850,
+      "sourceUrl": "https://invio.click/mau/o-liu/xem",
+      "sourceHtmlSha256": "a580c3e17cfe86c272f1e4d03966e63a69495ec603e82b40346b3780a44cd427",
+      "clockTime": "2026-12-03T18:01:03.000Z",
+      "capturedAt": "2026-12-03T18:01:53.301Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "o-liu",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 3000,
+      "baseline": "o-liu/1440x900-tend.png",
+      "baselineSha256": "1cc64314adf939f17fba763e82034a0e75a1d417296e6e03e1e7593af67d5d90",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 2850,
+      "sourceUrl": "https://invio.click/mau/o-liu/xem",
+      "sourceHtmlSha256": "a580c3e17cfe86c272f1e4d03966e63a69495ec603e82b40346b3780a44cd427",
+      "clockTime": "2026-12-03T18:01:03.000Z",
+      "capturedAt": "2026-12-03T18:01:53.301Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hong-phan",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hong-phan/390x844-t0.png",
+      "baselineSha256": "331e3f2b19fb7d5cbc6895d421fde277a30b694cae385b91ee0a0e4b3f58d865",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2320,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hong-phan/xem",
+      "sourceHtmlSha256": "b40b690c4c283ae64aba0a6732e48e0ae03646aa7d39ac619d6cc613a6bb55e9",
+      "clockTime": "2026-12-03T18:01:17.000Z",
+      "capturedAt": "2026-12-03T18:01:49.989Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hong-phan",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "hong-phan/390x844-tmid.png",
+      "baselineSha256": "9dca6c32dc275b89909e46f8ef8739ef101a8ba362ec405c9619242ba415ab5d",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2320,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hong-phan/xem",
+      "sourceHtmlSha256": "b40b690c4c283ae64aba0a6732e48e0ae03646aa7d39ac619d6cc613a6bb55e9",
+      "clockTime": "2026-12-03T18:01:17.000Z",
+      "capturedAt": "2026-12-03T18:01:49.990Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hong-phan",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "hong-phan/390x844-tend.png",
+      "baselineSha256": "d57c26be29d3d077e8a9c9a26f3c6cbb3e84d9e95858c7800b15098a2e57cbbb",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2320,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hong-phan/xem",
+      "sourceHtmlSha256": "b40b690c4c283ae64aba0a6732e48e0ae03646aa7d39ac619d6cc613a6bb55e9",
+      "clockTime": "2026-12-03T18:01:17.000Z",
+      "capturedAt": "2026-12-03T18:01:49.990Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hong-phan",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "hong-phan/1440x900-t0.png",
+      "baselineSha256": "4b8bb3b503179b737c7077cb5ff54e0796c976b7e98203471a4fdcbae2fdb888",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2320,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hong-phan/xem",
+      "sourceHtmlSha256": "b40b690c4c283ae64aba0a6732e48e0ae03646aa7d39ac619d6cc613a6bb55e9",
+      "clockTime": "2026-12-03T18:01:24.000Z",
+      "capturedAt": "2026-12-03T18:01:58.877Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hong-phan",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1200,
+      "baseline": "hong-phan/1440x900-tmid.png",
+      "baselineSha256": "24668eac837b37cb8e1bb6f6b079371251cbee0cc09e57caa62e163822fd8829",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2320,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hong-phan/xem",
+      "sourceHtmlSha256": "b40b690c4c283ae64aba0a6732e48e0ae03646aa7d39ac619d6cc613a6bb55e9",
+      "clockTime": "2026-12-03T18:01:24.000Z",
+      "capturedAt": "2026-12-03T18:01:58.877Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "hong-phan",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 2500,
+      "baseline": "hong-phan/1440x900-tend.png",
+      "baselineSha256": "644041ec8090b50bc8fb584b6e26b7cf7d1f03b06eb0e0fb462a93dd74db9387",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 2400,
+      "sourceDetachMs": 2320,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/hong-phan/xem",
+      "sourceHtmlSha256": "b40b690c4c283ae64aba0a6732e48e0ae03646aa7d39ac619d6cc613a6bb55e9",
+      "clockTime": "2026-12-03T18:01:24.000Z",
+      "capturedAt": "2026-12-03T18:01:58.878Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vang-do",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "vang-do/390x844-t0.png",
+      "baselineSha256": "76483bb6d474306c7a34f7194c88267205957d413c51f90ac2736c75381c13ec",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 5300,
+      "sourceUrl": "https://invio.click/mau/vang-do/xem",
+      "sourceHtmlSha256": "596b38ae6504aa0aa560802c2703e0ee978319b66469731a9b084862506fc795",
+      "clockTime": "2026-12-03T18:01:55.000Z",
+      "capturedAt": "2026-12-03T18:02:50.105Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vang-do",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 2700,
+      "baseline": "vang-do/390x844-tmid.png",
+      "baselineSha256": "469cfc82ac5608b1e40e3de8b02c0a1270edbe438c96d42b8a9dcb6782b9a2b6",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 5300,
+      "sourceUrl": "https://invio.click/mau/vang-do/xem",
+      "sourceHtmlSha256": "596b38ae6504aa0aa560802c2703e0ee978319b66469731a9b084862506fc795",
+      "clockTime": "2026-12-03T18:01:55.000Z",
+      "capturedAt": "2026-12-03T18:02:50.105Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vang-do",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 5400,
+      "baseline": "vang-do/390x844-tend.png",
+      "baselineSha256": "30e16631e80c85c7c1521de7e9a0d649b953ad2f1e203f01c30fe075abb90cc4",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 5300,
+      "sourceUrl": "https://invio.click/mau/vang-do/xem",
+      "sourceHtmlSha256": "596b38ae6504aa0aa560802c2703e0ee978319b66469731a9b084862506fc795",
+      "clockTime": "2026-12-03T18:01:55.000Z",
+      "capturedAt": "2026-12-03T18:02:50.106Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": false
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vang-do",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "vang-do/1440x900-t0.png",
+      "baselineSha256": "8d00716eae099c89f9b5764ecb3a476835cb411ed048da788db71ebf6a0f8bd8",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 5300,
+      "sourceUrl": "https://invio.click/mau/vang-do/xem",
+      "sourceHtmlSha256": "596b38ae6504aa0aa560802c2703e0ee978319b66469731a9b084862506fc795",
+      "clockTime": "2026-12-03T18:01:58.000Z",
+      "capturedAt": "2026-12-03T18:02:54.087Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vang-do",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 2700,
+      "baseline": "vang-do/1440x900-tmid.png",
+      "baselineSha256": "4daedcd04e21130fc1dda623792721e9981e71fb7bf02bd062c430401529204c",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 5300,
+      "sourceUrl": "https://invio.click/mau/vang-do/xem",
+      "sourceHtmlSha256": "596b38ae6504aa0aa560802c2703e0ee978319b66469731a9b084862506fc795",
+      "clockTime": "2026-12-03T18:01:58.000Z",
+      "capturedAt": "2026-12-03T18:02:54.088Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "vang-do",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 5400,
+      "baseline": "vang-do/1440x900-tend.png",
+      "baselineSha256": "b6650614aafcd7d7e0553e39a42d2d95b9f63d43a800e60cb7b01b3065dd0b12",
+      "opening": "opener",
+      "shift": true,
+      "leaveMs": null,
+      "sourceDetachMs": null,
+      "animationEndMs": 5300,
+      "sourceUrl": "https://invio.click/mau/vang-do/xem",
+      "sourceHtmlSha256": "596b38ae6504aa0aa560802c2703e0ee978319b66469731a9b084862506fc795",
+      "clockTime": "2026-12-03T18:01:58.000Z",
+      "capturedAt": "2026-12-03T18:02:54.088Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tinh-khoi",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "tinh-khoi/390x844-t0.png",
+      "baselineSha256": "46e51a1b528bf3abe303748c54d98ca62c9e1fdd1fe18b6f1be62241f68f09fc",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "sourceHtmlSha256": "c964c31bae69bf102ce488ad5c40c6f00bc434d514331bd325e5585e356574f1",
+      "clockTime": "2026-12-03T18:02:09.000Z",
+      "capturedAt": "2026-12-03T18:02:49.449Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tinh-khoi",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tmid",
+      "tMs": 1960,
+      "baseline": "tinh-khoi/390x844-tmid.png",
+      "baselineSha256": "b5e6704c363f1a5d2c90b3fad12a3749af58649d7418df917792df42bff3c236",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "sourceHtmlSha256": "c964c31bae69bf102ce488ad5c40c6f00bc434d514331bd325e5585e356574f1",
+      "clockTime": "2026-12-03T18:02:09.000Z",
+      "capturedAt": "2026-12-03T18:02:49.449Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tinh-khoi",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "phase": "tend",
+      "tMs": 4000,
+      "baseline": "tinh-khoi/390x844-tend.png",
+      "baselineSha256": "7fa50ff5ae47bb678b78ebea8d33c7d02a04f7e6a0cf8c86be4a23ae215ea7d9",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "sourceHtmlSha256": "c964c31bae69bf102ce488ad5c40c6f00bc434d514331bd325e5585e356574f1",
+      "clockTime": "2026-12-03T18:02:09.000Z",
+      "capturedAt": "2026-12-03T18:02:49.449Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tinh-khoi",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "t0",
+      "tMs": 20,
+      "baseline": "tinh-khoi/1440x900-t0.png",
+      "baselineSha256": "1e9f5f694ef812a2d31915fd8472adda562efdf1215e47ad6a4b56ea65d2b87e",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "sourceHtmlSha256": "c964c31bae69bf102ce488ad5c40c6f00bc434d514331bd325e5585e356574f1",
+      "clockTime": "2026-12-03T18:02:49.000Z",
+      "capturedAt": "2026-12-03T18:03:30.738Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tinh-khoi",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tmid",
+      "tMs": 1960,
+      "baseline": "tinh-khoi/1440x900-tmid.png",
+      "baselineSha256": "3114564828ddae21b44fd22aa118f7330d183d5e42efbb23d39ecfaa95e7a7b6",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "sourceHtmlSha256": "c964c31bae69bf102ce488ad5c40c6f00bc434d514331bd325e5585e356574f1",
+      "clockTime": "2026-12-03T18:02:49.000Z",
+      "capturedAt": "2026-12-03T18:03:30.739Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "tinh-khoi",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "phase": "tend",
+      "tMs": 4000,
+      "baseline": "tinh-khoi/1440x900-tend.png",
+      "baselineSha256": "2a979e01e6c4fc4dc6de2c0f79f9ef8fdb5cebf6f78cfbe4800c72895b444640",
+      "opening": "gate",
+      "shift": false,
+      "leaveMs": 3900,
+      "sourceDetachMs": 3500,
+      "animationEndMs": null,
+      "sourceUrl": "https://invio.click/mau/tinh-khoi/xem",
+      "sourceHtmlSha256": "c964c31bae69bf102ce488ad5c40c6f00bc434d514331bd325e5585e356574f1",
+      "clockTime": "2026-12-03T18:02:49.000Z",
+      "capturedAt": "2026-12-03T18:03:30.739Z",
+      "chromium": "156.0.8078.4",
+      "determinism": {
+        "captures": 2,
+        "threshold": 0.2,
+        "maxRatio": 0.001,
+        "ratio": 0,
+        "identicalBytes": true
+      },
+      "missing": [
+        "https://invio.click/favicon_2.ico",
+        "https://invio.click/favicon_2.png"
+      ],
+      "review": "pending"
+    }
+  ],
+  "errors": []
+}

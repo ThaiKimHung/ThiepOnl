@@ -2,7 +2,29 @@
 
 Nguồn: `research/invio-assets/reference-data.json` và `template-asset-index.json`, chụp nguồn ngày 02/12/2026. Asset đã kiểm kê. Cả 41 mẫu có bìa dựng từ cấu trúc nguồn; phần nội dung, hiệu ứng và baseline độc lập chưa được nghiệm thu.
 
-Kết quả so sánh pixel từng dòng (bìa đóng, 3 thiết bị) được sinh tự động vào `tests/visual/parity-manifest.json` bởi `node scripts/check-release.mjs`; cột Port/baseline bên dưới chỉ là trạng thái ban đầu.
+Kết quả từng dòng (bìa đóng/mở và các mốc cuộn, 3 thiết bị) được sinh tự động vào `tests/visual/parity-manifest.json` bởi `node scripts/check-release.mjs`; cột Port/baseline bên dưới chỉ là trạng thái ban đầu.
+
+## Ảnh tự đổi theo bộ hẹn giờ
+
+Các dòng sau là **“nguồn bất định do bộ hẹn giờ — nghiệm thu bằng E2E hành vi và duyệt bằng mắt”**. Không tính là đạt hay không đạt pixel, kể cả khi tình cờ chụp trúng ảnh nguồn. Giữ ảnh đối chiếu nguyên vẹn và kết quả pixel tham khảo (`pixelComparison`); không che vùng ảnh và không chụp lại baseline để đạt test.
+
+| Mẫu | Trạng thái | Viewport | Cơ chế nguồn |
+|---|---|---|---|
+| `nhung-hy` | `scroll-1` | 390×844, 768×1024, 1440×900 | Cụm ảnh xòe: nhịp 2.600 ms, từng ô theo thứ tự, chọn ảnh chưa hiện |
+| `nhung-hy` | `scroll-3` | 390×844, 768×1024, 1440×900 | Album: nhịp 3.400 ms, từng ô theo thứ tự |
+| `o-liu` | `scroll-3` | 390×844, 768×1024, 1440×900 | Mỗi ô: nhịp 5.200 ms, trễ đầu 1.400/3.200/2.300/4.100/5.900 ms, bước +5 ảnh |
+
+Tổng cộng **9 dòng**: 6 dòng cuộn 3 và 3 dòng cuộn 1 của `nhung-hy`. Ở 1440×900, cuộn 1 cũng chứa cả cụm ảnh xòe nên vẫn phụ thuộc thời điểm chụp. Các dòng khác giữ ngưỡng sai khác ≤1% pixel với threshold 0,2.
+
+E2E kiểm nháy tại nhịp đổi, đổi ảnh sau 280 ms, tắt nháy sau 560 ms, thứ tự, điều kiện hiển thị, reduced motion và album ít ảnh; chạy cho cả xem mẫu và thiệp có ảnh người dùng. `o-liu` vẫn nháy với album 5 ảnh (bước +5 trở lại cùng ảnh), chỉ dừng khi có dưới 2 ảnh. Timer vẫn giữ nhịp lúc ngoài khung nhìn; nhịp đó bị bỏ qua, không đổi bù khi cuộn tới.
+
+Chạy `npm run build`, `npm run test:e2e` (hoặc riêng toàn bộ `reference-rotation.spec.ts` với project Chromium), visual tương ứng rồi `npm run check:release`. Reporter ghi kết quả hành vi tại `test-results/reference-rotation/results.json`, gắn với hash build và hash spec. Bộ test chạy thiếu, thất bại, dùng build cũ hoặc URL ngoài máy chủ test không được công nhận. Bảng nghiệm thu vẫn để `review: "chờ duyệt"` cho đến khi có người duyệt ảnh; E2E đạt không tự cấp duyệt mắt hoặc mở cổng bàn giao.
+
+Kiểm chứng mục 1 ngày 03/12/2026: build/typecheck đạt; contract/API 67/67; E2E Chromium 63/63, gồm 17 ca đổi ảnh. Năm mẫu `nhung-hy`, `o-liu`, `moc-thu`, `vang-do`, `hong-phan` có 75 dòng: 66 đạt pixel và 9 dòng phụ thuộc bộ hẹn giờ; cả 9 dòng còn chờ duyệt mắt. Lượt visual chạy song song có hai nhóm `moc-thu` (768/1440) phải retry; giữ ghi nhận flaky này, không đổi baseline hoặc tăng ngưỡng. Chạy lại riêng `moc-thu` với một worker và không retry đạt 3/3 viewport. Kết quả này chỉ xác minh mục 1, chưa phải nghiệm thu toàn bộ dự án.
+
+Hướng chạy, hash ràng buộc và giới hạn nghiệm thu cập nhật được ghi ở [release-evidence.md](release-evidence.md). Báo cáo mục 1 ở trên là kết quả tại thời điểm hoàn thành phần đổi ảnh; bảng JSON sinh từ lượt `check-release` mới nhất mới là trạng thái hiện hành.
+
+## Danh sách mẫu ban đầu
 
 Mỗi mẫu cần baseline độc lập ba thiết bị, bìa đóng/mở, nội dung sau cuộn, album/form/QR và các mốc hoạt ảnh. Không đánh dấu hoàn thành chỉ vì hiện được trong danh sách.
 

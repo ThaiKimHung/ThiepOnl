@@ -1,5 +1,5 @@
 /* Trình chiếu ảnh cưới — tiền tố .ss- */
-.ss-app { height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--ivory); overflow: hidden; }
+.ss-app { height: 100dvh; display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); background: var(--ivory); overflow: hidden; }
 
 .ss-top { display: flex; align-items: center; gap: 18px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .7); backdrop-filter: blur(10px); }
 .ss-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
@@ -10,10 +10,10 @@
 .ss-top-right { margin-left: auto; display: flex; gap: 8px; }
 
 .ss-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
-.ss-left { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; min-width: 0; padding: 16px 18px 12px; gap: 12px; }
+.ss-left { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); min-height: 0; min-width: 0; padding: 16px 18px 12px; gap: 12px; }
 
 /* Khung xem trước */
-.ss-stage-wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; gap: 8px; }
+.ss-stage-wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 8px; }
 .ss-stage { position: relative; min-height: 220px; display: grid; place-items: center; border-radius: 18px; background: radial-gradient(circle at 50% 40%, #3a3140, #1b171e); overflow: hidden; }
 .ss-stage canvas { display: block; border-radius: 6px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .7); cursor: pointer; }
 .ss-stage.fs, .ss-stage:fullscreen { background: #000; border-radius: 0; cursor: none; }
@@ -115,7 +115,10 @@
 
 @media (max-width: 960px) {
   .ss-app { height: auto; min-height: 100dvh; overflow: visible; }
-  .ss-main { grid-template-columns: 1fr; }
+  /* minmax(0,…): cột 1fr không co dưới min-content, đẩy cả trang rộng hơn màn hình điện thoại */
+  .ss-main { grid-template-columns: minmax(0, 1fr); }
+  .ss-top { flex-wrap: wrap; gap: 8px 18px; }
+  .ss-transport { flex-wrap: wrap; border-radius: 18px; }
   .ss-left { grid-template-rows: auto auto; }
   .ss-stage { height: 56vw; max-height: 60vh; }
   .ss-side { border-left: 0; border-top: 1px solid var(--line); }

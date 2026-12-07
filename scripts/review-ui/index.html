@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duyệt ảnh nghiệm thu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <label>Người duyệt <input id="reviewer" maxlength="100" autocomplete="off" placeholder="nhập tên của bạn (bắt buộc)"></label>
+    <label>Lọc
+      <select id="filter">
+        <option value="pending">Chờ duyệt</option>
+        <option value="approved">Đã duyệt</option>
+        <option value="rejected">Từ chối</option>
+        <option value="failed">Không đạt</option>
+        <option value="timer">Dòng bộ hẹn giờ</option>
+        <option value="all">Tất cả</option>
+      </select>
+    </label>
+    <span id="counts"></span>
+    <button id="reload" type="button">Tải lại</button>
+  </header>
+  <div id="warnings" role="alert"></div>
+  <main>
+    <nav id="groups" aria-label="Nhóm"></nav>
+    <section id="detail">
+      <div id="info"></div>
+      <div class="bar">
+        <button id="prev" type="button" title="←">← Trước</button>
+        <button id="next" type="button" title="→">Sau →</button>
+        <button id="approve" type="button" title="A">Duyệt (A)</button>
+        <button id="reject" type="button" title="R">Từ chối (R)</button>
+        <button id="flicker" type="button" title="F" aria-pressed="false">Lật ảnh (F)</button>
+        <button id="zoom" type="button" title="Z" aria-pressed="false">Thu vừa khung (Z)</button>
+        <button id="approveTemplate" type="button">Duyệt cả mẫu</button>
+        <input id="comment" maxlength="2000" autocomplete="off" placeholder="ghi chú (không bắt buộc)">
+      </div>
+      <div id="status" aria-live="polite"></div>
+      <div id="images"></div>
+      <div id="strip" aria-label="Các dòng trong nhóm"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

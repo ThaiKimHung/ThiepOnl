@@ -11519,14 +11519,15 @@
     "sourceUrl": "https://invio.click/mau/vintage-1/xem",
     "sourceHtmlSha256": "a1c4a728a2bd575ec20f0c0792a05017880728e91ff6c092ebfdcfb5848cb3fa",
     "baseline": "vintage-1/1440x900-open.png",
-    "baselineSha256": "f97e8e32fdd38cb82694d247000438de3d8674dc7f43161aca250f429ec98051",
+    "baselineSha256": "184b48960c74aef4814932028bf57a57999665bfddb5099acfe65e01c39936d1",
     "missing": [
       "https://invio.click/favicon_2.ico",
       "https://invio.click/favicon_2.png"
     ],
-    "capturedAt": "2026-12-02T14:53:23.705Z",
+    "capturedAt": "2026-12-03T17:22:10.378Z",
     "review": "pending",
-    "action": "click gate, wait detached, Shift, 1500ms"
+    "action": "click gate, wait detached, Shift, 1500ms",
+    "note": "Chụp lại 2026-12-04: baseline cũ bị cuộn lệch 14px khi chụp; hai lần chụp nguồn mới trùng khớp tuyệt đối (người dùng cho phép giải quyết)."
   },
   {
     "id": "nhung-hy",

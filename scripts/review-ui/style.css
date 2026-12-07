@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px/1.4 system-ui, sans-serif; color: #222; background: #f4f4f4; }
+header, .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+header { padding: 8px 12px; background: #fff; border-bottom: 1px solid #ccc; }
+button, input, select { font: inherit; padding: 4px 8px; }
+button:disabled { opacity: .45; }
+button[aria-pressed="true"] { background: #234; color: #fff; }
+#warnings div { padding: 6px 12px; background: #fff3cd; border-bottom: 1px solid #e0c060; }
+main { flex: 1; display: flex; min-height: 0; }
+nav { width: 290px; overflow: auto; background: #fff; border-right: 1px solid #ccc; }
+nav h2 { margin: 0; padding: 8px 10px 4px; font-size: 13px; text-transform: uppercase; color: #666; }
+nav button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 4px 10px; cursor: pointer; }
+nav button.current { background: #dde8f7; }
+nav small { display: block; color: #666; }
+#detail { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 12px; }
+#info .note { padding: 4px 8px; background: #fff3cd; }
+#info .bad { color: #a00; font-weight: 600; }
+#comment { flex: 1; min-width: 180px; }
+#status { min-height: 20px; }
+#status.error { color: #a00; font-weight: 600; }
+#images { flex: 1; display: flex; gap: 8px; min-height: 0; }
+.pane { flex: 1; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid #ccc; }
+.pane h3 { margin: 0; padding: 4px 8px; font-size: 13px; border-bottom: 1px solid #ddd; }
+.scroll { flex: 1; overflow: auto; background: #777; }
+.scroll img { display: block; max-width: none; }
+.fit .scroll img { max-width: 100%; max-height: 100%; margin: auto; }
+.fit .scroll { overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.stack { display: grid; }
+.stack img { grid-area: 1 / 1; }
+.fit .stack { width: 100%; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.fit .stack img { width: 100%; height: 100%; object-fit: contain; }
+.hidden { visibility: hidden; }
+#strip { display: flex; flex-wrap: wrap; gap: 4px; max-height: 76px; overflow: auto; }
+#strip button { font-size: 12px; padding: 1px 6px; border: 1px solid #bbb; background: #fff; }
+#strip button.current { outline: 2px solid #246; }
+#strip button.viewed { border-style: solid; border-bottom: 3px solid #468; }
+#strip button.approved { background: #d4edda; }
+#strip button.rejected { background: #f8d7da; }

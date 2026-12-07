@@ -5,17 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web -c magenta,cyan \"node --watch server/index.mjs\" \"vite\"",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/write-build-provenance.mjs",
     "start": "NODE_ENV=production node server/index.mjs",
     "typecheck": "tsc -b",
     "test": "playwright test --project=contracts",
     "test:e2e": "playwright test tests/e2e --project=chromium",
-    "test:visual": "playwright test tests/visual --project=visual --project=visual-slideshow --project=visual-led",
+    "test:visual": "playwright test tests/visual --project=visual --project=visual-slideshow --project=visual-slideshow-motion --project=visual-template-motion --project=visual-led",
     "import:reference": "node scripts/import-reference-assets.mjs",
     "migrate": "node server/migrate.mjs",
     "import:templates": "node scripts/import-reference-templates.mjs",
     "capture:reference": "node scripts/capture-reference-baselines.mjs",
-    "check:release": "node scripts/check-release.mjs"
+    "capture:template-motion": "node scripts/capture-template-motion-baselines.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "review": "node scripts/review-server.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",
@@ -36,15 +38,16 @@
     "react-router-dom": "^6.30.6"
   },
   "devDependencies": {
+    "@babel/parser": "7.29.15",
+    "@playwright/test": "1.58.2",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "concurrently": "^9.2.5",
-    "typescript": "^5.9.3",
-    "vite": "^5.4.21",
-    "@playwright/test": "1.58.2",
     "esbuild": "0.21.5",
-    "postcss": "8.5.34"
+    "postcss": "8.5.34",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
   }
 }

@@ -4,6 +4,7 @@
 // Dùng: node scripts/extract-opener-states.mjs [id ...]
 import fs from 'node:fs'; import path from 'node:path';
 import { chromium } from 'playwright'; import { browserPath } from '../server/exports/browser.mjs';
+import { installMotionClock, motionDriver, SOURCE_GATE, SOURCE_OPENER } from './lib/motion-clock.mjs';
 const root = path.resolve('research/invio-assets');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'reference-data.json'), 'utf8'));
@@ -17,11 +18,14 @@ const ids = catalog.templates.items.map(t => t.id).filter(id => (!selected.lengt
 // Gộp vào kết quả cũ: chạy với vài id không làm mất dữ liệu các mẫu khác.
 const outFile = 'src/templates/generated/openers.json';
 const out = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : {};
+const CLOCK = Date.parse('2026-12-03T00:00:00Z');
+const STOP = new Error('stop');
 const browser = await chromium.launch({ headless: true, executablePath: browserPath() });
 // Khoá nhận dạng phần tử dùng chung với app (src/templates/opener.ts): thẻ + lớp nguồn đầu tiên + thứ tự trong bìa.
 const snapshotFn = (heroCls) => {
   let hero = document.querySelector('[data-snap-hero]');
-  if (!hero && heroCls) { hero = document.querySelector(`.tpl-root > .${heroCls}`); hero?.setAttribute('data-snap-hero', ''); }
+  // Màn mở có thể dùng chung lớp nền với bìa (nhung-do): phải loại màn mở khi tìm bìa.
+  if (!hero && heroCls) { hero = document.querySelector(`.tpl-root > .${heroCls}:not(.lx-gate):not([class*="style_gate__"])`); hero?.setAttribute('data-snap-hero', ''); }
   if (!hero) { const opener = document.querySelector('[data-opener]'); if (!opener || opener.closest('.lx-gate')) return null; hero = opener.closest('.tpl-root > *'); hero?.setAttribute('data-snap-hero', ''); }
   if (!hero) return null;
   const counts = {}; const map = {};
@@ -44,30 +48,36 @@ try {
     });
     await context.addInitScript(() => { try { localStorage.setItem('invio-consent', JSON.stringify({ analytics: false, at: 1, v: 1 })); } catch {} });
     const page = await context.newPage();
-    await page.goto(`https://invio.click/mau/${id}/xem`, { waitUntil: 'load' });
-    await page.waitForTimeout(3500);
     const gateMode = !!heroes[id]?.gate;
-    let leaveMs = 0;
+    // Màn mở: đo bằng đồng hồ giả dùng chung với bộ so hoạt ảnh (tính từ lúc phát cú bấm tới khi màn mở bị gỡ).
+    if (gateMode) await installMotionClock(page, CLOCK);
+    await page.goto(`https://invio.click/mau/${id}/xem`, { waitUntil: 'load' });
+    const driver = gateMode ? motionDriver(page) : null;
+    if (driver) await driver.settle(); else await page.waitForTimeout(3500);
+    let leaveMs = 0, during = null;
     const heroCls = gateMode ? (heroes[id].hero.a.class || '').split(/\s+/)[0] : '';
     const before = await page.evaluate(snapshotFn, heroCls);
     if (!before) { console.log(id, 'không tìm thấy bìa'); await context.close(); continue; }
-    if (gateMode) {
-      const GATE = '.lx-gate, .tpl-root > section[class*="style_gate__"]';
-      const target = page.locator(`:is(${GATE}) :is(button, [role=button])`).first();
-      const t0 = Date.now();
-      if (await target.count()) await target.click({ force: true }); else await page.locator(GATE).first().click({ force: true });
-      // Thời gian màn mở rời đi (is-leaving + timeline riêng của mẫu) tới khi bị gỡ và mở khoá cuộn.
-      await page.locator(GATE).first().waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
-      const gone = await page.locator(GATE).count() === 0;
-      // Màn mở không bị gỡ (vd vintage-1: màn mở chính là bìa) → không ghi, app dùng mặc định.
-      leaveMs = gone ? Math.round((Date.now() - t0) / 50) * 50 : 0;
-      await page.waitForTimeout(Math.max(0, 3000 - (Date.now() - t0)));
+    if (driver) {
+      await driver.click(SOURCE_GATE, SOURCE_OPENER);
+      // Thay đổi đã có ngay khi màn mở bắt đầu rời đi (vd style_go) phân biệt với thay đổi lúc gỡ màn mở.
+      await driver.runTo(100);
+      during = await page.evaluate(snapshotFn, heroCls);
+      let detach = null;
+      await driver.runTo(10000, { onStep: async since => {
+        if (detach === null && await page.locator(SOURCE_GATE).count() === 0) detach = since;
+        if (detach !== null) throw STOP;
+      } }).catch(error => { if (error !== STOP) throw error; });
+      // Màn mở không bị gỡ (vd vintage-1: màn mở chính là bìa) → 0, app dùng mặc định.
+      leaveMs = detach ?? 0;
+      if (detach !== null) await driver.runTo(Math.max(3000, detach + 1000));
     } else {
       await page.locator('[data-opener]').first().click({ force: true }); // nút có hoạt ảnh lơ lửng
       await page.waitForTimeout(4500);
     }
     const after = await page.evaluate(snapshotFn, heroCls);
     const changes = [];
+    const diff = (b, a) => ({ add: a.classes.filter(c => !b.classes.includes(c)), remove: b.classes.filter(c => !a.classes.includes(c)) });
     for (const [key, b] of Object.entries(before || {})) {
       const a = after?.[key];
       if (!a) { changes.push({ key, removed: true }); continue; }
@@ -75,7 +85,11 @@ try {
       const change = { key };
       if (add.length) change.add = add; if (remove.length) change.remove = remove;
       if (a.on !== b.on) change.on = a.on;
-      if (Object.keys(change).length > 1) changes.push(change);
+      if (Object.keys(change).length > 1) {
+        const mid = during?.[key];
+        if (mid && add.length && add.every(c => diff(b, mid).add.includes(c))) change.early = true;
+        changes.push(change);
+      }
     }
     // DOM bìa sau khi mở (đã ổn định) để bộ sinh làm sạch thành heroOpen; bỏ style inline của thư viện hoạt ảnh.
     // Màn mở không bị gỡ sau khi bấm (vd vintage-1: màn mở là bìa) → lưu DOM màn mở đã mở để dựng lại.

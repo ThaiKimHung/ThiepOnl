@@ -61,6 +61,30 @@ export function referenceRoles(id: string): Set<string> {
   return roles;
 }
 
+const firstClass = (n: RefNode) => (n.a.class || '').split(/\s+/)[0];
+/**
+ * Trạng thái đã mở chỉ đổi thuộc tính hoặc bớt tối đa một phần tử ở mỗi nút (vang-do, vintage-1): trả cây đã mở
+ * giữ đúng vị trí phần tử cũ ('' chỗ đã bớt) để React giữ nguyên DOM — chuyển tiếp CSS của nguồn chạy được.
+ * Cấu trúc khác hẳn (nhung-hy, o-liu) trả null: dựng lại cây mới.
+ */
+function alignOpen(closed: RefNode | string, open: RefNode | string): RefNode | string | null {
+  if (typeof closed === 'string' || typeof open === 'string') return typeof closed === typeof open ? open : null;
+  if (closed.t !== open.t || firstClass(closed) !== firstClass(open)) return null;
+  const children: (RefNode | string)[] = [];
+  let next = 0, removed = 0;
+  for (const child of closed.c) {
+    const match = next < open.c.length ? alignOpen(child, open.c[next]) : null;
+    if (match !== null) { children.push(match); next++; }
+    else if (++removed > 1) return null;
+    else children.push('');
+  }
+  return next === open.c.length ? { t: open.t, a: open.a, c: children } : null;
+}
+/** Lớp nguồn thêm trễ sau khi mở (vang-do: stage thêm "grow" sau 2,3 giây). */
+const LATE_OPEN: Record<string, { cls: string; ms: number }> = { 'vang-do': { cls: 'style_grow__Xyass', ms: 2300 } };
+const withoutClass = (node: RefNode | string, cls: string): RefNode | string => typeof node === 'string' ? node
+  : { t: node.t, a: node.a.class?.includes(cls) ? { ...node.a, class: node.a.class.split(/\s+/).filter((c) => c !== cls).join(' ') } : node.a, c: node.c.map((c) => withoutClass(c, cls)) };
+
 const textCount = (node: RefNode | string): number => typeof node === 'string' ? (node.trim() ? 1 : 0) : node.c.reduce((n, c) => n + textCount(c), 0);
 // Ảnh thay thế (bốn file 404 ở nguồn) không được dựng: trang nguồn thật cũng không hiển thị gì ở đó.
 const assetByPath = new Map(listAssets().filter(a => !a.replacementFor).map(a => { try { return [new URL(a.sourceUrl).pathname, a.localUrl] as const; } catch { return ['', ''] as const; } }));
@@ -92,6 +116,8 @@ export interface RenderState {
   scope?: Record<string, unknown>;
   /** Đang dựng trạng thái trước khi mở thiệp (màn mở, hoặc bìa có nút mở chưa bấm). */
   gate?: boolean;
+  /** Đã mở nhưng chưa tới lúc nguồn bật hoa lá (LATE_OPEN): data-on vẫn "0". */
+  dormant?: boolean;
   /** Bên trong nút nhạc nguồn (.lx-music). */
   music?: boolean;
   /** Vị trí ảnh của nhánh này theo data-edit-photo nguồn: cover, album.N, groom, bride. */
@@ -154,7 +180,7 @@ function dateBits(iso: string) {
 
 /** Bộ dựng cây DOM nguồn gắn dữ liệu thiệp; dùng chung cho bìa, màn mở và các phần nội dung. */
 export function useReferenceRenderer(playing = false, musicHint = false, templateId = '') {
-  const { w, guest } = useCard();
+  const { w, guest, lunar } = useCard();
   const names = w.brideFirst ? { groom: w.bride.name || '', bride: w.groom.name || '' } : { groom: w.groom.name || '', bride: w.bride.name || '' };
   // Tên Việt: chữ lồng lấy chữ cái của tên gọi (từ cuối), "Văn Hoàng" → H.
   const lastInitial = (name: string) => name.trim().split(/\s+/).pop()?.charAt(0) || '';
@@ -207,7 +233,7 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     if (trimmed === 'H') return initials[0] || '';
     if (trimmed === 'L') return initials[1] || '';
     if (/như sen nở giữa đầm/i.test(trimmed)) return w.quote;
-    if (/Tức ngày 4 tháng 11/i.test(trimmed)) return '';
+    if (/^Tức ngày/i.test(trimmed)) return lunar ? `Tức ${lunar.replace(/^Ngày/, 'ngày').replace(/(ngày|tháng) 0(\d)/g, '$1 $2')}` : '';
     if (/Trung tâm tiệc cưới|Hà Nội/i.test(trimmed)) return value.replace(/Trung tâm tiệc cưới|Hà Nội/gi, w.events[0]?.venue || '');
     if (trimmed === '18:00') return w.mainTime || '';
     if (/^thứ bảy$/i.test(trimmed)) return trimmed === trimmed.toUpperCase() ? weekday.toUpperCase() : weekday;
@@ -216,7 +242,7 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     if (trimmed === '12' && st.section && st.prev && /^tháng$/i.test(st.prev)) { if (dateParts) dateParts.index++; return month; }
     if (trimmed === '12') return dateParts ? (++dateParts.index === 1 ? day : month) : /month|thang/i.test(parentClass) ? month : day;
     if (/12\s*[.·—/-]\s*12|12 tháng 12|2026|18:00|thứ bảy/i.test(trimmed)) {
-      const text = value.replace(/Thứ Bảy/gi, (m: string) => (m === m.toUpperCase() ? weekday.toUpperCase() : weekday)).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)2026/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year}`).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)26/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year.slice(2)}`).replace(/12(\s*[·—/-]\s*)12/g, (_, a: string) => `${day}${a}${month}`).replace(/ngày 12 tháng 12 năm 2026/g, `ngày ${day} tháng ${month} năm ${year}`).replace(/12 tháng 12/g, `${day} tháng ${month}`).replace(/2026\.\s*12\.\s*12 SAT/g, dotDate(st.dateISO || w.mainDate, '.')).replace(/2026/g, year).replace(/18:00/g, w.mainTime || '');
+      const text = value.replace(/Thứ Bảy/gi, (m: string) => (m === m.toUpperCase() ? weekday.toUpperCase() : weekday)).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)2026/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year}`).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)26/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year.slice(2)}`).replace(/12(\s*[·—/-]\s*)12/g, (_, a: string) => `${day}${a}${month}`).replace(/ngày 12 tháng 12 năm 2026/g, `ngày ${day} tháng ${month} năm ${year}`).replace(/12 tháng 12/g, `${day} tháng ${month}`).replace(/2026(\.\s*)12(\.\s*)12 SAT/g, (_, a: string, b: string) => `${year}${a}${month}${b}${day} ${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][new Date(`${st.dateISO || w.mainDate}T12:00:00`).getDay()]}`).replace(/2026/g, year).replace(/18:00/g, w.mainTime || '');
       return text;
     }
     return value;
@@ -264,10 +290,11 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
       if (!props.type) props.type = 'button';
       // Nút trang trí ở bìa/màn mở: cả màn mở đã là nút nên bỏ khỏi thứ tự Tab (trừ nút nhạc).
       if (node.a['data-opener'] !== undefined) Object.assign(props, { 'aria-label': 'Mở thiệp' });
+      else if (st.gate && templates[templateId]?.gateOpen && !isLx) Object.assign(props, { tabIndex: 0, 'aria-label': 'Mở phong bì thư mời' });
       else if (!st.section && !isLx && !/(^|\s)dk-/.test(cls)) props.tabIndex = -1;
     }
     // data-on="0" của nguồn chỉ giữ khi thiệp còn đóng; sau khi mở nguồn chuyển thành "1".
-    if (props['data-on'] !== undefined && !st.gate) props['data-on'] = '1';
+    if (props['data-on'] !== undefined && !st.gate) props['data-on'] = st.dormant ? '0' : '1';
     if (props.style && typeof props.style === 'object' && '--k' in (props.style as Record<string, unknown>)) props.ref = fitScale;
     // Slot tên chỉ áp khi phần tử có đúng một đoạn chữ; phần tử bọc "Hoàng & Lan" thay theo từng đoạn.
     const ownSlot = node.a['data-edit'] && textCount(node) === 1 ? node.a['data-edit'] : '';
@@ -288,14 +315,29 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
 export function ReferenceHero({ id, gate = false, part, playing = false, heroOpened = false, musicHint = false, leaving = false, gateOpened = false }: { id: string; gate?: boolean; part?: 'hero' | 'gate' | number; playing?: boolean; heroOpened?: boolean; musicHint?: boolean; leaving?: boolean; gateOpened?: boolean }) {
   const { render } = useReferenceRenderer(playing, musicHint, id);
   const template = templates[id];
+  const late = LATE_OPEN[id];
+  const [lateDone, setLateDone] = useState(false);
+  useEffect(() => {
+    setLateDone(false);
+    if (!late || !heroOpened || (part ?? (gate ? 'gate' : 'hero')) !== 'hero') return;
+    const timer = window.setTimeout(() => setLateDone(true), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : late.ms);
+    return () => clearTimeout(timer);
+  }, [late, heroOpened, part, gate]);
   if (!template) return null;
   const which = part ?? (gate ? 'gate' : 'hero');
   const openable = which === 'hero' && !!template.heroOpen;
-  if (which === 'gate' && gateOpened && template.gateOpen) return <>{render(template.gateOpen, `${id}-gate-open`, { parentClass: '', slot: '' })}</>;
-  const node = which === 'gate' ? template.gate : which === 'hero' ? (openable && heroOpened ? template.heroOpen! : template.hero) : template.layout?.[which]?.node;
+  if (which === 'gate' && gateOpened && template.gateOpen) {
+    const kept = template.gate && alignOpen(template.gate, template.gateOpen);
+    return <>{kept ? render(kept, `${id}-gate`, { parentClass: '', slot: '' }) : render(template.gateOpen, `${id}-gate-open`, { parentClass: '', slot: '' })}</>;
+  }
+  const opened = openable && heroOpened;
+  const kept = opened ? alignOpen(template.hero, template.heroOpen!) : null;
+  const openNode = kept && late && !lateDone ? withoutClass(kept, late.cls) : kept;
+  const node = which === 'gate' ? template.gate : which === 'hero' ? (opened ? (openNode as RefNode | null) || template.heroOpen! : template.hero) : template.layout?.[which]?.node;
   if (!node) return null;
-  const element = render(node, `${id}-${which}${openable && heroOpened ? '-open' : ''}`, { parentClass: '', slot: '', gate: which === 'gate' || (openable && !heroOpened) });
+  const element = render(node, `${id}-${which}${opened && !openNode ? '-open' : ''}`, { parentClass: '', slot: '', gate: which === 'gate' || (openable && !heroOpened), dormant: !!(openNode && late && !lateDone) });
   if (which !== 'gate' || !element || typeof element !== 'object') return <>{element}</>;
+  if (template.gateOpen) return isValidElement(element) ? cloneElement(element as ReactElement<Record<string, unknown>>, { 'data-reference-gate': '' }) : null;
   // Màn mở là nút mở thiệp: thêm vai trò cho bàn phím/trình đọc màn hình, giữ nguyên DOM nguồn.
   return isValidElement(element) ? cloneElement(element as ReactElement<Record<string, unknown>>, { role: 'button', tabIndex: 0, 'aria-label': 'Mở thiệp', 'data-reference-gate': '', className: `${String((element as ReactElement<{ className?: string }>).props.className || '')}${leaving ? ' is-leaving' : ''}`.trim(), 'aria-busy': leaving || undefined }) : null;
 }

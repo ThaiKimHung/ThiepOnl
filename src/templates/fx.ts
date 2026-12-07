@@ -6,7 +6,7 @@ import { useEffect, type RefObject } from 'react';
  * 88% khung nhìn; vẽ nét 92%, chữ ký 90%), thời lượng/độ trễ, stagger 0,12s, và
  * toggleActions "play none none reverse" (cuộn ngược lên trên điểm kích hoạt thì ẩn lại).
  * Lược bớt có chủ ý: tách chữ từng ký tự (SplitText) dùng hiệu ứng thay thế của chính nguồn
- * (y 40px + hiện dần), vẽ nét SVG (DrawSVG) dùng hiện dần, parallax (scrub) không dựng.
+ * (y 40px + hiện dần), vẽ nét SVG (DrawSVG) dùng hiện dần. Parallax (scrub) dựng theo vị trí cuộn.
  * prefers-reduced-motion: như nguồn, không áp hiệu ứng nào.
  */
 
@@ -42,7 +42,7 @@ function keyframes(kind: string): Keyframe[] {
   if (f.opacity !== undefined) { from.opacity = 0; to.opacity = 1; }
   if (f.filter) { from.filter = f.filter; to.filter = 'none'; }
   if (f.clipPath) { from.clipPath = f.clipPath; to.clipPath = CLIP_TO[kind]; }
-  if (f.origin) { from.transformOrigin = f.origin; to.transformOrigin = f.origin; }
+  if (f.origin) from.transformOrigin = f.origin; // như gsap.from: origin trở về giá trị gốc của phần tử
   return [from, to];
 }
 
@@ -103,29 +103,49 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
       for (const t of list) set(t, (t.pos ?? 0) - off < v.top + v.height * t.start, instant);
     };
     const init = (list: Target[]) => {
-      for (const t of list) { const f = keyframes(t.kind); t.shown = false; t.anim = t.el.animate([f[0], f[0]], { duration: 0, fill: 'both' }); }
+      // Tách chữ: nguồn chỉ dịch từng ký tự, phần tử kích hoạt đứng yên → đo không kèm độ dịch thay thế (y 40px).
+      for (const t of list) { const f = t.kind === 'split' ? { opacity: 0 } : keyframes(t.kind)[0]; t.shown = false; t.anim = t.el.animate([f, f], { duration: 0, fill: 'both' }); }
       measure(list);
       for (const t of list) { t.anim?.cancel(); t.anim = undefined; } // set() lần đầu: ẩn ngay hoặc chạy hiệu ứng vào
       check(list);
     };
     init(targets);
+    // Parallax (chunk 8978): yPercent -a/2 → a/2 khi khung cha đi từ "top bottom" tới "bottom top", scrub.
+    let plx = Array.from(root.querySelectorAll<HTMLElement>('[data-fx-parallax]'));
+    const parallax = () => {
+      const v = viewport(scroller);
+      for (const el of plx) {
+        const a = Number(el.getAttribute('data-fx-parallax') || -15);
+        const r = (el.parentElement || el).getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (v.top + v.height - r.top) / (v.height + r.height)));
+        el.style.transform = `translate(0px, ${-a / 2 + a * p}%)`;
+      }
+    };
+    parallax();
     let raf = 0;
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); }); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); parallax(); }); };
     const onResize = () => { measure(targets.filter(t => !t.shown)); onScroll(); };
     // scroll không nổi bọt: bắt ở pha capture trên document để nhận từ mọi vùng cuộn.
     document.addEventListener('scroll', onScroll, { passive: true, capture: true });
     window.addEventListener('resize', onResize);
+    // Như nguồn (chunk 8978): ResizeObserver trên gốc thiệp → 200ms → ScrollTrigger.refresh(); ảnh/phông tải xong làm dời điểm kích hoạt.
+    let refreshTimer = 0;
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => { clearTimeout(refreshTimer); refreshTimer = window.setTimeout(onResize, 200); });
+    ro?.observe(root);
     // Phần tử mới (mục danh sách nhân bản, lời chúc mới…) cũng được gắn hiệu ứng.
     const mo = new MutationObserver(() => {
       const known = new Set(targets.map(t => t.el));
       const fresh = collect(root).filter(t => !known.has(t.el));
       if (fresh.length) { targets = targets.concat(fresh); init(fresh); }
+      plx = Array.from(root.querySelectorAll<HTMLElement>('[data-fx-parallax]')); parallax();
     });
     mo.observe(root, { childList: true, subtree: true });
     return () => {
       cancelAnimationFrame(raf); mo.disconnect();
       document.removeEventListener('scroll', onScroll, { capture: true }); window.removeEventListener('resize', onResize);
+      ro?.disconnect(); clearTimeout(refreshTimer);
       targets.forEach(t => t.anim?.cancel());
+      plx.forEach(el => { el.style.transform = ''; });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, ...deps]);

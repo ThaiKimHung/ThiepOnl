@@ -10,7 +10,8 @@
 .ref-shell-card { position: relative; height: 100dvh; }
 
 @media (min-width: 640px) {
-  .ref-shell { background: #1b1517; padding: 40px 0; }
+  /* Đệm dọc đặt ở lề thẻ, không ở khung cuộn: padding của vùng cuộn làm dock sticky cao hơn nguồn 40/48px. */
+  .ref-shell { background: #1b1517; }
   .ref-shell-backdrop {
     display: block; position: fixed; inset: 0; overflow: hidden;
     background: radial-gradient(120% 80% at 50% 0, color-mix(in srgb, var(--tbg) 85%, #fff), var(--tbg) 55%, color-mix(in srgb, var(--tbg) 60%, #000));
@@ -18,12 +19,12 @@
   .ref-shell-backdrop::before { content: ""; position: absolute; inset: 0; opacity: .12; background-image: radial-gradient(circle at 1px 1px, #fff 1px, transparent 1.5px); background-size: 22px 22px; }
   .ref-shell-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.05) 50%, rgba(0,0,0,.35)); }
   .ref-shell-backdrop img { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.1); transform: scale(1.15); opacity: .55; }
-  .ref-shell-card { max-width: 480px; margin: 0 auto; border-radius: 28px; overflow: clip; box-shadow: 0 50px 120px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+  .ref-shell-card { max-width: 480px; margin: 40px auto; border-radius: 28px; overflow: clip; box-shadow: 0 50px 120px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
 }
 
 @media (min-width: 1100px) {
-  .ref-shell { display: grid; grid-template-columns: 1fr 480px 1fr; column-gap: 48px; padding: 48px 32px; align-content: start; }
-  .ref-shell-card { grid-column: 2; margin: 0; }
+  .ref-shell { display: grid; grid-template-columns: 1fr 480px 1fr; column-gap: 48px; padding: 0 32px; align-content: start; }
+  .ref-shell-card { grid-column: 2; margin: 48px 0; }
   .ref-shell-aside {
     display: flex; position: fixed; top: 48px; left: 32px; z-index: 1;
     width: calc((100vw - 640px) / 2); height: calc(100dvh - 96px);
@@ -44,4 +45,7 @@
 .ref-shell .card-shell { height: auto; min-height: 100dvh; overflow: visible; container-type: inline-size; }
 .ref-shell .card-scroll, .ref-shell .card-shell.closed .card-scroll { position: relative; inset: auto; height: auto; overflow: visible; }
 .ref-shell-card { height: auto; }
-.ref-shell:has(.card-shell.closed), .ref-shell:has(.card-shell.scroll-locked) { overflow-y: hidden; }
+.ref-shell:has(.card-shell.closed:not([data-reference-persistent-gate])), .ref-shell:has(.card-shell.scroll-locked) { overflow-y: hidden; }
+
+/* vintage-1: album Swiper của nguồn (chunk 8247) slidesPerView 1.08, spaceBetween 14; không chạy Swiper nên đặt kích thước tĩnh. */
+[data-reference-template="vintage-1"] .swiper-slide { width: calc((100% - 1.12px) / 1.08); margin-right: 14px; }

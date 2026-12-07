@@ -75,7 +75,12 @@ img { max-width: 100%; }
 .app-nav a { padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--mute); }
 .app-nav a.active { background: var(--rose); color: #fff; }
 .app-header-right { margin-left: auto; display: flex; gap: 8px; }
-@media (max-width: 640px) { .app-nav { display: none; } }
+@media (max-width: 640px) {
+  .app-nav { display: none; }
+  /* nút bên phải không vừa một hàng trên điện thoại, cho xuống dòng thay vì làm trang rộng hơn màn hình */
+  .app-header-in { flex-wrap: wrap; height: auto; min-height: 66px; padding-block: 8px; row-gap: 8px; }
+  .app-header-right { flex-wrap: wrap; }
+}
 
 /* Trang chủ */
 .home-hero { position: relative; padding: 80px 0 70px; text-align: center; background: radial-gradient(60% 80% at 15% 0, rgba(217, 102, 122, .14), transparent), radial-gradient(50% 70% at 90% 10%, rgba(250, 200, 170, .3), transparent), linear-gradient(180deg, var(--petal), var(--ivory)); overflow: hidden; }

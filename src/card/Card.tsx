@@ -16,8 +16,10 @@ import { Gift } from './Gift';
 import {orderReferenceLayout} from '../templates/order';
 import { templates as referenceTemplates, hasGateOpen, hasHeroOpener, hasReferenceGate, hasReferenceHero, referenceLayout, referenceRevealPairs, referenceRoles, referenceRootClass, referenceRootStyle, referenceSectionClass, ReferenceHero } from '../templates/shared/ReferenceHero';
 import { ReferenceProvider, ReferenceSection, ReferenceSheet } from '../templates/shared/ReferenceSection';
+import { ReferenceInteractBar } from '../templates/shared/ReferenceInteractBar';
 import { useReferenceFx } from '../templates/fx';
 import { applyHeroChanges, gateHeroChanges, gateLeaveMs } from '../templates/opener';
+import { playGateTimeline, trackGateFrames } from '../templates/gate/timelines';
 import { AutoScrollStatus, useAutoScroll } from '../templates/autoscroll';
 import './card.css';
 import '../themes/themes.css';
@@ -90,6 +92,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   // Mẫu tham chiếu: "Theo mẫu" nghĩa là dùng đúng màn mở của nguồn; mẫu nguồn không có màn mở thì hiện bìa ngay.
   const refGate = !!referenceId && hasReferenceGate(referenceId);
   const useRefGate = refGate && !w.effects?.opener;
+  const persistentGate = useRefGate && hasGateOpen(referenceId);
   const opener = (w.effects?.opener || (referenceId ? 'none' : t.opener)) as ThemeDef['opener'];
   const fx = (w.effects?.fx || (referenceId ? 'none' : t.fx)) as ThemeDef['fx'];
   const showOpener = mode !== 'thumb' && !skipOpener && (useRefGate || opener !== 'none');
@@ -98,7 +101,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   const [heroOpened, setHeroOpened] = useState(false);
   // Màn mở đang rời đi (is-leaving của nguồn) trước khi gỡ và mở khoá cuộn.
   const [leaving, setLeaving] = useState(false);
-  const leaveTimer = useRef(0);
+  const pressed = useRef<Element | null>(null);
   // Trình duyệt chặn tự phát nhạc: hiện gợi ý "Chạm để bật nhạc" như nguồn và bật ở lần chạm đầu.
   const [musicBlocked, setMusicBlocked] = useState(false);
 
@@ -107,7 +110,6 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     setOpened(!showOpener);
     setHeroOpened(false);
     setLeaving(false);
-    clearTimeout(leaveTimer.current);
     scrollRef.current?.scrollTo({ top: 0 });
   }, [replay, showOpener, mode]);
 
@@ -207,17 +209,44 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     return () => { io.disconnect(); mo.disconnect(); };
   }, [mode, w, referenceId]);
 
+  useEffect(() => trackGateFrames(referenceId), [referenceId]); // vintage-1: mốc bắt đầu timeline như GSAP
+
+  // Màn mở rời đi: chạy timeline của nguồn rồi gỡ màn mở; mẫu không có timeline thì chờ theo thời gian đo được.
+  useLayoutEffect(() => {
+    if (!leaving) return;
+    const done = () => {
+      setLeaving(false); setOpened(true);
+      // Màn mở nằm trong luồng nội dung (vintage-1) không bị gỡ nên giữ vị trí cuộn như nguồn.
+      if (persistentGate) return;
+      scrollRef.current?.scrollTo({ top: 0 }); (scrollRef.current?.closest('.ref-shell') as HTMLElement | null)?.scrollTo({ top: 0 });
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const t = window.setTimeout(done, 0); return () => clearTimeout(t); }
+    const gate = refRootRef.current?.querySelector<HTMLElement>(':scope > [data-reference-gate]') || null;
+    let finished = false;
+    const finish = () => { if (!finished) { finished = true; done(); } };
+    const cancel = gate ? playGateTimeline(referenceId, gate, pressed.current || gate.querySelector('.lx-art, .lx-open'), finish) : null;
+    // Như nguồn: nút mở bị vô hiệu trong lúc rời đi.
+    gate?.querySelectorAll<HTMLButtonElement>('button.lx-art, button.lx-open').forEach((b) => { b.disabled = true; });
+    // Dự phòng khi trình duyệt ngưng rAF (tab ẩn).
+    const timer = window.setTimeout(finish, cancel ? gateLeaveMs(referenceId) + 1500 : gateLeaveMs(referenceId));
+    return () => { cancel?.(); clearTimeout(timer); };
+  }, [leaving, referenceId, persistentGate]);
+
   // Bìa sau khi mở màn mở: lớp trạng thái nguồn thêm vào (vd ảnh polaroid "rửa" từ mờ sang nét).
   useLayoutEffect(() => {
     if (!referenceId || !useRefGate || mode === 'thumb') return;
     const heroCls = (referenceTemplates[referenceId]?.hero.a.class || '').split(/\s+/)[0];
     if (!heroCls) return;
-    const hero = refRootRef.current?.querySelector(`:scope > .${CSS.escape(heroCls)}`) || null;
-    applyHeroChanges(hero, gateHeroChanges(referenceId), opened);
-  }, [referenceId, useRefGate, mode, opened]);
+    // Màn mở có thể dùng chung lớp nền với bìa (nhung-do): bỏ qua màn mở khi tìm bìa.
+    const hero = refRootRef.current?.querySelector(`:scope > .${CSS.escape(heroCls)}:not([data-reference-gate])`) || null;
+    const changes = gateHeroChanges(referenceId);
+    applyHeroChanges(hero, changes.filter((c) => c.early), opened || leaving);
+    applyHeroChanges(hero, changes.filter((c) => !c.early), opened);
+  }, [referenceId, useRefGate, mode, opened, leaving]);
 
   // Hiệu ứng hiện dần khi cuộn của mẫu nguồn (data-fx, tpl-rv…).
-  useReferenceFx(refRootRef, scrollRef, !!referenceId && mode !== 'thumb', [referenceId, mode, opened]);
+  // Như nguồn: tạo một lần khi tải (bìa chạy hiệu ứng ngay dưới màn mở), gỡ màn mở không phát lại.
+  useReferenceFx(refRootRef, scrollRef, !!referenceId && mode !== 'thumb', [referenceId, mode, replay]);
 
   const play = useCallback(() => {
     const a = audioRef.current;
@@ -252,9 +281,13 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     if (!musicBlocked || playing) return;
     // Lần tương tác đầu (trừ chính nút nhạc/nút mở có bật nhạc) phát nhạc.
     const h = (e: Event) => { if ((e.target as Element | null)?.closest?.('.dk-music, .lx-music, [data-music-toggle]')) return; play(); };
-    const events = ['pointerdown', 'touchend', 'keydown'];
+    const events = ['pointerdown', 'touchend', 'keydown', 'click']; // như nguồn
     events.forEach((ev) => window.addEventListener(ev, h, { capture: true, passive: true, once: true }));
-    return () => events.forEach((ev) => window.removeEventListener(ev, h, { capture: true }));
+    // Như nguồn: trình phát nguồn tạo sau khi trang đã có kích hoạt người dùng thì chạy ngay → trang đã từng kích hoạt
+    // (vd khách đã chạm trước khi nhạc tải xong) mà nhạc còn bị chặn thì thử phát lại.
+    const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    const poll = ua ? window.setInterval(() => { if (ua.hasBeenActive) { clearInterval(poll); play(); } }, 250) : 0;
+    return () => { clearInterval(poll); events.forEach((ev) => window.removeEventListener(ev, h, { capture: true })); };
   }, [musicBlocked, playing, play]);
 
   useEffect(() => {
@@ -272,15 +305,14 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   }, [w.music.src, mode, replay]);
 
   const hasMusic = mode !== 'thumb' && w.music.enabled && !!w.music.src;
-  const openGate = () => {
+  const openGate = (target: Element) => {
     if (leaving || opened) return;
+    pressed.current = target.closest('button');
     play();
-    if (hasGateOpen(referenceId)) { setOpened(true); return; }
     setLeaving(true);
-    leaveTimer.current = window.setTimeout(() => { setLeaving(false); setOpened(true); }, gateLeaveMs(referenceId));
   };
-  // Khoá cuộn như nguồn: màn mở chưa mở, hoặc phong bì trong bìa chưa mở.
-  const scrollLocked = (!!referenceId && useRefGate && !opened) || (!!referenceId && hasHeroOpener(referenceId) && !heroOpened);
+  // Màn mở phủ trang khoá cuộn; phong bì nằm trong luồng nội dung (vintage-1) vẫn cho cuộn như nguồn.
+  const scrollLocked = (!!referenceId && useRefGate && !persistentGate && !opened) || (!!referenceId && hasHeroOpener(referenceId) && !heroOpened);
   const getShellScroller = useCallback(() => (scrollRef.current?.closest('.ref-shell') as HTMLElement | null) || null, []);
   const auto = useAutoScroll(getShellScroller, scrollLocked, !!referenceId && autoplay && mode !== 'thumb');
   // Mẫu tham chiếu giữ DOM nguồn: bấm màn mở để mở thiệp, nút nhạc ở dock bật/tắt nhạc.
@@ -289,14 +321,15 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     if (el.closest('.dk-music, .lx-music')) { e.stopPropagation(); toggle(); return; }
     // Nút mở nằm trong bìa (phong bì vang-do, nhung-hy, o-liu): chuyển sang bìa đã mở và bật nhạc như nguồn.
     if (!heroOpened && el.closest('[data-opener]') && hasHeroOpener(referenceId)) { setHeroOpened(true); if (!playing) play(); return; }
-    if (!opened && el.closest('[data-reference-gate]')) openGate();
+    const gate = el.closest('[data-reference-gate]');
+    if (!opened && gate && (!persistentGate || gate.querySelector('button')?.contains(el))) openGate(el);
   };
   const onReferenceKey = (e: React.KeyboardEvent) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const el = e.target as HTMLElement;
     if (el.matches('.dk-music')) { e.preventDefault(); toggle(); }
     else if (!heroOpened && el.matches('[data-opener]') && hasHeroOpener(referenceId)) { e.preventDefault(); setHeroOpened(true); if (!playing) play(); }
-    else if (!opened && el.matches('[data-reference-gate]')) { e.preventDefault(); openGate(); }
+    else if (!opened && el.matches('[data-reference-gate]')) { e.preventDefault(); openGate(el); }
   };
   const order = (w.order?.length ? w.order : DEFAULT_ORDER).filter((k) => w.sections[k] !== false);
   // Mẫu tham chiếu không có phần RSVP/lời chúc/quà mà người dùng bật → thêm phần cũ trước phần kết của nguồn.
@@ -324,11 +357,12 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
         className={`card-shell theme-${t.id} ${t.dark ? 'is-dark' : ''} is-${mode} ${opened ? 'opened' : 'closed'} ${scrollLocked ? 'scroll-locked' : ''} ${className}`}
         data-theme={t.id}
         data-reference-template={referenceId || undefined}
+        data-reference-persistent-gate={persistentGate || undefined}
         style={themeStyle(t, w)}
       >
         <div className="card-scroll" ref={scrollRef}>
           <div className="card-page">
-            <div ref={refRootRef} className={referenceId ? referenceRootClass(referenceId) : undefined} style={referenceId ? referenceRootStyle(referenceId) : undefined} onClick={referenceId ? onReferenceClick : undefined} onKeyDown={referenceId ? onReferenceKey : undefined}>
+            <div ref={refRootRef} data-gate-stage={referenceId && useRefGate && mode !== 'thumb' ? (opened ? 'open' : leaving ? 'leaving' : 'closed') : undefined} className={referenceId ? referenceRootClass(referenceId) : undefined} style={referenceId ? referenceRootStyle(referenceId) : undefined} onClick={referenceId ? onReferenceClick : undefined} onKeyDown={referenceId ? onReferenceKey : undefined}>
             {!referenceId && <Hero />}
             {!referenceId && order.map((k) => {
               const C = SECTIONS[k];
@@ -339,13 +373,16 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
             {referenceId && (
               <ReferenceProvider>
                 {orderReferenceLayout(referenceLayout(referenceId),w.order).map((l) => {
-                  if (l.k === 'gate') return useRefGate && mode !== 'thumb' && (!opened || hasGateOpen(referenceId)) ? <ReferenceHero key="gate" id={referenceId} part="gate" playing={playing} leaving={leaving} gateOpened={opened} /> : null;
+                  if (l.k === 'gate') return useRefGate && mode !== 'thumb' && (!opened || hasGateOpen(referenceId)) ? <ReferenceHero key={`gate-${replay}`} id={referenceId} part="gate" playing={playing} leaving={leaving} gateOpened={opened} /> : null;
                   if (l.k === 'hero') return <ReferenceHero key="hero" id={referenceId} part="hero" playing={playing} heroOpened={heroOpened} />;
                   const legacy = l.index === legacyAt ? legacyExtra.map((k) => {
                     const C = SECTIONS[k];
                     return <div className={referenceSectionClass(referenceId, k)} key={`legacy-${k}`}><C /></div>;
                   }) : null;
-                  if (l.k === 'extra') return <Fragment key={l.index}>{legacy}{l.dock && !hasMusic ? null : <ReferenceHero id={referenceId} part={l.index} playing={playing} musicHint={musicBlocked && !playing} />}</Fragment>;
+                  if (l.k === 'extra') {
+                    if ((l.node?.a.class || '').split(/\s+/).includes('ib')) return mode === 'thumb' ? null : <ReferenceInteractBar key={l.index} show={opened} />;
+                    return <Fragment key={l.index}>{legacy}{l.dock && !hasMusic ? null : <ReferenceHero id={referenceId} part={l.index} playing={playing} musicHint={musicBlocked && !playing} />}</Fragment>;
+                  }
                   return <Fragment key={l.index}>{legacy}<ReferenceSection id={referenceId} index={l.index} /></Fragment>;
                 })}
                 {legacyAt < 0 && legacyExtra.map((k) => {

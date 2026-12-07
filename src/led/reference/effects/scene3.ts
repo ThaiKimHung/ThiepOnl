@@ -367,5 +367,7 @@ export function createEffect(canvas, settings, seed) {
   }
 
 
+ // The source page applies its default LED config after initialization, rebuilding particles.
+ buildParticles();
  return { canvas:cv, resize(width,height){ W=width;H=height;dpr=1;cv.width=width;cv.height=height; }, step(dt){update(dt)}, draw(){if(!gl)throw new Error('WebGL LED bị mất');draw()}, dispose(){gl?.getExtension('WEBGL_lose_context')?.loseContext();} };
 }

@@ -7,223 +7,229 @@
  },
  "huong-cang": {
   "kind": "gate",
-  "leaveMs": 2900,
+  "leaveMs": 2820,
   "changes": [
    {
     "key": "header.style_cover__rLE_a#1",
     "add": [
      "style_go__CBM4f"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:31:54.547Z"
+  "observedAt": "2026-12-03T18:36:36.099Z"
  },
  "hoai-niem": {
   "kind": "gate",
-  "leaveMs": 3900,
+  "leaveMs": 3560,
   "changes": [
    {
     "key": "header.style_cover__uvpAu#1",
     "add": [
      "style_go__JDcGe"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:32:02.276Z"
+  "observedAt": "2026-12-03T18:36:49.337Z"
  },
  "moc-thu": {
   "kind": "gate",
-  "leaveMs": 2400,
+  "leaveMs": 2180,
   "changes": [
    {
     "key": "header.style_cover__pmN5O#1",
     "add": [
      "style_go__S3eM5"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:32:09.100Z"
+  "observedAt": "2026-12-03T18:37:00.144Z"
  },
  "hy-su-vintage": {
   "kind": "gate",
-  "leaveMs": 1900,
+  "leaveMs": 1620,
   "changes": [],
-  "observedAt": "2026-12-02T13:32:15.947Z"
+  "observedAt": "2026-12-03T18:37:10.855Z"
  },
  "do-son": {
   "kind": "gate",
-  "leaveMs": 2350,
+  "leaveMs": 1960,
   "changes": [
    {
     "key": "button.style_music__sUmFJ#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:32:36.617Z"
+  "observedAt": "2026-12-03T18:37:21.555Z"
  },
  "kem-sua": {
   "kind": "gate",
-  "leaveMs": 2900,
+  "leaveMs": 2720,
   "changes": [
    {
     "key": "button.style_music__8Xfvm#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:32:43.404Z"
+  "observedAt": "2026-12-03T18:37:33.312Z"
  },
  "luc-bao": {
   "kind": "gate",
-  "leaveMs": 1850,
+  "leaveMs": 1760,
   "changes": [
    {
     "key": "button.style_music__I5WWK#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:32:50.186Z"
+  "observedAt": "2026-12-03T18:37:44.322Z"
  },
  "bien-hen": {
   "kind": "gate",
-  "leaveMs": 2400,
+  "leaveMs": 2000,
   "changes": [
    {
     "key": "button.lx-music#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:32:56.987Z"
+  "observedAt": "2026-12-03T18:37:54.859Z"
  },
  "thuoc-phim": {
   "kind": "gate",
-  "leaveMs": 5000,
+  "leaveMs": 4500,
   "changes": [
    {
     "key": "button.style_music__53ATk#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:33:05.800Z"
+  "observedAt": "2026-12-03T18:38:09.598Z"
  },
  "ngoc-trai": {
   "kind": "gate",
-  "leaveMs": 2400,
+  "leaveMs": 2020,
   "changes": [
    {
     "key": "button.style_music__zaA7g#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:33:12.591Z"
+  "observedAt": "2026-12-03T18:38:20.314Z"
  },
  "song-hy-kim": {
   "kind": "gate",
-  "leaveMs": 4900,
+  "leaveMs": 4760,
   "changes": [
    {
     "key": "button.style_music__yNwdJ#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:33:21.285Z"
+  "observedAt": "2026-12-03T18:38:35.558Z"
  },
  "keo-ngot": {
   "kind": "gate",
-  "leaveMs": 2400,
+  "leaveMs": 2100,
   "changes": [
    {
     "key": "button.style_music___6KpP#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:33:28.085Z"
+  "observedAt": "2026-12-03T18:38:46.313Z"
  },
  "hoang-gia": {
   "kind": "gate",
-  "leaveMs": 2900,
+  "leaveMs": 2520,
   "changes": [
    {
     "key": "button.style_music__HynhJ#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:33:34.876Z"
+  "observedAt": "2026-12-03T18:38:57.758Z"
  },
  "sao-bang": {
   "kind": "gate",
-  "leaveMs": 1950,
+  "leaveMs": 1820,
   "changes": [
    {
     "key": "button.style_music___ixrp#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:49:23.892Z"
+  "observedAt": "2026-12-03T18:39:08.395Z"
  },
  "thien-ha": {
   "kind": "gate",
-  "leaveMs": 1850,
+  "leaveMs": 1380,
   "changes": [],
-  "observedAt": "2026-12-02T13:49:30.727Z"
+  "observedAt": "2026-12-03T18:39:18.925Z"
  },
  "tap-chi": {
   "kind": "gate",
-  "leaveMs": 1350,
+  "leaveMs": 1260,
   "changes": [],
-  "observedAt": "2026-12-02T13:49:37.546Z"
+  "observedAt": "2026-12-03T18:39:29.489Z"
  },
  "tap-chi-2": {
   "kind": "gate",
-  "leaveMs": 1450,
+  "leaveMs": 1220,
   "changes": [],
-  "observedAt": "2026-12-02T13:49:44.367Z"
+  "observedAt": "2026-12-03T18:39:40.028Z"
  },
  "nhung-do": {
   "kind": "gate",
-  "leaveMs": 1450,
+  "leaveMs": 980,
   "changes": [
    {
     "key": "section.style_velvet__Jb_xH#1",
     "add": [
-     "style_cover___n7a1",
      "style_play__0Me3z"
-    ],
-    "remove": [
-     "lx-gate",
-     "style_gate__JDQtf"
     ]
    },
    {
-    "key": "p.style_num__SZMrB#1",
+    "key": "button.style_vinyl__zwokf#1",
     "add": [
-     "style_coverDate__tVPdh"
+     "on"
     ],
-    "remove": [
-     "style_gDate__SJMBR"
-    ]
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T13:49:51.789Z"
+  "observedAt": "2026-12-03T18:39:50.667Z"
  },
  "nhung-hy": {
   "kind": "opener",
@@ -372,22 +378,24 @@
  },
  "hong-phan": {
   "kind": "gate",
-  "leaveMs": 2400,
+  "leaveMs": 2320,
   "changes": [
    {
     "key": "section.style_cover__3grUT#1",
     "add": [
      "style_play__FjrId"
-    ]
+    ],
+    "early": true
    },
    {
     "key": "button.style_music__ybPjV#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T14:01:21.259Z"
+  "observedAt": "2026-12-03T18:40:01.840Z"
  },
  "vang-do": {
   "kind": "opener",
@@ -431,15 +439,16 @@
  },
  "tinh-khoi": {
   "kind": "gate",
-  "leaveMs": 3900,
+  "leaveMs": 3500,
   "changes": [
    {
     "key": "button.style_music__mH5ug#1",
     "add": [
      "on"
-    ]
+    ],
+    "early": true
    }
   ],
-  "observedAt": "2026-12-02T14:01:37.555Z"
+  "observedAt": "2026-12-03T18:40:15.001Z"
  }
 }

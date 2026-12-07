@@ -7,8 +7,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { build } from 'esbuild';
 import { browserPath } from '../server/exports/browser.mjs';
-import { assessEvidence, buildFingerprint } from './lib/parity-evidence.mjs';
+import { assessEvidence, assessRotationEvidence, buildFingerprint, reviewFields, timerAcceptance } from './lib/parity-evidence.mjs';
+import { assessBehaviorEvidence, behaviorRequirements, behaviorSpecFingerprint } from './lib/behavior-evidence.mjs';
+import { assessModuleEvidence } from './lib/module-evidence.mjs';
+import { auditBuildText } from './lib/build-audit.mjs';
+import { hasCurrentBuildProvenance } from './lib/build-provenance.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const rel = p => path.join(root, p);
@@ -34,7 +39,16 @@ for (const id of templateIds) if (!covered.has(id)) problems.push(`Mẫu ${id} c
 const resultDir = rel('test-results/template-parity');
 const previous = fs.existsSync(rel('tests/visual/parity-manifest.json')) ? JSON.parse(fs.readFileSync(rel('tests/visual/parity-manifest.json'), 'utf8')) : { rows: [] };
 const reviews = new Map(previous.rows.map(r => [`${r.id}@${r.viewport}@${r.state}`, r]));
-const fingerprint = buildFingerprint(rel('dist'));
+const currentBuild = hasCurrentBuildProvenance(root);
+const fingerprint = currentBuild ? buildFingerprint(rel('dist')) : null;
+if (!currentBuild) problems.push('Bản build chưa có bằng chứng khớp mã nguồn hiện tại (chạy npm run build)');
+const rotationReportPath = 'test-results/reference-rotation/results.json';
+const rotationReport = fs.existsSync(rel(rotationReportPath)) ? JSON.parse(fs.readFileSync(rel(rotationReportPath), 'utf8')) : null;
+const rotationE2e = assessRotationEvidence(rotationReport, fingerprint, sha(rel('tests/e2e/reference-rotation.spec.ts')));
+const behaviorReportPath = 'test-results/release-e2e/results.json';
+const behaviorReport = fs.existsSync(rel(behaviorReportPath)) ? JSON.parse(fs.readFileSync(rel(behaviorReportPath), 'utf8')) : null;
+const behaviorFingerprint = behaviorSpecFingerprint(root);
+const behaviorStatus = (kind, row) => assessBehaviorEvidence(behaviorReport, behaviorRequirements(kind, row), fingerprint, behaviorFingerprint);
 const rows = sourceRows.filter(r => !r.error).map(r => {
   const viewport = `${r.viewport.width}x${r.viewport.height}`;
   const resultFile = path.join(resultDir, `${r.id}-${viewport}-${r.state}.json`);
@@ -43,15 +57,24 @@ const rows = sourceRows.filter(r => !r.error).map(r => {
   const imageFile = result?.localImage ? rel(result.localImage) : null;
   const imageValid = imageFile && fs.existsSync(imageFile) && result.localSha256 && sha(imageFile) === result.localSha256;
   const evidence = assessEvidence(r, imageValid ? result : null, reviews.get(key), fingerprint);
+  const timer = timerAcceptance(r);
   const current = evidence.visual !== 'chưa chạy';
+  const flowE2e = behaviorStatus('template', { id: r.id, viewport });
+  const e2e = timer && rotationE2e !== 'đạt' ? 'chờ kiểm chứng' : flowE2e;
   return {
     id: r.id, viewport, state: r.state,
     baseline: r.baseline, baselineSha256: r.baselineSha256, sourceHtmlSha256: r.sourceHtmlSha256, capturedAt: r.capturedAt,
     buildFingerprint: fingerprint,
     visual: evidence.visual,
+    acceptanceMode: timer?.mode || 'pixel',
+    acceptanceNote: timer ? `${timer.reason} — nghiệm thu bằng E2E hành vi và duyệt bằng mắt` : null,
+    pixelComparison: timer && current ? (result.passed ? 'đạt' : 'không đạt') : null,
     diffRatio: current ? result?.diffRatio ?? null : null, checkedAt: current ? result?.checkedAt ?? null : null,
     localImage: current ? result.localImage : null, localSha256: current ? result.localSha256 : null,
-    e2e: 'chờ kiểm chứng', review: evidence.review, reviewer: evidence.review === 'đã duyệt' ? reviews.get(key).reviewer : null,
+    e2e,
+    behaviorEvidence: e2e === 'đạt' ? { file: behaviorReportPath, checkedAt: behaviorReport.checkedAt, buildFingerprint: fingerprint, specFingerprint: behaviorFingerprint,
+      rotation: timer ? { file: rotationReportPath, checkedAt: rotationReport.checkedAt, specSha256: rotationReport.specSha256 } : null } : null,
+    ...reviewFields(evidence.review, reviews.get(key)),
   };
 });
 const missingResults = rows.filter(r => r.visual === 'chưa chạy');
@@ -60,68 +83,88 @@ const pendingE2e = rows.filter(r => r.e2e !== 'đạt');
 if (pendingE2e.length) problems.push(`${pendingE2e.length} dòng chưa có bằng chứng E2E được kiểm chứng`);
 const failed = rows.filter(r => r.visual === 'không đạt');
 for (const r of failed) problems.push(`Không đạt ${r.id} ${r.viewport} ${r.state}: lệch ${r.diffRatio == null ? 'không xác định' : (r.diffRatio * 100).toFixed(0) + '%'} (tối đa 1%)`);
-const unreviewed = rows.filter(r => r.visual === 'đạt' && r.review !== 'đã duyệt');
+const unreviewed = rows.filter(r => r.visual === 'đạt' && r.review === 'chờ duyệt');
 if (unreviewed.length) problems.push(`${unreviewed.length} dòng đạt pixel nhưng chưa có người duyệt bằng mắt (cột review trong parity-manifest.json)`);
-// Slideshow static source rows use a separate manifest and results directory.
-const slideshowManifest = rel('tests/visual/slideshow-baselines/source-manifest.json');
-const previousSlides = new Map((previous.modules?.slideshow?.rows || []).map(r => [`${r.layout}@${r.viewport}`, r]));
-let slideshowRows = [];
-if (!fs.existsSync(slideshowManifest)) problems.push('Thiếu baseline slideshow tĩnh');
-else {
-  const manifest = JSON.parse(fs.readFileSync(slideshowManifest, 'utf8'));
-  slideshowRows = (manifest.scenes || []).map(r => {
-    const viewport = `${r.size.width}x${r.size.height}`;
-    const baselineFile = rel(`tests/visual/slideshow-baselines/${r.baseline}`);
-    if (!fs.existsSync(baselineFile) || sha(baselineFile) !== r.sha256) problems.push(`Baseline slideshow không hợp lệ: ${r.baseline}`);
-    const resultFile = rel(`test-results/slideshow-parity/${r.baseline.replace(/\.png$/, '.json')}`);
+const timerRows = rows.filter(r => r.acceptanceMode === 'behavior-and-review');
+const pendingTimers = timerRows.filter(r => r.visual === 'chưa chạy' || r.e2e !== 'đạt' || r.review !== 'đã duyệt');
+if (pendingTimers.length) problems.push(`${pendingTimers.length} dòng nguồn bất định do bộ hẹn giờ chưa đủ ảnh đối chiếu, E2E hành vi hoặc duyệt bằng mắt`);
+// Every module keeps source checksums, actual image bytes, renderer hashes and human review.
+// Resolve by baseline key rather than array order; missing evidence remains pending.
+const bundleSha = async (entry, globalName) => {
+  const result = await build({ entryPoints: [rel(entry)], bundle: true, platform: 'browser', format: 'iife', globalName,
+    outdir: '/tmp/thiep-browser-module', write: false, external: ['/reference/*'], logLevel: 'silent' });
+  return crypto.createHash('sha256').update(result.outputFiles.find(f => f.path.endsWith('.js') || f.path === '<stdout>').text).digest('hex');
+};
+const moduleDefinitions = [
+  { key: 'slideshow', label: 'slideshow tĩnh', dir: 'slideshow', behavior: 'slideshow',
+    hashes: { rendererSha256: ['src/slideshow/engine.ts', 'BaselineEngine'], schemaSha256: ['src/slideshow/schema.ts', 'BaselineSchema'] } },
+  { key: 'slideshowMotion', label: 'slideshow chuyển động', dir: 'slideshow-motion', behavior: 'slideshow',
+    hashes: { rendererSha256: ['src/slideshow/engine.ts', 'MotionEngine'], schemaSha256: ['src/slideshow/schema.ts', 'MotionSchema'] } },
+  { key: 'led', label: 'LED', dir: 'led', behavior: 'led',
+    hashes: { rendererSha256: ['src/led/reference/renderer.ts', 'LedBaselineEngine'], configSha256: ['src/led/reference/config.ts', 'LedBaselineConfig'] } },
+  { key: 'templateMotion', label: 'hoạt ảnh thiệp', dir: 'template-motion', behavior: 'template', hashes: {} },
+];
+const modules = {};
+for (const def of moduleDefinitions) {
+  const manifestPath = rel(`tests/visual/${def.dir}-baselines/source-manifest.json`);
+  if (!fs.existsSync(manifestPath)) { problems.push(`Thiếu baseline nguồn ${def.label}: ${manifestPath}`); modules[def.key] = { rows: [] }; continue; }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const entries = Array.isArray(manifest) ? manifest : manifest.rows || manifest.scenes || [];
+  if (!entries.length) problems.push(`Baseline nguồn ${def.label} không có dòng`);
+  const outcomesPath = rel(`test-results/${def.dir}-parity/results-manifest.json`);
+  const oldOutcomes = fs.existsSync(outcomesPath) ? JSON.parse(fs.readFileSync(outcomesPath, 'utf8')).rows || [] : [];
+  const oldRows = new Map((previous.modules?.[def.key]?.rows || oldOutcomes).map(r => [r.baseline, r]));
+  const expectedHashes = Object.fromEntries(await Promise.all(Object.entries(def.hashes).map(async ([key, args]) => [key, await bundleSha(...args)])));
+  const outcomes = entries.map(r => {
+    const baselineSha256 = r.baselineSha256 || r.sha256;
+    const baselineFile = path.join(path.dirname(manifestPath), r.baseline);
+    if (!baselineSha256 || !fs.existsSync(baselineFile) || sha(baselineFile) !== baselineSha256) problems.push(`Baseline ${def.label} không hợp lệ: ${r.baseline}`);
+    const resultFile = rel(`test-results/${def.dir}-parity/${r.baseline.replace(/\.png$/, '.json')}`);
     const result = fs.existsSync(resultFile) ? JSON.parse(fs.readFileSync(resultFile, 'utf8')) : null;
-    const previousRow = previousSlides.get(`${r.layout}@${viewport}`);
-    const evidence = assessEvidence({ baselineSha256: r.sha256 }, result, previousRow, fingerprint);
-    return { layout: r.layout, viewport, baseline: r.baseline, baselineSha256: r.sha256, buildFingerprint: fingerprint,
-      visual: evidence.visual, review: evidence.review, reviewer: evidence.review === 'đã duyệt' ? previousRow.reviewer : null,
-      localImage: result?.localImage || null, localSha256: result?.localSha256 || null, e2e: 'chờ kiểm chứng' };
+    const imageFile = result?.localImage ? rel(result.localImage) : null;
+    const imageValid = Boolean(imageFile && fs.existsSync(imageFile) && result.localSha256 && sha(imageFile) === result.localSha256);
+    const prior = oldRows.get(r.baseline);
+    const evidence = assessModuleEvidence({ baselineSha256 }, result, prior, fingerprint, expectedHashes, imageValid);
+    const current = evidence.visual !== 'chưa chạy';
+    const size = r.size || manifest.dimensions?.[0];
+    const viewport = size ? `${size.width}x${size.height}` : null;
+    const e2e = behaviorStatus(def.behavior, { id: r.id, viewport });
+    return { baseline: r.baseline, baselineSha256, layout: r.layout || null, id: r.id || r.scene || null,
+      viewport, time: r.tMs ?? r.time ?? null, phase: current ? result.phase : null,
+      buildFingerprint: fingerprint, ...expectedHashes, visual: evidence.visual, passed: evidence.visual === 'đạt',
+      localImage: current ? result.localImage : null, localSha256: current ? result.localSha256 : null,
+      checkedAt: current ? result.checkedAt : null, ...reviewFields(evidence.review, prior),
+      e2e, behaviorEvidence: e2e === 'đạt' ? { file: behaviorReportPath, checkedAt: behaviorReport.checkedAt, specFingerprint: behaviorFingerprint } : null };
   });
-  if (!slideshowRows.length) problems.push('Baseline slideshow tĩnh không có dòng');
-  const pending = slideshowRows.filter(r => r.visual !== 'đạt' || r.review !== 'đã duyệt').length;
-  if (pending) problems.push(`${pending} dòng slideshow tĩnh chưa đạt hoặc chưa được duyệt`);
-  if (slideshowRows.some(r => r.e2e !== 'đạt')) problems.push('Chưa có bằng chứng E2E được kiểm chứng cho slideshow');
+  modules[def.key] = { rows: outcomes, summary: { rows: outcomes.length, passed: outcomes.filter(r => r.visual === 'đạt').length,
+    failed: outcomes.filter(r => r.visual === 'không đạt').length, notRun: outcomes.filter(r => r.visual === 'chưa chạy').length,
+    behaviorPassed: outcomes.filter(r => r.e2e === 'đạt').length, reviewed: outcomes.filter(r => r.review === 'đã duyệt').length } };
+  const pending = outcomes.filter(r => r.visual !== 'đạt' || r.review !== 'đã duyệt');
+  if (pending.length) problems.push(`${pending.length} dòng ${def.label} chưa đạt hoặc chưa được duyệt`);
+  if (outcomes.some(r => r.e2e !== 'đạt')) problems.push(`Chưa có bằng chứng E2E được kiểm chứng cho ${def.label}`);
+  fs.mkdirSync(path.dirname(outcomesPath), { recursive: true });
+  fs.writeFileSync(outcomesPath, JSON.stringify({ generatedAt: new Date().toISOString(), rows: outcomes }, null, 2) + '\n');
 }
-// I1 also requires source checkpoints for motion and LED; a manifest alone is
-// not evidence of matching local renders or reviews.
-for (const [label, file] of [
-  ['slideshow chuyển động', 'tests/visual/slideshow-motion-baselines/source-manifest.json'],
-  ['LED', 'tests/visual/led-baselines/source-manifest.json'],
-  ['hoạt ảnh thiệp', 'tests/visual/template-motion-baselines/source-manifest.json'],
-]) {
-  if (!fs.existsSync(rel(file))) problems.push(`Thiếu baseline nguồn ${label}: ${file}`);
-  else {
-    const manifest = JSON.parse(fs.readFileSync(rel(file), 'utf8'));
-    const entries = Array.isArray(manifest) ? manifest : manifest.rows || manifest.scenes || [];
-    const missing = entries.filter(r => !r.baseline || !(r.baselineSha256 || r.sha256) || !fs.existsSync(path.join(path.dirname(rel(file)), r.baseline)) || sha(path.join(path.dirname(rel(file)), r.baseline)) !== (r.baselineSha256 || r.sha256));
-    if (!entries.length || missing.length) problems.push(`Baseline nguồn ${label} chưa đầy đủ: ${file}`);
-    const resultManifest = rel(file.replace('-baselines/source-manifest.json', '-parity/results-manifest.json').replace('tests/visual/', 'test-results/'));
-    if (!fs.existsSync(resultManifest)) problems.push(`Thiếu kết quả và duyệt ${label}: ${resultManifest}`);
-    else {
-      const outcomes = JSON.parse(fs.readFileSync(resultManifest, 'utf8'));
-      const validated = Array.isArray(outcomes) ? outcomes : outcomes.rows || [];
-      if (validated.length !== entries.length || entries.some((r, i) => {
-        const evidence = validated[i];
-        return assessEvidence({ baselineSha256: r.baselineSha256 || r.sha256 }, evidence, evidence, fingerprint).review !== 'đã duyệt';
-      })) problems.push(`Kết quả ${label} chưa đầy đủ hoặc chưa được duyệt`);
-    }
-  }
+for (const r of [...rows, ...Object.values(modules).flatMap(m => m.rows)].filter(r => r.review === 'từ chối')) {
+  problems.push(`Người duyệt ${r.reviewer} từ chối ${r.state ? `${r.id} ${r.viewport} ${r.state}` : r.baseline}${r.reviewComment ? `: ${r.reviewComment}` : ''}`);
 }
 fs.writeFileSync(rel('tests/visual/parity-manifest.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   criteria: 'threshold 0,2; sai khác ≤ 1% pixel; không che vùng nào',
+  timerCriteria: 'Dòng nguồn bất định do bộ hẹn giờ không tính đạt/không đạt pixel; cần ảnh đối chiếu nguyên vẹn, E2E hành vi khớp bản build và duyệt bằng mắt.',
   notCovered: [
     'Bìa mở/nội dung sau cuộn chỉ được nghiệm thu khi có baseline nguồn và kết quả so sánh tương ứng; album/QR/form và hoạt ảnh còn cần kiểm riêng.',
     'Màn quản trị/tài khoản sau đăng nhập của nguồn chưa từng được quan sát: không có baseline, không gắn nhãn pixel-perfect.',
     'Mobile hẹp 360×800 chỉ kiểm tràn ngang, không có baseline nguồn.',
+    'Baseline LED hiện đối chiếu nền tại các mốc 0/3/10/20 giây; chưa chứng minh typography, monogram và mọi trạng thái chữ luân phiên.',
+    'Slideshow được đối chiếu theo 84 ảnh và 117 checkpoint đã ghi trong manifest; chưa chứng minh mọi chuỗi preset và mọi tổ hợp chữ/sticker/crop.',
   ],
-  summary: { rows: rows.length, passed: rows.filter(r => r.visual === 'đạt').length, failed: failed.length, notRun: missingResults.length },
+  summary: { rows: rows.length, passed: rows.filter(r => r.visual === 'đạt').length, failed: failed.length, notRun: missingResults.length,
+    timerDependent: timerRows.length, timerCaptured: timerRows.filter(r => r.visual !== 'chưa chạy').length,
+    timerBehaviorPassed: timerRows.filter(r => r.e2e === 'đạt').length,
+    timerAccepted: timerRows.length - pendingTimers.length },
   rows,
-  modules: { slideshow: { rows: slideshowRows } },
+  modules,
 }, null, 2) + '\n');
 
 // 3. Bốn asset thay thế được ghi rõ, không giả là bản gốc.
@@ -139,10 +182,9 @@ else {
   const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
   const files = walk(dist);
   if (files.some(f => /research|invio-assets|db\.json/.test(path.relative(dist, f)))) problems.push('dist/ chứa research/ hoặc dữ liệu cá nhân');
-  const text = files.filter(f => /\.(js|css|html)$/.test(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
-  for (const [label, pattern] of [['Google Analytics', /googletagmanager\.com|google-analytics\.com/], ['Cloudflare Insights', /cloudflareinsights/], ['Google Fonts CSS', /fonts\.googleapis\.com\/css/], ['Next.js runtime', /(?:self|window)\.(?:webpackChunk_N_E|__next_f)|id=["']__NEXT_DATA__["']/]]) {
-    if (pattern.test(text)) problems.push(`dist/ chứa ${label}`);
-  }
+  const trustedAssets = JSON.parse(fs.readFileSync(rel('src/assets/reference.generated.json'), 'utf8')).assets;
+  const violations = new Set(files.filter(f => /\.(js|css|html)$/.test(f)).flatMap(f => auditBuildText(fs.readFileSync(f, 'utf8'), f, trustedAssets)));
+  for (const label of violations) problems.push(`dist/ chứa ${label}`);
 }
 
 // 5. Công cụ xuất video.
@@ -152,7 +194,7 @@ const chrome = browserPath();
 if (!chrome || !fs.existsSync(chrome)) problems.push('Không tìm thấy Chromium cho bộ xuất video (npx playwright install chromium hoặc đặt CHROMIUM_PATH)');
 
 const summary = rows.filter(r => r.visual === 'đạt').length;
-console.log(`Bảng nghiệm thu: ${summary}/${rows.length} dòng đạt pixel; ${rows.filter(r => r.review === 'đã duyệt').length} dòng đã duyệt bằng mắt → tests/visual/parity-manifest.json`);
+console.log(`Bảng nghiệm thu: ${summary}/${rows.length} dòng đạt pixel; ${timerRows.length} dòng phụ thuộc bộ hẹn giờ (${timerRows.length - pendingTimers.length} đã nghiệm thu); ${rows.filter(r => r.review === 'đã duyệt').length} dòng đã duyệt bằng mắt → tests/visual/parity-manifest.json`);
 for (const n of notes) console.log('Ghi chú:', n);
 if (problems.length) {
   console.error(`\nChưa đủ điều kiện bàn giao (${problems.length} vấn đề):`);

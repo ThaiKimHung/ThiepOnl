@@ -5,12 +5,13 @@ import openers from './generated/openers.json';
  * (scripts/extract-opener-states.mjs). Khoá phần tử: thẻ + lớp nguồn đầu tiên (có "__") + thứ tự
  * trong bìa theo thứ tự tài liệu — cùng thuật toán với script quan sát.
  */
-type Change = { key: string; add?: string[]; remove?: string[]; on?: string | null; removed?: boolean };
+/** early: nguồn áp ngay khi màn mở bắt đầu rời đi (vd style_go), còn lại áp lúc màn mở được gỡ. */
+type Change = { key: string; add?: string[]; remove?: string[]; on?: string | null; removed?: boolean; early?: boolean };
 type Entry = { kind: 'gate' | 'opener'; changes: Change[]; leaveMs?: number };
 const data = openers as unknown as Record<string, Entry>;
 
 /** Thời gian màn mở rời đi trước khi gỡ (đo trên trang nguồn); mặc định 1,2 giây. */
-export const gateLeaveMs = (id: string) => (data[id]?.kind === 'gate' && data[id].leaveMs ? data[id].leaveMs! : 1200);
+export const gateLeaveMs = (id: string) => (data[id]?.kind === 'gate' && data[id].leaveMs ? data[id].leaveMs! : 4000);
 export const gateHeroChanges = (id: string) => (data[id]?.kind === 'gate' ? data[id].changes : []);
 
 function keyed(hero: Element): Map<string, Element> {

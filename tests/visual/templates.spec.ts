@@ -2,13 +2,14 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { buildFingerprint } from '../../scripts/lib/parity-evidence.mjs';
+import { buildFingerprint, timerAcceptance } from '../../scripts/lib/parity-evidence.mjs';
 
 /**
  * So sánh 41 mẫu với baseline chụp độc lập từ kho nguồn (scripts/capture-reference-baselines.mjs):
  * bìa đóng, sau khi mở (màn mở hoặc nút mở trong bìa) và sau khi cuộn 1–3 màn hình. Thao tác
  * tái hiện đúng cột `action` của manifest. Lọc trạng thái: PARITY_STATES=closed,open,scroll-1. Ngưỡng theo đặc tả: threshold 0,2 và
- * sai khác ≤ 1% pixel. Không che vùng nào: danh sách vùng bất định hiện để trống.
+ * sai khác ≤ 1% pixel. Không che vùng nào. Dòng có ảnh tự đổi vẫn được so sánh/lưu ảnh;
+ * kết quả pixel chỉ tham khảo, cần E2E hành vi và duyệt mắt riêng trong check-release.
  * Kết quả từng dòng ghi vào test-results/template-parity để check-release tổng hợp.
  */
 type Row = { id: string; viewport: { width: number; height: number }; state: string; baseline: string; baselineSha256: string; error?: string; action?: string };
@@ -81,15 +82,19 @@ for (const [label, group] of groups) {
         const match = message.match(/ratio ([0-9.]+) of all image pixels/); ratio = match ? Number(match[1]) : null;
       }
       const buildUnchanged = fingerprint === buildFingerprint(path.resolve('dist'));
-      const valid = passed && external.length === 0 && buildUnchanged;
+      const integrityPassed = external.length === 0 && buildUnchanged;
+      const valid = passed && integrityPassed;
+      const timer = timerAcceptance(current);
       fs.mkdirSync(resultDir, { recursive: true });
       fs.writeFileSync(files.get(state)!, JSON.stringify({
         id: current.id, viewport: current.viewport, state, baseline: current.baseline, baselineSha256: current.baselineSha256,
         buildFingerprint: buildUnchanged ? fingerprint : null, localImage: path.relative(process.cwd(), imagePath), localSha256,
-        passed: valid, diffRatio: ratio, maxRatio: MAX_RATIO, external: [...external], e2e: 'chờ kiểm chứng',
+        passed: valid, integrityPassed, acceptanceMode: timer?.mode || 'pixel', acceptanceNote: timer?.reason,
+        diffRatio: ratio, maxRatio: MAX_RATIO, external: [...external], e2e: 'chờ kiểm chứng',
         error: message ? message.split('\n').slice(0, 3).join(' ') : undefined, checkedAt: new Date().toISOString(),
       }, null, 2));
-      if (!valid) errors.push(`${state}: ${message || (!buildUnchanged ? 'build thay đổi' : 'tài nguyên ngoài')}`);
+      if (timer) test.info().annotations.push({ type: 'timer-review', description: `${state}: ${timer.reason} — nghiệm thu bằng E2E hành vi và duyệt bằng mắt` });
+      if (!integrityPassed || (!timer && !passed)) errors.push(`${state}: ${message || (!buildUnchanged ? 'build thay đổi' : 'tài nguyên ngoài')}`);
     };
     const max = Math.max(...group.map(r => rank(r.state)));
     await capture('closed');
@@ -109,7 +114,12 @@ for (const [label, group] of groups) {
         await page.evaluate(() => document.fonts.ready);
       }
       if (rows.some(r => r.id === row.id && r.viewport.width === row.viewport.width && r.viewport.height === row.viewport.height && r.state === 'open')) await capture('open');
+      // Như capture-reference-baselines.mjs: luôn bấm Shift trước khi cuộn (huỷ tự cuộn; tương tác đầu → nhạc phát).
+      await page.keyboard.press('Shift');
       for (let step = 1; step <= max - 1; step++) {
+        // Ảnh cuộn được chụp ở phiên khác ảnh đóng: đồng hồ theo đúng lúc chụp trạng thái này (đếm ngược).
+        const at = rows.find(r => r.id === row.id && r.viewport.width === row.viewport.width && r.viewport.height === row.viewport.height && r.state === `scroll-${step}`) as (Row & { capturedAt?: string }) | undefined;
+        if (at?.capturedAt) await page.clock.setSystemTime(new Date(Date.parse(at.capturedAt) - 1800));
         await page.evaluate(n => { const el = document.querySelector('.ref-shell') as HTMLElement; el.scrollTo({ top: n * window.innerHeight, behavior: 'instant' as ScrollBehavior }); }, step);
         await page.waitForTimeout(1800);
         await capture(`scroll-${step}`);

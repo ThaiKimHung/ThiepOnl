@@ -27,7 +27,7 @@ class P(HTMLParser):
 
 ALLOWED = ['class','src','alt','width','height','viewbox','fill','stroke','d','points','cx','cy','r','x','y','x1','x2','y1','y2','rx','ry','opacity','preserveaspectratio','xmlns','aria-hidden','style','data-edit','data-src-tag','id','href','hidden','transform','stroke-width','stroke-opacity','stroke-linecap','stroke-linejoin','stroke-dasharray','stroke-dashoffset','stroke-miterlimit','fill-opacity','fill-rule','clip-rule','clip-path','mask','filter','offset','stop-color','stop-opacity','pathlength','text-anchor','dominant-baseline','font-size','font-family','font-style','font-weight','letter-spacing','dx','dy','stddeviation','flood-color','flood-opacity','vector-effect','patternunits','patterntransform','patterncontentunits','gradientunits','gradienttransform','spreadmethod','fx','fy','startoffset','textlength','lengthadjust','maskunits','clippathunits']
 # Thuộc tính thêm cho phần nội dung (form thật, vai trò, hiệu ứng nguồn dựa trên [data-fx]).
-SECTION_ATTRS = ['name','type','placeholder','maxlength','min','max','rows','role','aria-checked','aria-selected','aria-expanded','aria-haspopup','aria-label','aria-live','inputmode','autocomplete','tabindex','title','data-fx','data-fx-stagger','checked','selected','value','data-href','data-ref-role','data-edit-photo']
+SECTION_ATTRS = ['name','type','placeholder','maxlength','min','max','rows','role','aria-checked','aria-selected','aria-expanded','aria-haspopup','aria-label','aria-live','inputmode','autocomplete','tabindex','title','data-fx','data-fx-stagger','data-fx-split','data-fx-delay','checked','selected','value','data-href','data-ref-role','data-edit-photo']
 LINK_RE = re.compile(r'^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.|calendar\.google\.com)')
 
 def clean(n, section=False):
@@ -46,8 +46,8 @@ def clean(n, section=False):
     if t == 'a': t = 'span'; a['data-src-tag'] = 'a'
     elif t == 'button': a['data-src-tag'] = 'button'
     if t in ['script','style','iframe','form','audio','video','input','textarea','select']: return None
-  allowed = ALLOWED + SECTION_ATTRS if section else ALLOWED
-  a = {k: v for k, v in a.items() if (k in allowed or k in ('data-on', 'data-opener', 'data-music-toggle', 'data-ref-nopad')) and v is not None and not (k == 'href' and not v.startswith('#'))}
+  allowed = ALLOWED + SECTION_ATTRS if section else ALLOWED + ['data-fx','data-fx-delay','data-fx-stagger','data-fx-split']
+  a = {k: v for k, v in a.items() if (k in allowed or k in ('data-on', 'data-opener', 'data-music-toggle', 'data-ref-nopad', 'data-fx-parallax')) and v is not None and not (k == 'href' and not v.startswith('#'))}
   # Không mang giá trị mẫu của ô chữ (tên khách mẫu…) vào thiệp thật; chỉ giữ số người và giá trị lựa chọn.
   if 'value' in a and not (t == 'option' or (t == 'input' and (a.get('name') == 'count' or a.get('type') in ('radio','checkbox')))): del a['value']
   return {'t': t, 'a': a, 'c': [v for c in n['c'] if (v := clean(c, section)) is not None]}
@@ -159,10 +159,36 @@ for it in json.load(open('research/invio-assets/reference-data.json'))['template
   # Bìa sau khi bấm nút mở trong bìa ([data-opener]), quan sát từ trang nguồn lưu trữ (scripts/extract-opener-states.mjs).
   gate_open = None
   gpath = 'src/templates/generated/opened-gate/' + it['id'] + '.html'
-  if os.path.exists(gpath):
+  if os.path.exists(gpath) and gate is not None:
+    # Không dùng DOM đã qua runtime (SplitText tách ký tự…): lấy màn mở gốc và chỉ thêm các lớp trạng thái mới.
     q = P(); q.feed('<div class="tpl-root">' + open(gpath).read() + '</div>')
     first = next((n for n in q.root['c'] if isinstance(n, dict)), None)
-    if first: gate_open = clean(first)
+    def els(n):
+      if isinstance(n, str): return []
+      return [n] + sum((els(c) for c in n['c']), [])
+    def base(n):
+      cl = (n['a'].get('class') or '').split()
+      return next((c for c in cl if '__' in c), cl[0] if cl else '')
+    ssr_classes = set(c for e in els(gate) for c in (e['a'].get('class') or '').split())
+    adds = []
+    for e in els(first) if first else []:
+      extra = [c for c in (e['a'].get('class') or '').split() if c not in ssr_classes]
+      if extra: adds.append((base(e), extra))
+    gate_open = clean(json.loads(json.dumps(gate)))
+    # Phần tử nguồn gỡ sau khi mở (vd dòng gợi ý "Chạm vào phong bì…"): lớp nguồn của nó không còn trong DOM đã mở.
+    opened_bases = set(base(e) for e in els(first)) if first else set()
+    def prune(n):
+      if isinstance(n, str): return n
+      b = base(n)
+      if '__' in b and b not in opened_bases: return None
+      n['c'] = [x for x in (prune(c) for c in n['c']) if x is not None]
+      return n
+    gate_open = prune(gate_open)
+    used = set()
+    for b, extra in adds:
+      for k, e in enumerate(els(gate_open)):
+        if k in used or base(e) != b: continue
+        e['a']['class'] = ((e['a'].get('class') or '') + ' ' + ' '.join(extra)).strip(); used.add(k); break
   hero_open = None
   opened_path = 'src/templates/generated/opened-hero/' + it['id'] + '.html'
   if os.path.exists(opened_path):
@@ -214,6 +240,8 @@ for(const [id,item] of Object.entries(data)){item.rootStyle=(item.rootStyle||'')
 // Lớp do bộ dựng tự tạo (bảng gửi lời chúc/xác nhận, hộp quà) theo đúng markup thư viện lx-* của nguồn.
 const SYNTH_CLASSES='lx-sheet lx-sheet-bg lx-sheet-in lx-sheet-grip lx-sheet-x is-open lx-form lx-choice lx-msg lx-note lx-btn lx-submit tx-side tx-side-b on lx-gift lx-tabs lx-gift-card lx-qr lx-acc lx-copy lx-two'.split(' ');
 // Lớp trạng thái do runtime nguồn thêm khi phần tử cuộn tới (không có trong DOM tĩnh).
+// Lớp nháy của widget xoay ảnh (src/templates/shared/rotation.tsx), runtime nguồn bật/tắt theo hẹn giờ.
+const ROTATION_CLASSES={'nhung-hy':['style_flashOn__W1ALK'],'o-liu':['style_flashOn__OkCR3']};
 const STATE_RE=/^(style_on__|is-on$|style_in__|is-in$|style_show__)/;
 const CONTROL_TAGS=new Set(['button','input','label','select','option','textarea','form','fieldset']);
 function indexNodes(roots){
@@ -226,16 +254,19 @@ function revealPairs(item,sheets){
  const els=indexNodes(sectionRoots);const dom=new Set(els.flatMap(e=>e.cls));
  const byClass=new Map();for(const e of els)for(const c of e.cls){if(!byClass.has(c))byClass.set(c,[]);byClass.get(c).push(e);}
  const pairs=new Set();
- const add=(e,state)=>{if(e&&!e.control&&e.cls.length)pairs.add(JSON.stringify([e.cls[0],state]));};
+ const add=(e,state)=>{if(e&&!e.control&&e.cls.length&&!e.cls.includes(state))pairs.add(JSON.stringify([e.cls[0],state]));};
  for(const root of sheets)root.walkRules(r=>{
   if(r.parent.type==='atrule'&&/keyframes/.test(r.parent.name))return;
   for(const sel of r.selectors){
    const compounds=sel.replace(/:not\([^)]*\)/g,'').replace(/::?[\w-]+(\([^)]*\))?/g,'').split(/\s*[>+~]\s*|\s+/).filter(Boolean);
    compounds.forEach((comp,i)=>{
     const cls=[...comp.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map(m=>m[1]);
-    for(const state of cls.filter(c=>STATE_RE.test(c)&&!dom.has(c))){
+    for(const state of cls.filter(c=>STATE_RE.test(c))){
+     // Lớp trạng thái có sẵn trong DOM tĩnh ở phần tử khác (vd nút lựa chọn style_on mặc định) vẫn là lớp runtime ở đây;
+     // chỉ bỏ khi chính các phần tử đích đã mang nó (trạng thái bật/tắt, không phải hiện khi cuộn).
+     const fixed=c=>(byClass.get(c)||[]).some(e=>e.cls.includes(state));
      const self=cls.filter(c=>c!==state&&dom.has(c));
-     if(self.length){for(const c of self)for(const e of byClass.get(c))add(e,state);continue;}
+     if(self.length){if(!self.some(fixed))for(const c of self)for(const e of byClass.get(c))add(e,state);continue;}
      // ".on .x" / ".on>.x": lớp trạng thái nằm ở tổ tiên gần nhất có khe lớp động (class kết thúc bằng khoảng trắng).
      for(const later of compounds.slice(i+1))for(const c of [...later.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map(m=>m[1]).filter(c=>dom.has(c)))for(const e of byClass.get(c)){
       let a=e.parent;while(a&&!(a.dyn&&!a.control))a=a.parent;
@@ -245,16 +276,31 @@ function revealPairs(item,sheets){
    });
   }
  });
+ // Lớp trạng thái đứng riêng trong CSS mà runtime nguồn thêm khi phần tử hiện ra (vd o-liu: style_flower__ → style_flowerOn__,
+ // IntersectionObserver ngưỡng .3, chunk 2076). Không dùng luật chung /On__/: style_flashOn là hiệu ứng nháy, không phải trạng thái hiện.
+ const EXTRA=[[/^style_flower__/,/^style_flowerOn__/],[/^style_mai__/,/^style_maiOn__/],[/^style_fan__/,/^style_fanOn__/]];
+ for(const root of sheets)root.walkRules(r=>{for(const sel of r.selectors)for(const m of sel.matchAll(/\.([a-zA-Z_][\w-]*)/g))for(const [el,st] of EXTRA)if(st.test(m[1])&&!dom.has(m[1]))for(const e of els)if(e.cls.some(c=>el.test(c)))add(e,m[1]);});
  return [...pairs].map(p=>JSON.parse(p));
 }
 let output=''; const fontRules=new Set();
+const openerStates=JSON.parse(fs.readFileSync('src/templates/generated/openers.json','utf8'));
 for(const [id,item] of Object.entries(data)){
  let classes=new Set(item.rootClass.split(/\s+/));
  function walk(n){if(typeof n==='string')return;for(const c of (n.a.class||'').split(/\s+/))classes.add(c);n.c.forEach(walk)}walk(item.hero);if(item.heroOpen)walk(item.heroOpen);if(item.gateOpen)walk(item.gateOpen);if(item.gate)walk(item.gate);for(const l of item.layout||[])if(l.node)walk(l.node);for(const cls of Object.values(item.sectionClasses))for(const c of cls.split(/\s+/))classes.add(c);
  if([...classes].some(c=>c.startsWith('lx-')))SYNTH_CLASSES.forEach(c=>classes.add(c));
  let prefix=`[data-reference-template="${id}"]`;
  const sheets=[...new Set(item.styles)].map(file=>({file,path:'research/invio-assets/files/invio.click'+file})).filter(s=>fs.existsSync(s.path)).map(s=>({...s,root:postcss.parse(fs.readFileSync(s.path,'utf8'))}));
+ // Thanh tương tác dựng động: form bị lược khỏi DOM lưu trữ nhưng các lớp của component vẫn cần CSS nguồn.
+ if(classes.has('ib')){
+  classes.add('is-on');
+  for(const {root} of sheets)root.walkRules(r=>{for(const sel of r.selectors)for(const m of sel.matchAll(/\.(ib(?:-[\w-]+)?)(?![\w-])/g))classes.add(m[1]);});
+ }
  item.revealPairs=revealPairs(item,sheets.map(s=>s.root));
+ // Giữ CSS của lớp trạng thái do runtime thêm (luật đứng riêng như .style_flowerOn{opacity:1}).
+ for(const [,st] of item.revealPairs)classes.add(st);
+ for(const c of ROTATION_CLASSES[id]||[])classes.add(c);
+ // Lớp nguồn thêm vào bìa khi mở màn mở (openers.json): giữ cả luật đứng riêng, vd .style_go{--g:1.25s} đặt độ trễ hoạt ảnh bìa.
+ for(const change of openerStates[id]?.kind==='gate'?openerStates[id].changes:[])for(const c of change.add||[])if(/^style_/.test(c))classes.add(c);
  for(const {file,root} of sheets){
   root.walkAtRules(r=>{if(!['media','supports','keyframes','-webkit-keyframes','font-face'].includes(r.name))r.remove()});
   root.walkRules(r=>{

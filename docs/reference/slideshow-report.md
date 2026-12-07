@@ -1,7 +1,14 @@
-# Báo cáo trình chiếu
+# Báo cáo trình chiếu — cập nhật 03/12/2026
 
-Metadata tham chiếu được lưu cục bộ: 28 bố cục, 10 mẫu, 8 gói hiệu ứng, 21 ID chuyển cảnh, 19 kiểu chữ và nền video. Schema V2 giữ lớp chữ, sticker, crop và dữ liệu cấu hình cũ; editor lưu qua draft có revision. Xem trước và xuất dùng cùng renderer theo timestamp; ảnh và video nền lỗi được báo thay vì âm thầm bỏ qua. Nhạc xem trước không khởi động lại mỗi khi chuỗi ảnh lặp. Năm bản synth dựng từ melody/hợp âm nguồn bằng OfflineAudioContext, xuất WAV cho preview và ghép video.
+Metadata tham chiếu được lưu cục bộ: 28 bố cục, 10 preset, 8 gói hiệu ứng, 21 ID chuyển cảnh và 19 mục kiểu chữ. Schema V2 giữ lớp chữ, sticker, crop và cấu hình cũ; editor lưu qua draft có revision. Xem trước và xuất dùng cùng renderer theo timestamp; lỗi ảnh/video/font/nhạc được báo thay vì âm thầm bỏ qua.
 
-Renderer V2 hiện vẽ các slot, khung, mask tim/vòm, text, sticker, chuyển động và hiệu ứng nền; các bố cục ngoài nhóm legacy vẫn chủ yếu dùng hình học lưới gần đúng. Các ID chuyển cảnh nguồn được ánh xạ sang hiệu ứng Canvas hiện có, không phải shader nguồn. Typography, preset opening, kéo thả trên thiết bị cảm ứng và các bố cục/chuyển cảnh chưa được đối chiếu đầy đủ với nguồn. Vì vậy không thể khẳng định tương đương hình ảnh hoặc hoàn tất mọi tiêu chí S1–S2. Cần kiểm thử screenshot 28 bố cục × 3 tỉ lệ và kiểm thử media lỗi, seek, touch, keyboard, MP4 trước khi nghiệm thu.
+Bộ đối chiếu nguồn hiện gồm:
 
-Kiểm thử hợp đồng schema/commands/font/synth: 10 test đạt tại thời điểm thực hiện. `npm run typecheck` đạt. `npm run build` đạt sau các thay đổi synth và editor (có cảnh báo chunk lớn của Vite). Kiểm thử Chromium bằng cấu hình mặc định bị SIGABRT trong sandbox khi khởi chạy; cấu hình máy chủ/cached Chromium do agent tích hợp cung cấp đã chạy thử nghiệm lưu/reload V2 thành công trước các thay đổi giao diện sau đó.
+- 84 ảnh tĩnh: 28 layout × ba tỷ lệ, với preset `co-dien`, gói `hien-dai` và nội dung demo đã ghi trong manifest.
+- 117 mốc chuyển động: 21 chuyển cảnh × ba mốc; tám gói hiệu ứng × ba mốc; năm lựa chọn chuyển động/tự chọn × hai loại cảnh × ba mốc.
+
+Baseline được lấy độc lập từ runtime nguồn lưu trữ, không chụp renderer local làm chuẩn. Các test giữ nguyên threshold 0,2 và mức khác tối đa 1%, không che vùng ảnh. Sau sửa phần bằng chứng, PNG được lưu là đúng ảnh đem so sánh, cùng hash ảnh/renderer/schema và fingerprint build trước/sau. File tổng hợp ở `test-results/slideshow-parity/`, `test-results/slideshow-motion-parity/` và `tests/visual/parity-manifest.json`.
+
+Bộ E2E còn kiểm 28 layout × ba tỷ lệ, 21 shader phải biên dịch/vẽ thật, tua ngược trả cùng frame, lưu/reload cấu hình nâng cao, xuất mặc định sau khi lưu và lỗi tải font. Luồng dữ liệu chung kiểm trình chiếu không mất cấu hình khi sửa module khác.
+
+Đây là bằng chứng cho nội dung và mốc đã ghi, không tự chứng minh mọi chuỗi của 10 preset hoặc mọi tổ hợp text/sticker/crop/thiết bị. Các ảnh và mốc chuyển động vẫn cần người duyệt; không tự gắn nhãn hoàn tất S1/S2 chỉ từ tổng số test. Xem [release-evidence.md](release-evidence.md) để chạy lại và kiểm hiệu lực bằng chứng.

@@ -8,6 +8,7 @@ import type { CardMode } from '../../card/ctx';
 import { templates, useReferenceRenderer, type RefNode, type RenderState } from './ReferenceHero';
 import { bindText, sourceView, weddingView, type SourceData, type View } from '../bind';
 import { ReferenceGallery } from './ReferenceGallery';
+import { rotationHook } from './rotation';
 
 /*
  * Phần nội dung của mẫu tham chiếu: dựng đúng DOM/CSS nguồn rồi gắn dữ liệu thiệp thật.
@@ -51,6 +52,7 @@ export function ReferenceProvider({ children }: { children: ReactNode }) {
   return <RefCtx.Provider value={value}>{children}</RefCtx.Provider>;
 }
 const useRef_ = () => useContext(RefCtx);
+export const useReferenceInteractive = useRef_;
 
 // ───────────── Tiện ích cây nút ─────────────
 const isEl = (n: RefNode | string): n is RefNode => typeof n !== 'string';
@@ -369,6 +371,9 @@ function useSectionRenderer() {
     const sub = (extra: Record<string, unknown>): RenderState => ({ ...st, scope: { ...scope, ...extra, skip: node } });
     const a = node.a;
     if (hasClass(node, 'style_album__AJZtT')) return <ReferenceGallery key={key} node={node} st={st} render={render} propsOf={propsOf} />;
+    // Quạt ảnh/album xoay của nhung-hy và o-liu.
+    const rotating = rotationHook(node, key, st, { w, mode, render, propsOf });
+    if (rotating !== undefined) return rotating;
     // Vai trò của nhánh (để biết nút "mở hộp quà" thuộc phần quà) và ngày của sự kiện trong nhánh.
     if (a['data-ref-role'] && scope.role !== a['data-ref-role']) return render(node, key, { ...st, scope: { ...scope, role: a['data-ref-role'], hasQr: 'data-ref-hasqr' in a } });
     if (a['data-ref-date'] && st.dateISO !== a['data-ref-date']) return render(node, key, { ...st, dateISO: a['data-ref-date'] });
@@ -376,7 +381,7 @@ function useSectionRenderer() {
     if (scope.form) return formHook(node, key, st, scope.form as FormScope, render, propsOf);
     if ('data-ref-wishlist' in a) return <WishList key={key} node={node} st={sub({})} render={render} />;
     if ('data-ref-gifttabs' in a) return <GiftTabs key={key} node={node} st={sub({})} render={render} />;
-    if (a.role === 'timer' || hasClass(node, 'lx-cd')) return <RefCountdown key={key} node={node} st={sub({})} render={render} />;
+    if (a.role === 'timer' || hasClass(node, 'lx-cd') || isDashCountdown(node)) return <RefCountdown key={key} node={node} st={sub({})} render={render} />;
     if (a['data-ref-qr']) return <GiftQr key={key} node={node} st={st} render={render} propsOf={propsOf} />;
     if (scope.giftSide !== undefined) {
       const g = scope as { giftSide: Side; setGiftSide: (s: Side) => void; copied: boolean; setCopied: (v: boolean) => void };
@@ -442,6 +447,9 @@ export function ReferenceSection({ id, index }: { id: string; index: number }) {
 }
 
 // ───────────── Đếm ngược ─────────────
+const dashCount = (n: RefNode): number => n.c.reduce((k, c) => k + (typeof c === 'string' ? (c.trim() === '--' ? 1 : 0) : dashCount(c)), 0);
+/** Đếm ngược không có role=timer: phần tử thấp nhất chứa ≥4 ô "--" theo bội số 4 (ngày giờ phút giây). */
+const isDashCountdown = (n: RefNode) => { const k = dashCount(n); return k >= 4 && k % 4 === 0 && !n.c.some((c) => typeof c !== 'string' && dashCount(c) >= 4); };
 function RefCountdown({ node, st, render }: { node: RefNode; st: RenderState; render: RenderFn }) {
   const { w, mode } = useCard();
   const target = parseISO(w.mainDate, w.mainTime)?.getTime() || 0;
@@ -454,10 +462,12 @@ function RefCountdown({ node, st, render }: { node: RefNode; st: RenderState; re
   const diff = Math.max(0, target - now);
   const values = [Math.floor(diff / 864e5), Math.floor((diff / 36e5) % 24), Math.floor((diff / 6e4) % 60), Math.floor((diff / 1e3) % 60)];
   let i = 0;
+  // Một số mẫu tách mỗi ô thành nhiều chữ số/lớp lật (vd hy-su-vintage 3 phần mỗi ô).
+  const per = Math.max(1, Math.floor(dashCount(node) / 4));
   // data-ref-nopad: dòng chữ đếm ngược dùng số không đệm (nguồn: Number(d)); hết hạn thì nguồn không hiện dòng này.
   const nopad = node.a['data-ref-nopad'] !== undefined;
   if (nopad && diff === 0) return null;
-  return <>{render(node, 'cd', { ...st, text: (v) => (v.trim() === '--' ? (nopad ? String(values[i++] ?? 0) : String(values[i++] ?? 0).padStart(2, '0')) : undefined) })}</>;
+  return <>{render(node, 'cd', { ...st, text: (v) => (v.trim() === '--' ? (nopad ? String(values[Math.floor(i++ / per)] ?? 0) : String(values[Math.floor(i++ / per)] ?? 0).padStart(2, '0')) : undefined) })}</>;
 }
 
 // ───────────── Danh sách lời chúc ─────────────
