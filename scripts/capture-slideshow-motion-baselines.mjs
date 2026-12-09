@@ -79,11 +79,11 @@ try {
  const cases=[];
  for (const id of transitions) {
   const duration=Math.min(config.durations[id]??1.28,2.25);
-  for (const progress of [0,.5,1]) cases.push({group:'transition',id,progress,time:5+duration*progress,transitionDuration:duration,effect:'khong',motion:'still',kind:'card'});
+  for (const progress of [0,.25,.5,.75,1]) cases.push({group:'transition',id,progress,time:5+duration*progress,transitionDuration:duration,effect:'khong',motion:'still',kind:'card'});
  }
  for (const effect of config.effectPacks) for(const time of [0,3,10]) cases.push({group:'effect',id:effect.id,effect:effect.id,time,motion:'still',kind:'card'});
  for (const kind of ['card','photo']) for (const motion of ['in','out','left','right','auto']) for(const time of [0,5,10]) cases.push({group:'motion',id:`${kind}-${motion}`,effect:'khong',kind,motion,time});
- if(cases.length!==117 || transitions.some(id=>!config.transitionSpecs[id])) throw Error('Missing transition definitions or cases');
+ if(cases.length!==159 || transitions.some(id=>!config.transitionSpecs[id])) throw Error('Missing transition definitions or cases');
  await page.evaluate(() => {
   const canvas=document.createElement('canvas');canvas.id='__source_motion_canvas';Object.assign(canvas.style,{position:'fixed',left:'0',top:'0',zIndex:'2147483647',width:'480px',height:'270px'});document.body.append(canvas);
   window.__motionEngine=new window.__sourceBaseline.en(canvas,480,270);

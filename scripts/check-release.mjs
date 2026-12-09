@@ -157,7 +157,7 @@ fs.writeFileSync(rel('tests/visual/parity-manifest.json'), JSON.stringify({
     'Màn quản trị/tài khoản sau đăng nhập của nguồn chưa từng được quan sát: không có baseline, không gắn nhãn pixel-perfect.',
     'Mobile hẹp 360×800 chỉ kiểm tràn ngang, không có baseline nguồn.',
     'Baseline LED hiện đối chiếu nền tại các mốc 0/3/10/20 giây; chưa chứng minh typography, monogram và mọi trạng thái chữ luân phiên.',
-    'Slideshow được đối chiếu theo 84 ảnh và 117 checkpoint đã ghi trong manifest; chưa chứng minh mọi chuỗi preset và mọi tổ hợp chữ/sticker/crop.',
+    'Slideshow được đối chiếu theo 84 ảnh và 159 checkpoint đã ghi trong manifest; chưa chứng minh mọi chuỗi preset và mọi tổ hợp chữ/sticker/crop.',
   ],
   summary: { rows: rows.length, passed: rows.filter(r => r.visual === 'đạt').length, failed: failed.length, notRun: missingResults.length,
     timerDependent: timerRows.length, timerCaptured: timerRows.filter(r => r.visual !== 'chưa chạy').length,

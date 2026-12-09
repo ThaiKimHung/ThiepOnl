@@ -29,7 +29,7 @@
       "height": 270
     }
   ],
-  "capturedAt": "2026-12-02T16:57:38.605Z",
+  "capturedAt": "2026-12-09T13:23:07.913Z",
   "scenes": [
     {
       "group": "transition",
@@ -105,6 +105,77 @@
     {
       "group": "transition",
       "id": "fade",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "fade"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-fade-p0.25.png",
+      "sha256": "04d4457f2c9d3f1e4c41da1ed9c7812aadf03b8958269b1a6a3c997e7d6c3bb5"
+    },
+    {
+      "group": "transition",
+      "id": "fade",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -172,6 +243,77 @@
       "styleId": "khong",
       "baseline": "transition-fade-p0.5.png",
       "sha256": "ee4d51adf4c3ab88f3169d83d003f97f5621bb08a2ede52709894037987308d1"
+    },
+    {
+      "group": "transition",
+      "id": "fade",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "fade"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-fade-p0.75.png",
+      "sha256": "1dd73a9ead026013ca4e3fa9ec79b46ed0fac56075fa7e2e3244f1b100031823"
     },
     {
       "group": "transition",
@@ -318,6 +460,77 @@
     {
       "group": "transition",
       "id": "Shutter",
+      "progress": 0.25,
+      "time": 5.45,
+      "transitionDuration": 1.8,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.8
+        ],
+        "transSec": 1.8,
+        "total": 10,
+        "trans": [
+          null,
+          "Shutter"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Shutter-p0.25.png",
+      "sha256": "2eeb87780bdd8c187a555196b47477334aa98ccaed7fe2d195f84e6d0fd4c27e"
+    },
+    {
+      "group": "transition",
+      "id": "Shutter",
       "progress": 0.5,
       "time": 5.9,
       "transitionDuration": 1.8,
@@ -385,6 +598,77 @@
       "styleId": "khong",
       "baseline": "transition-Shutter-p0.5.png",
       "sha256": "b50ce741e0a5b893469b00d9923b70661263a7501c4619457db999eff56805bc"
+    },
+    {
+      "group": "transition",
+      "id": "Shutter",
+      "progress": 0.75,
+      "time": 6.35,
+      "transitionDuration": 1.8,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.8
+        ],
+        "transSec": 1.8,
+        "total": 10,
+        "trans": [
+          null,
+          "Shutter"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Shutter-p0.75.png",
+      "sha256": "6c9cb9ff0e1c4732fb7377f7e9f745809c6f068829e2698ec513c2338e2aff59"
     },
     {
       "group": "transition",
@@ -531,6 +815,77 @@
     {
       "group": "transition",
       "id": "Pop",
+      "progress": 0.25,
+      "time": 5.35,
+      "transitionDuration": 1.4,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.4
+        ],
+        "transSec": 1.4,
+        "total": 10,
+        "trans": [
+          null,
+          "Pop"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Pop-p0.25.png",
+      "sha256": "c4458ed7540a8d6ef7b06d0265b9cf97270cf9b3342db482fc9af4ede2e3e9f5"
+    },
+    {
+      "group": "transition",
+      "id": "Pop",
       "progress": 0.5,
       "time": 5.7,
       "transitionDuration": 1.4,
@@ -598,6 +953,77 @@
       "styleId": "khong",
       "baseline": "transition-Pop-p0.5.png",
       "sha256": "f4b1600400e3392aca73b56fea7ecbf5a6b2f77477d655772664f5c152516bc7"
+    },
+    {
+      "group": "transition",
+      "id": "Pop",
+      "progress": 0.75,
+      "time": 6.05,
+      "transitionDuration": 1.4,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.4
+        ],
+        "transSec": 1.4,
+        "total": 10,
+        "trans": [
+          null,
+          "Pop"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Pop-p0.75.png",
+      "sha256": "53e1835e745500f6fa40b5eca022c1265f01a3b6dfc081e18081b91e541396a8"
     },
     {
       "group": "transition",
@@ -744,6 +1170,77 @@
     {
       "group": "transition",
       "id": "BookOpen",
+      "progress": 0.25,
+      "time": 5.5,
+      "transitionDuration": 2,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          2
+        ],
+        "transSec": 2,
+        "total": 10,
+        "trans": [
+          null,
+          "BookOpen"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-BookOpen-p0.25.png",
+      "sha256": "4ff1a46363a528d0181004acd684e159193bf61d20d697b462492c25769c2d52"
+    },
+    {
+      "group": "transition",
+      "id": "BookOpen",
       "progress": 0.5,
       "time": 6,
       "transitionDuration": 2,
@@ -811,6 +1308,77 @@
       "styleId": "khong",
       "baseline": "transition-BookOpen-p0.5.png",
       "sha256": "a1cef8e1c6b57ca3a3e22aa041f87e77f6a2cbfc12c5e1bb498e9e9fa2275adf"
+    },
+    {
+      "group": "transition",
+      "id": "BookOpen",
+      "progress": 0.75,
+      "time": 6.5,
+      "transitionDuration": 2,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          2
+        ],
+        "transSec": 2,
+        "total": 10,
+        "trans": [
+          null,
+          "BookOpen"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-BookOpen-p0.75.png",
+      "sha256": "e00022e8f8aea584c075efdf9d032b1a625ad7809e0aa5a6be8c968a20890ae0"
     },
     {
       "group": "transition",
@@ -957,6 +1525,77 @@
     {
       "group": "transition",
       "id": "CardSlide",
+      "progress": 0.25,
+      "time": 5.5,
+      "transitionDuration": 2,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          2
+        ],
+        "transSec": 2,
+        "total": 10,
+        "trans": [
+          null,
+          "CardSlide"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-CardSlide-p0.25.png",
+      "sha256": "1fc0740e378817ab4ad2da3f7f9aaf4c7df814909a413517a2501005ca72e90d"
+    },
+    {
+      "group": "transition",
+      "id": "CardSlide",
       "progress": 0.5,
       "time": 6,
       "transitionDuration": 2,
@@ -1024,6 +1663,77 @@
       "styleId": "khong",
       "baseline": "transition-CardSlide-p0.5.png",
       "sha256": "710e323af9a140a7dfd33370243e19ca9a6ce07aba9883c8b66e010d07efb678"
+    },
+    {
+      "group": "transition",
+      "id": "CardSlide",
+      "progress": 0.75,
+      "time": 6.5,
+      "transitionDuration": 2,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          2
+        ],
+        "transSec": 2,
+        "total": 10,
+        "trans": [
+          null,
+          "CardSlide"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-CardSlide-p0.75.png",
+      "sha256": "dba691abcac33953eedeb1b37c417a29d08c21d9dee00f2eba11c48c94ddc0ff"
     },
     {
       "group": "transition",
@@ -1170,6 +1880,77 @@
     {
       "group": "transition",
       "id": "Flash",
+      "progress": 0.25,
+      "time": 5.375,
+      "transitionDuration": 1.5,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.5
+        ],
+        "transSec": 1.5,
+        "total": 10,
+        "trans": [
+          null,
+          "Flash"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Flash-p0.25.png",
+      "sha256": "7663947932c637d7e3cac169946d5a0328ffd688b4eb99ea0f52d8a0781040f8"
+    },
+    {
+      "group": "transition",
+      "id": "Flash",
       "progress": 0.5,
       "time": 5.75,
       "transitionDuration": 1.5,
@@ -1237,6 +2018,77 @@
       "styleId": "khong",
       "baseline": "transition-Flash-p0.5.png",
       "sha256": "862d0cd282abc8a2a449bcedbd734332fa6f72e1e23a4aba145d68dc860bbb94"
+    },
+    {
+      "group": "transition",
+      "id": "Flash",
+      "progress": 0.75,
+      "time": 6.125,
+      "transitionDuration": 1.5,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.5
+        ],
+        "transSec": 1.5,
+        "total": 10,
+        "trans": [
+          null,
+          "Flash"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Flash-p0.75.png",
+      "sha256": "402160158244d1a5565b22924ae851f2f0c4631953137ebe9f026295e599c3ba"
     },
     {
       "group": "transition",
@@ -1383,6 +2235,77 @@
     {
       "group": "transition",
       "id": "Glow",
+      "progress": 0.25,
+      "time": 5.475,
+      "transitionDuration": 1.9,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.9
+        ],
+        "transSec": 1.9,
+        "total": 10,
+        "trans": [
+          null,
+          "Glow"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Glow-p0.25.png",
+      "sha256": "fd8f6a60f3178df0667c3142fb99536cd608c6851659b545e7e98832c8bd95a6"
+    },
+    {
+      "group": "transition",
+      "id": "Glow",
       "progress": 0.5,
       "time": 5.95,
       "transitionDuration": 1.9,
@@ -1450,6 +2373,77 @@
       "styleId": "khong",
       "baseline": "transition-Glow-p0.5.png",
       "sha256": "0273371fe9e99189af8b3176a1a233e7a0491aa54fd985d9b634af4a274759b3"
+    },
+    {
+      "group": "transition",
+      "id": "Glow",
+      "progress": 0.75,
+      "time": 6.425,
+      "transitionDuration": 1.9,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.9
+        ],
+        "transSec": 1.9,
+        "total": 10,
+        "trans": [
+          null,
+          "Glow"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Glow-p0.75.png",
+      "sha256": "44720e4977b8c0e477fb2e0b4105d3170654ed1c27a8c310e8a19032f062df8f"
     },
     {
       "group": "transition",
@@ -1596,6 +2590,77 @@
     {
       "group": "transition",
       "id": "LightSweep",
+      "progress": 0.25,
+      "time": 5.4,
+      "transitionDuration": 1.6,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.6
+        ],
+        "transSec": 1.6,
+        "total": 10,
+        "trans": [
+          null,
+          "LightSweep"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-LightSweep-p0.25.png",
+      "sha256": "af04e980ad5790098274aa1018fcc60e03668a337cd627a7db6dffe80bf04e0f"
+    },
+    {
+      "group": "transition",
+      "id": "LightSweep",
       "progress": 0.5,
       "time": 5.8,
       "transitionDuration": 1.6,
@@ -1663,6 +2728,77 @@
       "styleId": "khong",
       "baseline": "transition-LightSweep-p0.5.png",
       "sha256": "230220c9e141a885f361e8108b5a5a48791c18c23983e6929a8118a4657e3242"
+    },
+    {
+      "group": "transition",
+      "id": "LightSweep",
+      "progress": 0.75,
+      "time": 6.2,
+      "transitionDuration": 1.6,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.6
+        ],
+        "transSec": 1.6,
+        "total": 10,
+        "trans": [
+          null,
+          "LightSweep"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-LightSweep-p0.75.png",
+      "sha256": "f7cea51bba4f604c8ce94ecf590a71dba36519c8284bb6ded3fdc6830e1b60e9"
     },
     {
       "group": "transition",
@@ -1809,6 +2945,77 @@
     {
       "group": "transition",
       "id": "Curtain",
+      "progress": 0.25,
+      "time": 5.5625,
+      "transitionDuration": 2.25,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          2.25
+        ],
+        "transSec": 2.25,
+        "total": 10,
+        "trans": [
+          null,
+          "Curtain"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Curtain-p0.25.png",
+      "sha256": "922211f27a51bfbf9c3b1188b758f18133f58f556de3e1bb46127a0eadd4b056"
+    },
+    {
+      "group": "transition",
+      "id": "Curtain",
       "progress": 0.5,
       "time": 6.125,
       "transitionDuration": 2.25,
@@ -1876,6 +3083,77 @@
       "styleId": "khong",
       "baseline": "transition-Curtain-p0.5.png",
       "sha256": "e88f3ee72ccbebc837c6233bcca9c248f293b8e0cdce7dd3967097ca2276b1cc"
+    },
+    {
+      "group": "transition",
+      "id": "Curtain",
+      "progress": 0.75,
+      "time": 6.6875,
+      "transitionDuration": 2.25,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          2.25
+        ],
+        "transSec": 2.25,
+        "total": 10,
+        "trans": [
+          null,
+          "Curtain"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Curtain-p0.75.png",
+      "sha256": "a5516379c5cb223c1ba83ad46ee4aca79dc24912137e934fbb3771283c067967"
     },
     {
       "group": "transition",
@@ -2022,6 +3300,77 @@
     {
       "group": "transition",
       "id": "FilmBurn",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "FilmBurn"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-FilmBurn-p0.25.png",
+      "sha256": "c979ee7099165d53eb6c4e35b11adda24577c1d2e40b60684364f37e9bcf45d3"
+    },
+    {
+      "group": "transition",
+      "id": "FilmBurn",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -2089,6 +3438,77 @@
       "styleId": "khong",
       "baseline": "transition-FilmBurn-p0.5.png",
       "sha256": "99a54020b3d308f8c4c1fcabfecca0d409215ba2c5831553f89e2a582ce4e002"
+    },
+    {
+      "group": "transition",
+      "id": "FilmBurn",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "FilmBurn"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-FilmBurn-p0.75.png",
+      "sha256": "990208ec5fd425581515aab1fdf2d5f777c0c46429a8379a67280042ca2ac409"
     },
     {
       "group": "transition",
@@ -2235,6 +3655,77 @@
     {
       "group": "transition",
       "id": "fadegrayscale",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "fadegrayscale"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-fadegrayscale-p0.25.png",
+      "sha256": "61113ea1537e6d80b8133b41d1374b643f4e6054d984dfc523aabb662eb96641"
+    },
+    {
+      "group": "transition",
+      "id": "fadegrayscale",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -2302,6 +3793,77 @@
       "styleId": "khong",
       "baseline": "transition-fadegrayscale-p0.5.png",
       "sha256": "b6b0aabb70568f116d36857cd599dfd797174e1a8d05d84a27ee1509b4d1aed3"
+    },
+    {
+      "group": "transition",
+      "id": "fadegrayscale",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "fadegrayscale"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-fadegrayscale-p0.75.png",
+      "sha256": "6eff911789d0a864ce69e6dd4287502f6fb83f7711348b8341f97f1dbdeed941"
     },
     {
       "group": "transition",
@@ -2448,6 +4010,77 @@
     {
       "group": "transition",
       "id": "Directional",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "Directional"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Directional-p0.25.png",
+      "sha256": "91adc8794d2db59ba63ae6f28275fd1f05de3ae56a0f919449dcdcf2e57917e7"
+    },
+    {
+      "group": "transition",
+      "id": "Directional",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -2515,6 +4148,77 @@
       "styleId": "khong",
       "baseline": "transition-Directional-p0.5.png",
       "sha256": "ccdd2221390be39108e30472ac6a25595bd7e95bf180726a2652d05e32cb463a"
+    },
+    {
+      "group": "transition",
+      "id": "Directional",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "Directional"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Directional-p0.75.png",
+      "sha256": "7d33e549ec394d2498aecb44a30e130ddb4e64c5a1f3113d16345991c12f9ecf"
     },
     {
       "group": "transition",
@@ -2661,6 +4365,77 @@
     {
       "group": "transition",
       "id": "burn",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "burn"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-burn-p0.25.png",
+      "sha256": "01ecac4491604623fe7e63cf5ce7d03734b839f726d89757fbaf12dde06c654c"
+    },
+    {
+      "group": "transition",
+      "id": "burn",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -2728,6 +4503,77 @@
       "styleId": "khong",
       "baseline": "transition-burn-p0.5.png",
       "sha256": "abbd1f5195772e6bc187c967c0842aec8a9753522bff9d1518833da93a8709b5"
+    },
+    {
+      "group": "transition",
+      "id": "burn",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "burn"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-burn-p0.75.png",
+      "sha256": "78e2217be7ae339d04d52b80144b45b6305dfa6a5e93da40272d12cf57dfec72"
     },
     {
       "group": "transition",
@@ -2874,6 +4720,77 @@
     {
       "group": "transition",
       "id": "Dreamy",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "Dreamy"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Dreamy-p0.25.png",
+      "sha256": "bbe8566eadcce12e882c3472c2c59d6afa1ed97e53cfd6095267268a4c7df5ec"
+    },
+    {
+      "group": "transition",
+      "id": "Dreamy",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -2941,6 +4858,77 @@
       "styleId": "khong",
       "baseline": "transition-Dreamy-p0.5.png",
       "sha256": "246a629f7c8bda0a1af70619029095a4441a9df6755d4df0b16c3f86bba06c97"
+    },
+    {
+      "group": "transition",
+      "id": "Dreamy",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "Dreamy"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-Dreamy-p0.75.png",
+      "sha256": "7f78010d3e43362d6b5aac9ab856e67622e4decb569823a6622eb197e40e5d14"
     },
     {
       "group": "transition",
@@ -3087,6 +5075,77 @@
     {
       "group": "transition",
       "id": "DreamyZoom",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "DreamyZoom"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-DreamyZoom-p0.25.png",
+      "sha256": "4121970c6ccdce67d7d802cd79f9a8de614663002e4c601e6b6338facf046113"
+    },
+    {
+      "group": "transition",
+      "id": "DreamyZoom",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -3154,6 +5213,77 @@
       "styleId": "khong",
       "baseline": "transition-DreamyZoom-p0.5.png",
       "sha256": "d59ce40a143de0cd7fa932e40a21c7bd7dd3f147085380a299635abd4b329c2b"
+    },
+    {
+      "group": "transition",
+      "id": "DreamyZoom",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "DreamyZoom"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-DreamyZoom-p0.75.png",
+      "sha256": "2fe49c076f9c792ca8a91a5a5ed82f29c683bad33ea8712badac4eedf967aa04"
     },
     {
       "group": "transition",
@@ -3300,6 +5430,77 @@
     {
       "group": "transition",
       "id": "InvertedPageCurl",
+      "progress": 0.25,
+      "time": 5.45,
+      "transitionDuration": 1.8,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.8
+        ],
+        "transSec": 1.8,
+        "total": 10,
+        "trans": [
+          null,
+          "InvertedPageCurl"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-InvertedPageCurl-p0.25.png",
+      "sha256": "5edab3fbc5757cf4c61bafbd78eba1a20862c99dc00f09733ec4551fb0b49a85"
+    },
+    {
+      "group": "transition",
+      "id": "InvertedPageCurl",
       "progress": 0.5,
       "time": 5.9,
       "transitionDuration": 1.8,
@@ -3367,6 +5568,77 @@
       "styleId": "khong",
       "baseline": "transition-InvertedPageCurl-p0.5.png",
       "sha256": "a6655a76ac883932bf4da9987ddd7ac727eb5f62af4bf45bcb49d5aabfef3337"
+    },
+    {
+      "group": "transition",
+      "id": "InvertedPageCurl",
+      "progress": 0.75,
+      "time": 6.35,
+      "transitionDuration": 1.8,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.8
+        ],
+        "transSec": 1.8,
+        "total": 10,
+        "trans": [
+          null,
+          "InvertedPageCurl"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-InvertedPageCurl-p0.75.png",
+      "sha256": "317ca9c0adf3e5704dfe2624eda5ebacc2120db4b3104506bece0239bf14e87e"
     },
     {
       "group": "transition",
@@ -3513,6 +5785,77 @@
     {
       "group": "transition",
       "id": "heart",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "heart"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-heart-p0.25.png",
+      "sha256": "e879bb65c4fdfe82cbb2f2bfbcd0b3fc18dcf55474724a94a8a662dac6e0f8f7"
+    },
+    {
+      "group": "transition",
+      "id": "heart",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -3580,6 +5923,77 @@
       "styleId": "khong",
       "baseline": "transition-heart-p0.5.png",
       "sha256": "9b85f1d1fbdae357cc6b9fb27e86387f4040377b0a5a98b1d935f73255f3d8db"
+    },
+    {
+      "group": "transition",
+      "id": "heart",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "heart"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-heart-p0.75.png",
+      "sha256": "43f3b17c7e004a1ba742dfb56cd66d377de00ae122c950cfc57887015e5175cd"
     },
     {
       "group": "transition",
@@ -3726,6 +6140,77 @@
     {
       "group": "transition",
       "id": "directionalwipe",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "directionalwipe"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-directionalwipe-p0.25.png",
+      "sha256": "b061c297c428105bb73e74b5e69b826acae1bde065fbe3a11949e981b7380973"
+    },
+    {
+      "group": "transition",
+      "id": "directionalwipe",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -3793,6 +6278,77 @@
       "styleId": "khong",
       "baseline": "transition-directionalwipe-p0.5.png",
       "sha256": "0680d6721321eb49d3f4a6f7b2a8bfdd6bbfc5a2419ef789170d07f6e1d94bde"
+    },
+    {
+      "group": "transition",
+      "id": "directionalwipe",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "directionalwipe"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-directionalwipe-p0.75.png",
+      "sha256": "be8064990ca65a61dddeefbfc5cd8fa1dc290387090c62a0a651d55e993e3513"
     },
     {
       "group": "transition",
@@ -3939,6 +6495,77 @@
     {
       "group": "transition",
       "id": "SimpleZoom",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "SimpleZoom"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-SimpleZoom-p0.25.png",
+      "sha256": "12b57efb89777810bc16bb88d9278415e83c601fb49e06c1ba1360feabb8d146"
+    },
+    {
+      "group": "transition",
+      "id": "SimpleZoom",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -4006,6 +6633,77 @@
       "styleId": "khong",
       "baseline": "transition-SimpleZoom-p0.5.png",
       "sha256": "5659bd78623cf58562dfda652f1215bef9fe76b42247066ee28c2d2622b9c92f"
+    },
+    {
+      "group": "transition",
+      "id": "SimpleZoom",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "SimpleZoom"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-SimpleZoom-p0.75.png",
+      "sha256": "699cb87544407631d67292589e6863e3fd1d359d4871eca8017a05aef13eb736"
     },
     {
       "group": "transition",
@@ -4152,6 +6850,77 @@
     {
       "group": "transition",
       "id": "LinearBlur",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "LinearBlur"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-LinearBlur-p0.25.png",
+      "sha256": "7dbb28c213a7fe07dd8eaeffe94e2325cb45a61374d0c5d0f1f188e79367152f"
+    },
+    {
+      "group": "transition",
+      "id": "LinearBlur",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -4219,6 +6988,77 @@
       "styleId": "khong",
       "baseline": "transition-LinearBlur-p0.5.png",
       "sha256": "5b26e442488aed789c68b5065d842ce4acbfcec8737eeed79277cf2c6e09509d"
+    },
+    {
+      "group": "transition",
+      "id": "LinearBlur",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "LinearBlur"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-LinearBlur-p0.75.png",
+      "sha256": "7d2b80724391245180e9344d8dcd266689d7fa6baab21225968da50016044bb7"
     },
     {
       "group": "transition",
@@ -4365,6 +7205,77 @@
     {
       "group": "transition",
       "id": "crosswarp",
+      "progress": 0.25,
+      "time": 5.32,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "crosswarp"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-crosswarp-p0.25.png",
+      "sha256": "22c6f1bf50eff6739acd813851e271e943a74db082c5939e645669a23ef69be0"
+    },
+    {
+      "group": "transition",
+      "id": "crosswarp",
       "progress": 0.5,
       "time": 5.64,
       "transitionDuration": 1.28,
@@ -4432,6 +7343,77 @@
       "styleId": "khong",
       "baseline": "transition-crosswarp-p0.5.png",
       "sha256": "d09b0fe7ce30f52b93404accb896aaaeb86a0ced2230a0f3d58fb42dde4de9d0"
+    },
+    {
+      "group": "transition",
+      "id": "crosswarp",
+      "progress": 0.75,
+      "time": 5.96,
+      "transitionDuration": 1.28,
+      "effect": "khong",
+      "motion": "still",
+      "kind": "card",
+      "plan": {
+        "count": 2,
+        "starts": [
+          0,
+          5
+        ],
+        "durs": [
+          5,
+          5
+        ],
+        "tr": [
+          0,
+          1.28
+        ],
+        "transSec": 1.28,
+        "total": 10,
+        "trans": [
+          null,
+          "crosswarp"
+        ],
+        "motion": [
+          "still",
+          "still"
+        ]
+      },
+      "scenes": [
+        {
+          "id": "a",
+          "layout": "intro",
+          "photos": [],
+          "texts": {
+            "kicker": "We're getting married",
+            "names": "Minh & Lan",
+            "date": "12.12.2026",
+            "venue": "Hà Nội"
+          }
+        },
+        {
+          "id": "b",
+          "layout": "framed",
+          "photos": [
+            "https://invio.click/tpl/dong-co/demo/album-02.webp"
+          ],
+          "texts": {
+            "caption": "Mãi bên nhau"
+          }
+        }
+      ],
+      "pal": {
+        "bg": [
+          "#FBFAF8",
+          "#ECE7E1"
+        ],
+        "ink": "#2B2433",
+        "accent": "#B08A4F",
+        "dark": false,
+        "theme": "damask"
+      },
+      "styleId": "khong",
+      "baseline": "transition-crosswarp-p0.75.png",
+      "sha256": "fe03f2ea0f230121683ce7d680318c94a1c187be36c905273914b28bd5593813"
     },
     {
       "group": "transition",

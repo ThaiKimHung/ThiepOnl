@@ -6,7 +6,7 @@
 
 1. `npm run build` và `npm test`.
 2. `npm run test:e2e`: kiểm tra từng mẫu ở cả ba viewport trong `reference-acceptance.spec.ts`, mở thiệp và cuộn các trạng thái có baseline, tạo thiệp thật qua API và kiểm tên/ảnh người dùng. Các test riêng kiểm hành vi đổi ảnh, thanh tương tác, trình soạn, lưu dữ liệu, trình chiếu, LED và xuất video.
-3. `npm run test:visual`: đối chiếu thiệp, 84 ảnh slideshow tĩnh, 117 checkpoint slideshow chuyển động, 144 mốc hoạt ảnh mở thiệp, 48 khung LED. Baseline nguồn giữ nguyên; threshold 0,2 và sai khác tối đa 1%, không che ảnh.
+3. `npm run test:visual`: đối chiếu thiệp, 84 ảnh slideshow tĩnh, 159 checkpoint slideshow chuyển động, 144 mốc hoạt ảnh mở thiệp, 48 khung LED. Baseline nguồn giữ nguyên; threshold 0,2 và sai khác tối đa 1%, không che ảnh.
 4. `npm run check:release`: tổng hợp kết quả hiện hành vào `tests/visual/parity-manifest.json`.
 
 Có thể đặt `TEST_PORT` riêng cho các lượt kiểm tra chạy đồng thời. Reporter chỉ nhận máy chủ test production của repository, không dùng `TEST_BASE_URL` bên ngoài hoặc server tái sử dụng. E2E có scope rõ theo tên test/tệp; chạy một mẫu không cấp bằng chứng cho mẫu hay viewport khác. Thay manifest checkpoint hoặc E2E/helper cũng làm report cũ hết hiệu lực. Kết quả failed/skipped/expected-failure không được ghi thành đạt.

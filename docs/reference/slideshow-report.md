@@ -5,7 +5,7 @@ Metadata tham chiếu được lưu cục bộ: 28 bố cục, 10 preset, 8 gói
 Bộ đối chiếu nguồn hiện gồm:
 
 - 84 ảnh tĩnh: 28 layout × ba tỷ lệ, với preset `co-dien`, gói `hien-dai` và nội dung demo đã ghi trong manifest.
-- 117 mốc chuyển động: 21 chuyển cảnh × ba mốc; tám gói hiệu ứng × ba mốc; năm lựa chọn chuyển động/tự chọn × hai loại cảnh × ba mốc.
+- 159 mốc chuyển động: 21 chuyển cảnh × năm mốc (0, 0,25, 0,5, 0,75, 1); tám gói hiệu ứng × ba mốc; năm lựa chọn chuyển động/tự chọn × hai loại cảnh × ba mốc.
 
 Baseline được lấy độc lập từ runtime nguồn lưu trữ, không chụp renderer local làm chuẩn. Các test giữ nguyên threshold 0,2 và mức khác tối đa 1%, không che vùng ảnh. Sau sửa phần bằng chứng, PNG được lưu là đúng ảnh đem so sánh, cùng hash ảnh/renderer/schema và fingerprint build trước/sau. File tổng hợp ở `test-results/slideshow-parity/`, `test-results/slideshow-motion-parity/` và `tests/visual/parity-manifest.json`.
 
