@@ -24,6 +24,21 @@ import { AutoScrollStatus, useAutoScroll } from '../templates/autoscroll';
 import './card.css';
 import '../themes/themes.css';
 
+/**
+ * Mẫu có hook hiện dần riêng trong JS nguồn: chỉ lớp khớp `only` được gắn trạng thái, khi tỉ lệ giao ≥ threshold.
+ * `by`: ngưỡng riêng theo lớp của phần tử. `lift`: phần tử khớp không nhận trạng thái mà chuyển lên tổ tiên `selector` gần nhất.
+ * sen-hac (chunk 3121, component R): mỗi <section> tự quan sát với ngưỡng riêng, không rootMargin, thêm style_on; hoa sen chỉ theo section cha.
+ */
+type RevealHook = { only: RegExp; threshold: number; by?: [RegExp, number][]; lift?: [RegExp, string] };
+const SOURCE_REVEAL_HOOK: Record<string, RevealHook> = {
+  'moc-thu': { only: /^style_(cardWrap|rv)__/, threshold: 0.2 },
+  'hoai-niem': { only: /^style_rv__/, threshold: 0.18 },
+  'sen-hac': {
+    only: /^style_(envSec|info|couple|save|tl|gentle|lotus)__/, threshold: 0.25, lift: [/^style_lotus__/, 'section'],
+    by: [[/^style_envSec__/, 0.3], [/^style_info__/, 0.12], [/^style_couple__/, 0.2], [/^style_save__/, 0.2], [/^style_tl__/, 0.15], [/^style_gentle__/, 0.12]],
+  },
+};
+
 const SECTIONS: Record<SectionKey, () => JSX.Element | null> = {
   quote: Quote,
   invite: Invite,
@@ -175,14 +190,18 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     const root = scrollRef.current;
     // Mộc Thư chỉ quan sát cardWrap và rv bằng hook T của nguồn (threshold .2).
     // card và posy là phần tử con, không được tự thêm lớp on.
-    const pairs = referenceId ? referenceRevealPairs(referenceId).filter(([cls]) => referenceId !== 'moc-thu' || /^style_(cardWrap|rv)__/.test(cls)) : [];
+    // Hoài Niệm: nguồn chỉ gắn on lên khối rv (component D, threshold .18); paper đổi theo cha.
+    const sourceHook = referenceId ? SOURCE_REVEAL_HOOK[referenceId] : undefined;
+    const pairs = referenceId ? referenceRevealPairs(referenceId).filter(([cls]) => !sourceHook || sourceHook.only.test(cls)) : [];
     if (!root || !pairs.length) return;
     const find = (scope: ParentNode) => pairs.flatMap(([c, state]) => {
       const cls = CSS.escape(c);
       const found = Array.from(scope.querySelectorAll(`[data-ref-part] .${cls}, [data-ref-part].${cls}`));
       if (scope instanceof Element && scope.matches(`[data-ref-part] .${cls}, [data-ref-part].${cls}`)) found.push(scope);
-      return found.map((el) => [el, state] as const);
+      const lifted = sourceHook?.lift?.[0].test(c) ? sourceHook.lift[1] : '';
+      return found.flatMap((el) => { const t = lifted ? el.closest(lifted) : el; return t ? [[t, state] as const] : []; });
     });
+    const need = (el: Element) => sourceHook?.by?.find(([re]) => Array.from(el.classList).some((c) => re.test(c)))?.[1] ?? sourceHook?.threshold ?? 0;
     if (mode === 'thumb') {
       find(root).forEach(([el, state]) => el.classList.add(state));
       return;
@@ -191,12 +210,12 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         const view = e.rootBounds?.height || root.clientHeight;
-        if (!e.isIntersecting || (referenceId === 'moc-thu' ? e.intersectionRatio < 0.2 : (e.intersectionRatio < 0.1 && e.intersectionRect.height < view * 0.2))) continue;
+        if (!e.isIntersecting || (sourceHook ? e.intersectionRatio < need(e.target) : (e.intersectionRatio < 0.1 && e.intersectionRect.height < view * 0.2))) continue;
         pending.get(e.target)?.forEach((state) => e.target.classList.add(state));
         pending.delete(e.target);
         io.unobserve(e.target);
       }
-    }, { root: root.closest('.ref-shell') ? null : root, threshold: [0, 0.1, 0.2, 0.5] });
+    }, { root: root.closest('.ref-shell') ? null : root, threshold: [0, 0.1, 0.12, 0.15, 0.18, 0.2, 0.3, 0.5] });
     const observe = (scope: ParentNode) => find(scope).forEach(([el, state]) => {
       if (el.classList.contains(state)) return;
       if (!pending.has(el)) pending.set(el, new Set());

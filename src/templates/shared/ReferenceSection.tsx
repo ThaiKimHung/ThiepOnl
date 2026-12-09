@@ -6,9 +6,10 @@ import { dotDate, mapsLink, monthGrid, parseISO, parts } from '../../lib/date';
 import type { GiftAccount, Side as PersonSide, WeddingData, Wish } from '../../lib/types';
 import type { CardMode } from '../../card/ctx';
 import { templates, useReferenceRenderer, type RefNode, type RenderState } from './ReferenceHero';
-import { bindText, sourceView, weddingView, type SourceData, type View } from '../bind';
+import { bindText, hourLabel, sourceView, weddingView, type SourceData, type View } from '../bind';
 import { ReferenceGallery } from './ReferenceGallery';
 import { rotationHook } from './rotation';
+import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
 
 /*
  * Phần nội dung của mẫu tham chiếu: dựng đúng DOM/CSS nguồn rồi gắn dữ liệu thiệp thật.
@@ -344,7 +345,12 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
         else if (demo && runs.includes(norm(demo))) node = mapRuns(node, (r) => (norm(r) === norm(demo) ? raw(value) : r));
       }
     }
-    if (key?.endsWith('.date')) node = { ...node, a: { ...node.a, 'data-ref-date': event?.date || w.mainDate } };
+    if (key?.endsWith('.date')) {
+      // Dòng ngày của nghi lễ "08h00 · Thứ Bảy" (o-liu, chunk 2076: [S(e.time), thứ].filter(Boolean).join(" · ")): giờ lấy theo sự kiện, thứ do luật ngày xử lý.
+      const hour = hourLabel(event?.time || '');
+      node = mapRuns(node, (r) => (/^\s*\d{1,2}h\d{2}(\s·\s|\s*$)/.test(r) ? r.replace(/\d{1,2}h\d{2}(\s·\s)?/, (_, sep?: string) => (hour ? `${hour}${sep || ''}` : '')) : r));
+      node = { ...node, a: { ...node.a, 'data-ref-date': event?.date || w.mainDate } };
+    }
     const children = listChildren(node.c).map((c) => (isEl(c) ? prep(c, ev) : c)).filter((c): c is RefNode | string => c !== null);
     return { ...node, c: children };
   };
@@ -444,30 +450,6 @@ export function ReferenceSection({ id, index }: { id: string; index: number }) {
     [source, w, mode, lunar, guest?.name]);
   if (!node) return null;
   return <>{run(node, `${id}-s${index}`)}</>;
-}
-
-// ───────────── Đếm ngược ─────────────
-const dashCount = (n: RefNode): number => n.c.reduce((k, c) => k + (typeof c === 'string' ? (c.trim() === '--' ? 1 : 0) : dashCount(c)), 0);
-/** Đếm ngược không có role=timer: phần tử thấp nhất chứa ≥4 ô "--" theo bội số 4 (ngày giờ phút giây). */
-const isDashCountdown = (n: RefNode) => { const k = dashCount(n); return k >= 4 && k % 4 === 0 && !n.c.some((c) => typeof c !== 'string' && dashCount(c) >= 4); };
-function RefCountdown({ node, st, render }: { node: RefNode; st: RenderState; render: RenderFn }) {
-  const { w, mode } = useCard();
-  const target = parseISO(w.mainDate, w.mainTime)?.getTime() || 0;
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (mode === 'thumb') return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, [mode]);
-  const diff = Math.max(0, target - now);
-  const values = [Math.floor(diff / 864e5), Math.floor((diff / 36e5) % 24), Math.floor((diff / 6e4) % 60), Math.floor((diff / 1e3) % 60)];
-  let i = 0;
-  // Một số mẫu tách mỗi ô thành nhiều chữ số/lớp lật (vd hy-su-vintage 3 phần mỗi ô).
-  const per = Math.max(1, Math.floor(dashCount(node) / 4));
-  // data-ref-nopad: dòng chữ đếm ngược dùng số không đệm (nguồn: Number(d)); hết hạn thì nguồn không hiện dòng này.
-  const nopad = node.a['data-ref-nopad'] !== undefined;
-  if (nopad && diff === 0) return null;
-  return <>{render(node, 'cd', { ...st, text: (v) => (v.trim() === '--' ? (nopad ? String(values[Math.floor(i++ / per)] ?? 0) : String(values[Math.floor(i++ / per)] ?? 0).padStart(2, '0')) : undefined) })}</>;
 }
 
 // ───────────── Danh sách lời chúc ─────────────

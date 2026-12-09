@@ -3,10 +3,11 @@ import { listAssets } from '../../assets/registry';
 import { useCard } from '../../card/ctx';
 import { dotDate } from '../../lib/date';
 import {referenceStyle} from '../style';
-import { bindText, sourceView, weddingView, type SourceData } from '../bind';
+import { bindEventLine, bindText, sourceView, weddingView, type SourceData } from '../bind';
 import generated from '../generated/heroes.json';
 import '../generated/heroes.css';
 import './reference.css';
+import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
 
 /** Nút DOM nguồn đã làm sạch. `#raw`: chữ đã gắn dữ liệu, dựng nguyên văn (không thay chữ mẫu nữa). */
 export type RefNode = { t: string; a: Record<string, string>; c: (RefNode | string)[] };
@@ -209,7 +210,14 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     if (file === 'shared/vo.webp') return demoImages[file] || w.bride.photo || w.cover;
     return demoImages[file] || w.cover || w.gallery[0] || '';
   };
-  const replaceText = (value: string, st: RenderState) => {
+  const replaceText = (value: string, st: RenderState): string => {
+    const out = replaceTextCore(value, st);
+    // Giữ khoảng trắng đầu/cuối của đoạn chữ nguồn (vd "Văn Hoàng " <em>&</em> " Thị Lan" ở thẻ phong bì o-liu): mất khoảng trắng làm xuống dòng sai.
+    if (!out || out === value) return out;
+    const lead = value.match(/^\s*/)![0], trail = value.match(/\s*$/)![0];
+    return (/^\s/.test(out) ? '' : lead) + out + (/\s$/.test(out) ? '' : trail);
+  };
+  const replaceTextCore = (value: string, st: RenderState): string => {
     const { parentClass, slot, dateParts } = st;
     const { day, month, year, weekday } = dateBits(st.dateISO || w.mainDate);
     const trimmed = value.trim();
@@ -234,7 +242,10 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     if (trimmed === 'L') return initials[1] || '';
     if (/như sen nở giữa đầm/i.test(trimmed)) return w.quote;
     if (/^Tức ngày/i.test(trimmed)) return lunar ? `Tức ${lunar.replace(/^Ngày/, 'ngày').replace(/(ngày|tháng) 0(\d)/g, '$1 $2')}` : '';
-    if (/Trung tâm tiệc cưới|Hà Nội/i.test(trimmed)) return value.replace(/Trung tâm tiệc cưới|Hà Nội/gi, w.events[0]?.venue || '');
+    // Dòng "địa điểm · địa chỉ" không gắn data-edit (hy-su-vintage): gắn theo từng sự kiện demo của nguồn.
+    { const line = bindEventLine(value, sourceData, userView); if (line !== undefined) return line; }
+    // "Hà Nội" không gắn khoá là chữ cố định của nguồn (vd "HÀ NỘI · 12.12.2026" ở bìa hy-su-vintage): giữ nguyên.
+    if (/Trung tâm tiệc cưới/i.test(trimmed)) return value.replace(/Trung tâm tiệc cưới/gi, w.events[0]?.venue || '');
     if (trimmed === '18:00') return w.mainTime || '';
     if (/^thứ bảy$/i.test(trimmed)) return trimmed === trimmed.toUpperCase() ? weekday.toUpperCase() : weekday;
     if (trimmed === '2026') return year;
@@ -335,7 +346,12 @@ export function ReferenceHero({ id, gate = false, part, playing = false, heroOpe
   const openNode = kept && late && !lateDone ? withoutClass(kept, late.cls) : kept;
   const node = which === 'gate' ? template.gate : which === 'hero' ? (opened ? (openNode as RefNode | null) || template.heroOpen! : template.hero) : template.layout?.[which]?.node;
   if (!node) return null;
-  const element = render(node, `${id}-${which}${opened && !openNode ? '-open' : ''}`, { parentClass: '', slot: '', gate: which === 'gate' || (openable && !heroOpened), dormant: !!(openNode && late && !lateDone) });
+  // Khối chen giữa (extra) có đếm ngược "--" (tu-dang): cùng móc đếm ngược như phần nội dung.
+  const extraHook: RenderState['hook'] = typeof which === 'number' ? (n, key, st) => {
+    if (st.scope?.skip === n || !isDashCountdown(n)) return undefined;
+    return <RefCountdown key={key} node={n} st={{ ...st, scope: { ...st.scope, skip: n } }} render={render} />;
+  } : undefined;
+  const element = render(node, `${id}-${which}${opened && !openNode ? '-open' : ''}`, { parentClass: '', slot: '', gate: which === 'gate' || (openable && !heroOpened), dormant: !!(openNode && late && !lateDone), hook: extraHook });
   if (which !== 'gate' || !element || typeof element !== 'object') return <>{element}</>;
   if (template.gateOpen) return isValidElement(element) ? cloneElement(element as ReactElement<Record<string, unknown>>, { 'data-reference-gate': '' }) : null;
   // Màn mở là nút mở thiệp: thêm vai trò cho bàn phím/trình đọc màn hình, giữ nguyên DOM nguồn.

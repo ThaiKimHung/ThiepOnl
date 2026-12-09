@@ -25,7 +25,7 @@ class P(HTMLParser):
   def handle_data(self, s):
     if self.stack: self.stack[-1]['c'].append(s)
 
-ALLOWED = ['class','src','alt','width','height','viewbox','fill','stroke','d','points','cx','cy','r','x','y','x1','x2','y1','y2','rx','ry','opacity','preserveaspectratio','xmlns','aria-hidden','style','data-edit','data-src-tag','id','href','hidden','transform','stroke-width','stroke-opacity','stroke-linecap','stroke-linejoin','stroke-dasharray','stroke-dashoffset','stroke-miterlimit','fill-opacity','fill-rule','clip-rule','clip-path','mask','filter','offset','stop-color','stop-opacity','pathlength','text-anchor','dominant-baseline','font-size','font-family','font-style','font-weight','letter-spacing','dx','dy','stddeviation','flood-color','flood-opacity','vector-effect','patternunits','patterntransform','patterncontentunits','gradientunits','gradienttransform','spreadmethod','fx','fy','startoffset','textlength','lengthadjust','maskunits','clippathunits']
+ALLOWED = ['class','src','alt','width','height','viewbox','fill','stroke','d','points','cx','cy','r','x','y','x1','x2','y1','y2','rx','ry','opacity','preserveaspectratio','xmlns','aria-hidden','style','data-edit','data-src-tag','data-fx-draw','data-fill','id','href','hidden','transform','stroke-width','stroke-opacity','stroke-linecap','stroke-linejoin','stroke-dasharray','stroke-dashoffset','stroke-miterlimit','fill-opacity','fill-rule','clip-rule','clip-path','mask','filter','offset','stop-color','stop-opacity','pathlength','text-anchor','dominant-baseline','font-size','font-family','font-style','font-weight','letter-spacing','dx','dy','stddeviation','flood-color','flood-opacity','vector-effect','patternunits','patterntransform','patterncontentunits','gradientunits','gradienttransform','spreadmethod','fx','fy','startoffset','textlength','lengthadjust','maskunits','clippathunits']
 # Thuộc tính thêm cho phần nội dung (form thật, vai trò, hiệu ứng nguồn dựa trên [data-fx]).
 SECTION_ATTRS = ['name','type','placeholder','maxlength','min','max','rows','role','aria-checked','aria-selected','aria-expanded','aria-haspopup','aria-label','aria-live','inputmode','autocomplete','tabindex','title','data-fx','data-fx-stagger','data-fx-split','data-fx-delay','checked','selected','value','data-href','data-ref-role','data-edit-photo']
 LINK_RE = re.compile(r'^https://(www\.)?(google\.[a-z.]+/maps|maps\.google\.|calendar\.google\.com)')
@@ -278,7 +278,8 @@ function revealPairs(item,sheets){
  });
  // Lớp trạng thái đứng riêng trong CSS mà runtime nguồn thêm khi phần tử hiện ra (vd o-liu: style_flower__ → style_flowerOn__,
  // IntersectionObserver ngưỡng .3, chunk 2076). Không dùng luật chung /On__/: style_flashOn là hiệu ứng nháy, không phải trạng thái hiện.
- const EXTRA=[[/^style_flower__/,/^style_flowerOn__/],[/^style_mai__/,/^style_maiOn__/],[/^style_fan__/,/^style_fanOn__/]];
+ // o-liu khung viền: cùng component (chunk 2076) thêm style_drawOn vào style_framed khi vào khung nhìn (ngưỡng .4); CSS ẩn nét trừ khi có ".style_drawOn .style_frameArt".
+ const EXTRA=[[/^style_flower__/,/^style_flowerOn__/],[/^style_mai__/,/^style_maiOn__/],[/^style_fan__/,/^style_fanOn__/],[/^style_framed__/,/^style_drawOn__/]];
  for(const root of sheets)root.walkRules(r=>{for(const sel of r.selectors)for(const m of sel.matchAll(/\.([a-zA-Z_][\w-]*)/g))for(const [el,st] of EXTRA)if(st.test(m[1])&&!dom.has(m[1]))for(const e of els)if(e.cls.some(c=>el.test(c)))add(e,m[1]);});
  return [...pairs].map(p=>JSON.parse(p));
 }
@@ -307,7 +308,10 @@ for(const [id,item] of Object.entries(data)){
    if(r.parent.type==='atrule' && /keyframes/.test(r.parent.name))return;
    const selectors=r.selectors.filter(s=>[...s.matchAll(/\.([a-zA-Z_][\w-]*)/g)].some(m=>classes.has(m[1])));
    if(!selectors.length){r.remove();return;}
-   r.selectors=selectors.map(s=>`${prefix} ${s}`);
+   // Thẻ <a> nguồn được dựng thành <span data-src-tag="a"> → selector phần tử `a` cũng phải trỏ vào span đó.
+   // Chỉ đổi token `a` đứng ở vị trí selector kiểu (sau đầu chuỗi/khoảng trắng/combinator), không đụng lớp (.a), thuộc tính, giả lớp.
+   const aTag=s=>s.replace(/\[[^\]]*\]|"[^"]*"|'[^']*'|(^|[\s>+~(])a(?![\w-])/g,(m,p)=>p===undefined?m:`${p}span:where([data-src-tag="a"])`);
+   r.selectors=selectors.map(s=>`${prefix} ${aTag(s)}`);
   });
   root.walkDecls(d=>{d.value=d.value.replace(/url\(([^)]+)\)/g,(all,v)=>{const u=v.trim().replace(/^["']|["']$/g,'');if(u.startsWith('data:'))return all;let target;try {target=new URL(u,'https://invio.click'+file).pathname}catch{return 'none'};const a=assets.find(a=>{if(a.replacementFor)return false;try{return new URL(a.sourceUrl).pathname===target}catch{return false}});return a?`url("${a.localUrl}")`:'none';})});
   root.walkAtRules('font-face', r=>{if(!/src:\s*none/.test(r.toString()))fontRules.add(r.toString());r.remove()});

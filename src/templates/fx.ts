@@ -6,7 +6,7 @@ import { useEffect, type RefObject } from 'react';
  * 88% khung nhìn; vẽ nét 92%, chữ ký 90%), thời lượng/độ trễ, stagger 0,12s, và
  * toggleActions "play none none reverse" (cuộn ngược lên trên điểm kích hoạt thì ẩn lại).
  * Lược bớt có chủ ý: tách chữ từng ký tự (SplitText) dùng hiệu ứng thay thế của chính nguồn
- * (y 40px + hiện dần), vẽ nét SVG (DrawSVG) dùng hiện dần. Parallax (scrub) dựng theo vị trí cuộn.
+ * (y 40px + hiện dần). Vẽ nét SVG (DrawSVG): dash-offset từng nét + fillOpacity của [data-fill], xem drawTargets. Parallax (scrub) dựng theo vị trí cuộn.
  * prefers-reduced-motion: như nguồn, không áp hiệu ứng nào.
  */
 
@@ -33,12 +33,60 @@ const transformOf = (f: From) => {
   return parts.join(' ') || 'none';
 };
 
-type Target = { el: HTMLElement; kind: string; start: number; delay: number; duration: number; ease: string; anim?: Animation; shown: boolean; trigger?: HTMLElement; pos?: number };
+type Target = { el: Element; kind: string; start: number; delay: number; duration: number; ease: string; anim?: { cancel(): void }; shown: boolean; trigger?: Element; pos?: number; frames?: Keyframe[]; js?: boolean; shifted?: boolean };
+
+/** cubic-bezier(x1,y1,x2,y2) của CSS → hàm easing JS (chia đôi nghiệm x(t)). */
+function bezier(ease: string): (p: number) => number {
+  const m = ease.match(/cubic-bezier\(([^)]+)\)/);
+  if (!m) return p => p;
+  const [x1, y1, x2, y2] = m[1].split(',').map(Number);
+  const c = (a: number, b: number, t: number) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  return p => {
+    if (p <= 0) return 0;
+    if (p >= 1) return 1;
+    let lo = 0, hi = 1, t = p;
+    for (let i = 0; i < 30; i++) { const x = c(x1, x2, t); if (Math.abs(x - p) < 1e-5) break; if (x < p) lo = t; else hi = t; t = (lo + hi) / 2; }
+    return c(y1, y2, t);
+  };
+}
+
+/**
+ * Tween bằng requestAnimationFrame, ghi style nội tuyến (như GSAP ở nguồn), KHÔNG dùng Web Animations:
+ * Playwright `animations: 'disabled'` tua mọi Web Animation hữu hạn tới cuối (finish()), làm timeline vẽ nét (≈2,8–3,1s)
+ * hiện đủ phần tô [data-fill] ngay cả khi mới 1,8s như ảnh nguồn (GSAP không bị tua).
+ * cancel() trả style về như chưa có hiệu ứng (nét/tô quay về thuộc tính trình bày gốc).
+ */
+function tweenStyle(el: Element, frames: Keyframe[], delay: number, duration: number, ease: string): { cancel(): void } {
+  const st = (el as SVGElement).style as unknown as Record<string, string>;
+  const [a, b] = frames, keys = Object.keys(a), f = bezier(ease);
+  const apply = (p: number) => {
+    for (const k of keys) {
+      const x = String(a[k]), y = String(b[k]), nx = parseFloat(x), ny = parseFloat(y);
+      st[k] = x === y || Number.isNaN(nx) || Number.isNaN(ny) ? (p >= 1 ? y : x) : String(nx + (ny - nx) * p);
+    }
+  };
+  let raf = 0;
+  apply(duration > 0 ? 0 : 1);
+  if (duration > 0) {
+    const t0 = performance.now() + delay;
+    const tick = (now: number) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / duration));
+      apply(f(p));
+      raf = p < 1 ? requestAnimationFrame(tick) : 0;
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  return { cancel() { cancelAnimationFrame(raf); for (const k of keys) st[k] = ''; } };
+}
 
 function keyframes(kind: string): Keyframe[] {
   const f = FROM[kind] || FROM['fade-up'];
-  const from: Keyframe = { transform: transformOf(f) };
-  const to: Keyframe = { transform: 'none' };
+  // gsap.from trả về transform đã tính của phần tử (vd rotate(-1deg) trong CSS): keyframe cuối không đặt transform
+  // để Web Animations nội suy về giá trị CSS gốc; keyframe đầu chỉ có transform khi hiệu ứng thật sự dịch/xoay.
+  const from: Keyframe = {};
+  const to: Keyframe = {};
+  const tf = transformOf(f);
+  if (tf !== 'none') from.transform = tf;
   if (f.opacity !== undefined) { from.opacity = 0; to.opacity = 1; }
   if (f.filter) { from.filter = f.filter; to.filter = 'none'; }
   if (f.clipPath) { from.clipPath = f.clipPath; to.clipPath = CLIP_TO[kind]; }
@@ -46,9 +94,37 @@ function keyframes(kind: string): Keyframe[] {
   return [from, to];
 }
 
+/**
+ * Chunk 8978, [data-fx-draw]: timeline kích hoạt ở "top 92%": mọi path/circle/ellipse/line/polyline/rect vẽ nét từ 0% (1,8s,
+ * power2.inOut, stagger 0,04s), rồi các phần tử [data-fill] hiện fillOpacity từ 0 (0,8s, power1.out, stagger 0,03s, bắt đầu
+ * 0,8s trước khi timeline kết thúc). Trước điểm kích hoạt nét và phần tô [data-fill] bị ẩn; hình tô đặc không có data-fill vẫn thấy.
+ */
+function drawTargets(svg: Element): Target[] {
+  const shapes = Array.from(svg.querySelectorAll<SVGGeometryElement>('path, circle, ellipse, line, polyline, rect'));
+  const base = { kind: 'draw', start: 0.92, trigger: svg, shown: false, js: true };
+  const out: Target[] = [];
+  shapes.forEach((el, i) => {
+    let len = 0;
+    try { len = el.getTotalLength(); } catch { /* phần tử chưa dựng hình */ }
+    if (!len) return;
+    // Nét 0% = dash 0 → chấm tròn ở đầu nét với linecap round; dùng dash dài bằng đường, khoảng trống dài gấp đôi, dịch đúng một độ dài.
+    // Như GSAP DrawSVG: độ dài nét cuối cùng = số đầu tiên của stroke-dasharray tính toán (vd "2 5" → chỉ vẽ 2 đơn vị), tối đa bằng độ dài đường.
+    const first = parseFloat(getComputedStyle(el).strokeDasharray);
+    const seg = Number.isFinite(first) && first > 0 ? Math.min(first, len) : len;
+    const dash = `${seg} ${2 * len + 2}`;
+    out.push({ ...base, el, delay: i * 40, duration: 1800, ease: 'cubic-bezier(.455,.03,.515,.955)', frames: [{ strokeDasharray: dash, strokeDashoffset: seg }, { strokeDasharray: dash, strokeDashoffset: 0 }] });
+  });
+  const total = 1800 + 40 * Math.max(0, shapes.length - 1);
+  Array.from(svg.querySelectorAll<SVGElement>('[data-fill]')).forEach((el, j) => {
+    const to = getComputedStyle(el).fillOpacity || '1';
+    out.push({ ...base, el, delay: total - 800 + j * 30, duration: 800, ease: 'cubic-bezier(.25,.46,.45,.94)', frames: [{ fillOpacity: 0 }, { fillOpacity: to }] });
+  });
+  return out;
+}
+
 function collect(root: HTMLElement): Target[] {
   const out: Target[] = [];
-  const add = (el: HTMLElement, kind: string, extra: Partial<Target> = {}) => {
+  const add = (el: Element, kind: string, extra: Partial<Target> = {}) => {
     const f = FROM[kind] || FROM['fade-up'];
     out.push({ el, kind, start: 0.88, delay: Number(el.getAttribute('data-fx-delay') || 0) * 1000, duration: kind.startsWith('clip') || kind === 'curtain' ? 1300 : 1050, ease: f.ease || POWER3_OUT, shown: false, ...extra });
   };
@@ -60,7 +136,7 @@ function collect(root: HTMLElement): Target[] {
     Array.from(group.children).forEach((child, i) => { if (child instanceof HTMLElement) add(child, kind, { duration: 900, delay: i * 120, trigger: group }); });
   });
   root.querySelectorAll<HTMLElement>('[data-fx-split]').forEach(el => add(el, 'split', { duration: 1000, ease: POWER4_OUT }));
-  root.querySelectorAll<HTMLElement>('[data-fx-draw]').forEach(el => add(el, 'draw', { start: 0.92, duration: 1800 }));
+  root.querySelectorAll<SVGElement>('[data-fx-draw]').forEach(svg => drawTargets(svg).forEach(t => out.push(t)));
   root.querySelectorAll<HTMLElement>('[data-fx-sign]').forEach(el => add(el, 'draw', { start: 0.9, duration: 2600 }));
   return out;
 }
@@ -83,13 +159,16 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
     const set = (t: Target, show: boolean, instant: boolean) => {
       if (t.shown === show && t.anim) return;
       t.shown = show;
-      const frames = keyframes(t.kind);
+      t.shifted = t.kind === 'split' && !show; // đang ở trạng thái ẩn có dịch y (xem measure)
+      const frames = t.frames || keyframes(t.kind);
       const hadAnim = !!t.anim;
       t.anim?.cancel();
       // fill both: giữ trạng thái đầu khi chờ delay và trạng thái cuối sau khi chạy.
       const first = !hadAnim;
       const now = instant || (first && !show); // lần đầu chưa tới điểm kích hoạt: ẩn ngay, không mờ dần
-      t.anim = t.el.animate(show ? frames : [frames[1], frames[0]], { duration: now ? 0 : show ? t.duration : Math.min(600, t.duration), delay: show && !now ? t.delay : 0, easing: t.ease, fill: 'both' });
+      const dur = now ? 0 : show ? t.duration : Math.min(600, t.duration), delay = show && !now ? t.delay : 0;
+      t.anim = t.js ? tweenStyle(t.el, show ? frames : [frames[1], frames[0]], delay, dur, t.ease)
+        : t.el.animate(show ? frames : [frames[1], frames[0]], { duration: dur, delay, easing: t.ease, fill: 'both' });
     };
     // Mọi vùng cuộn tổ tiên (card-scroll trong khung thiết bị, hoặc khung ref-shell cuộn cả thẻ) và cửa sổ.
     const scrollers: HTMLElement[] = [];
@@ -97,14 +176,15 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
     const offset = () => scrollers.reduce((sum, el) => sum + el.scrollTop, 0) + window.scrollY;
     // Như ScrollTrigger: vị trí kích hoạt đo một lần sau khi đã áp trạng thái đầu (gồm cả độ dịch y),
     // đo lại khi đổi kích thước.
-    const measure = (list: Target[]) => { const off = offset(); for (const t of list) t.pos = (t.trigger || t.el).getBoundingClientRect().top + off; };
+    // Tách chữ: trạng thái ẩn cục bộ dịch cả phần tử xuống y px (thay cho dịch từng ký tự của nguồn) → trừ độ dịch đó khi đo lại.
+    const measure = (list: Target[]) => { const off = offset(); for (const t of list) t.pos = (t.trigger || t.el).getBoundingClientRect().top + off - (t.shifted ? FROM.split.y || 0 : 0); };
     const check = (list: Target[] = targets, instant = false) => {
       const v = viewport(scroller), off = offset();
       for (const t of list) set(t, (t.pos ?? 0) - off < v.top + v.height * t.start, instant);
     };
     const init = (list: Target[]) => {
       // Tách chữ: nguồn chỉ dịch từng ký tự, phần tử kích hoạt đứng yên → đo không kèm độ dịch thay thế (y 40px).
-      for (const t of list) { const f = t.kind === 'split' ? { opacity: 0 } : keyframes(t.kind)[0]; t.shown = false; t.anim = t.el.animate([f, f], { duration: 0, fill: 'both' }); }
+      for (const t of list) { if (t.js) { t.shown = false; continue; } const f = t.kind === 'split' ? { opacity: 0 } : (t.frames || keyframes(t.kind))[0]; t.shown = false; t.anim = t.el.animate([f, f], { duration: 0, fill: 'both' }); }
       measure(list);
       for (const t of list) { t.anim?.cancel(); t.anim = undefined; } // set() lần đầu: ẩn ngay hoặc chạy hiệu ứng vào
       check(list);

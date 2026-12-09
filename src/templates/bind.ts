@@ -23,6 +23,14 @@ const lastWord = (v: string) => v.trim().split(/\s+/).pop() || '';
 /** Hàm buổi của nguồn (chunk 6636/8247): <11 SÁNG, <14 TRƯA, <18 CHIỀU, còn lại TỐI. */
 export const periodOf = (time: string) => { if (!time) return ''; const h = Number(time.split(':')[0]); return h < 11 ? 'SÁNG' : h < 14 ? 'TRƯA' : h < 18 ? 'CHIỀU' : 'TỐI'; };
 
+/** Buổi dạng chữ thường như nguồn bien-ngoc/…: "Buổi sáng". */
+export const periodLabel = (time: string) => { const p = periodOf(time); return p ? `Buổi ${p.toLocaleLowerCase('vi')}` : ''; };
+/** Giờ kiểu o-liu/nhung-hy/ky-vat: "18:00" → "18h00" (chunk 2076: e.replace(":", "h")). */
+export const hourLabel = (time: string) => (time ? time.replace(':', 'h') : '');
+const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+/** Thứ trong tuần của ngày ISO (chunk 9255: mảng P). */
+export const weekdayOf = (iso: string) => { const d = /^\d{4}-\d{2}-\d{2}/.test(iso || '') ? new Date(`${iso.slice(0, 10)}T12:00:00`) : null; return d && !Number.isNaN(d.getTime()) ? WEEKDAYS[d.getDay()] : ''; };
+
 export function sourceView(d: SourceData): View {
   return (key) => {
     let m = key.match(/^(groom|bride)\.(\w+)$/);
@@ -73,12 +81,41 @@ function candidates(key: string): Fmt[] {
     if (field === 'fullName') base.push(v => lastWord(get(v, field)));
     // Địa chỉ rút gọn về phần cuối (thành phố), vd "Ba Đình, Hà Nội" → "Hà Nội".
     if (field === 'address') base.push(v => get(v, field).split(',').slice(-1)[0]?.trim() || '');
-    if (key.startsWith('ev:e') && field === 'time') base.push(v => periodOf(get(v, 'time')));
+    if (key.startsWith('ev:e') && field === 'time') {
+      base.push(v => periodOf(get(v, 'time')));
+      base.push(v => periodLabel(get(v, 'time')));
+      base.push(v => hourLabel(get(v, 'time')));
+      // "18h00 · Thứ Bảy": giờ + thứ của ngày sự kiện.
+      base.push(v => [hourLabel(get(v, 'time')), weekdayOf(get(v, 'date'))].filter(Boolean).join(' · '));
+    }
     if (key.startsWith('ev:e') && (field === 'venue' || field === 'address'))
       for (const sep of [' · ', ', ', ' – ', ' - ', ' • ']) base.push(v => { const a = get(v, 'venue'), b = get(v, 'address'); return a && b ? `${a}${sep}${b}` : ''; });
   } else base.push(scalar);
   // Một số mẫu viết hoa sẵn trong chữ (không qua CSS).
   return [...base, ...base.map(f => (v: View) => f(v).toLocaleUpperCase('vi'))];
+}
+
+/**
+ * Dòng "địa điểm · địa chỉ" của sự kiện nhưng nguồn không gắn data-edit (hy-su-vintage dựng
+ * `[venue, address].filter(Boolean).join(" · ")` trong chunk 532): nhận ra theo dữ liệu demo của từng sự kiện.
+ */
+export function bindEventLine(text: string, src: SourceData | undefined, user: View): string | undefined {
+  const events = src?.events;
+  if (!events?.length) return undefined;
+  const norm = text.replace(/\s+/g, ' ');
+  let best: { from: string; to: string } | null = null;
+  events.forEach((e, i) => {
+    if (!e.venue || !e.address) return;
+    const o = user(`ev:e${i + 1}.venue`); const u = typeof o === 'object' && o ? o : {};
+    for (const sep of [' · ', ', ', ' – ', ' - ', ' • ']) {
+      const from = `${e.venue}${sep}${e.address}`;
+      if (norm.includes(from) && (!best || from.length > best.from.length)) best = { from, to: [u.venue, u.address].filter(Boolean).join(sep) };
+    }
+  });
+  if (!best) return undefined;
+  const { from, to } = best as { from: string; to: string };
+  const lead = text.match(/^\s*/)![0], trail = text.match(/\s*$/)![0];
+  return lead + norm.trim().replace(from, to) + trail;
 }
 
 /** Trả về chữ đã gắn dữ liệu thiệp, hoặc undefined nếu không nhận ra cách trình bày của nguồn. */
