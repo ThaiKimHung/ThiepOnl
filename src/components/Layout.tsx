@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { adminKey, api } from '../lib/api';
 
 export function Logo() {
@@ -18,19 +18,45 @@ export function Logo() {
 }
 
 export function Header({ right }: { right?: ReactNode }) {
+  const { pathname, hash } = useLocation();
+  const guide = pathname === '/' && hash === '#huong-dan';
+  const link = (to: string, label: string, active: boolean) => (
+    <Link to={to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>
+      {label}
+    </Link>
+  );
   return (
     <header className="app-header">
       <div className="wrap app-header-in">
         <Logo />
-        <nav className="app-nav">
-          <NavLink to="/" end>
-            Thiệp của tôi
-          </NavLink>
-          <NavLink to="/mau">Mẫu thiệp</NavLink>
+        <nav className="app-nav" aria-label="Điều hướng chính">
+          {link('/', 'Trang chủ', pathname === '/' && !guide)}
+          {link('/mau', 'Mẫu thiệp', pathname.startsWith('/mau'))}
+          {link('/#huong-dan', 'Hướng dẫn', guide)}
         </nav>
         <div className="app-header-right">{right}</div>
       </div>
     </header>
+  );
+}
+
+/** Chân trang gọn cho trang chủ và thư viện mẫu */
+export function SiteFooter() {
+  return (
+    <footer className="site-foot">
+      <div className="wrap site-foot-in">
+        <div>
+          <Logo />
+          <p>Công cụ làm thiệp cưới dùng riêng: thiệp, khách mời và ảnh cưới đều nằm trên máy của bạn.</p>
+        </div>
+        <nav aria-label="Liên kết cuối trang">
+          <Link to="/#thiep-cua-toi">Thiệp của tôi</Link>
+          <Link to="/mau">Mẫu thiệp</Link>
+          <Link to="/#huong-dan">Hướng dẫn</Link>
+          <Link to="/#hoi-dap">Hỏi đáp</Link>
+        </nav>
+      </div>
+    </footer>
   );
 }
 
