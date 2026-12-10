@@ -6,7 +6,8 @@ import { dotDate, mapsLink, monthGrid, parseISO, parts } from '../../lib/date';
 import type { GiftAccount, Side as PersonSide, WeddingData, Wish } from '../../lib/types';
 import type { CardMode } from '../../card/ctx';
 import { templates, useReferenceRenderer, type RefNode, type RenderState } from './ReferenceHero';
-import { bindText, hourLabel, sourceView, weddingView, type SourceData, type View } from '../bind';
+import { bindDemoEvent, bindDemoNames, bindEventLabel, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, hourLabel, mainEventIndex, replaceDemoDates, sourceMainIndex, sourceView, weddingView, type EventBranch, type SourceData, type View } from '../bind';
+import { canChiYear, lunarText, solarToLunar } from '../../lib/lunar';
 import { ReferenceGallery } from './ReferenceGallery';
 import { rotationHook } from './rotation';
 import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
@@ -21,6 +22,8 @@ import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
 type Side = 'groom' | 'bride';
 export type SheetKind = 'rsvp' | 'wishes' | 'gift';
 type RenderFn = (node: RefNode | string, key: string, st: RenderState) => ReactNode;
+/** Nút ảo gom nhiều phần tử anh em: dựng các con, không thêm thẻ. */
+const GROUP = '#group';
 
 // ───────────── Trạng thái dùng chung: lời chúc, bảng trượt ─────────────
 interface RefInteractive {
@@ -75,11 +78,15 @@ function listIds(n: RefNode | string, out = new Set<string>()): Set<string> {
   n.c.forEach((c) => listIds(c, out));
   return out;
 }
-function remapKeys(n: RefNode | string, prefix: string, from: number, to: number): RefNode | string {
+/** Đổi khoá của một mục danh sách từ chỉ số nguồn `from` sang chỉ số của thiệp `to`; `origin` nhớ chỉ số nguồn của nút đã đổi. */
+function remapKeys(n: RefNode | string, prefix: string, from: number, to: number, origin: WeakMap<RefNode, number>): RefNode | string {
   if (typeof n === 'string') return n;
   const a = { ...n.a };
-  if (a['data-edit']?.startsWith(`${prefix}${from}.`)) a['data-edit'] = `${prefix}${to}.${a['data-edit'].slice(`${prefix}${from}.`.length)}`;
-  return { ...n, a, c: n.c.map((c) => remapKeys(c, prefix, from, to)) };
+  const mine = a['data-edit']?.startsWith(`${prefix}${from}.`);
+  if (mine) a['data-edit'] = `${prefix}${to}.${a['data-edit'].slice(`${prefix}${from}.`.length)}`;
+  const out = { ...n, a, c: n.c.map((c) => remapKeys(c, prefix, from, to, origin)) };
+  if (mine) origin.set(out, from);
+  return out;
 }
 /** Thay các đoạn chữ của phần tử (bỏ qua nhánh con có data-edit riêng). */
 function mapRuns(n: RefNode, fn: (s: string, index: number) => RefNode | string): RefNode {
@@ -99,15 +106,15 @@ interface Env {
   w: WeddingData;
   mode: CardMode;
   names: { groom: string; bride: string };
-  lunar: string;
+  /** Dạng tên gọi: bản xem mẫu rút về từ cuối như nguồn, thiệp thật giữ nguyên. */
+  given: (name: string) => string;
   preview: Record<string, string>;
   guestName: string;
   /** Dữ liệu demo nguồn và dữ liệu thiệp theo khoá data-edit (bind.ts). */
   src: View;
   user: View;
-  /** Chỉ số (1-based) sự kiện chính trong dữ liệu demo nguồn và số sự kiện nguồn. */
-  srcMain: number;
-  srcEvents: number;
+  /** Dữ liệu demo nguồn thô (để nhận ra chữ demo không gắn khoá). */
+  data: SourceData;
 }
 const eventAt = (w: WeddingData, n: number) => w.events[n - 1] ?? (w.events.length ? w.events[w.events.length - 1] : undefined);
 function bindValue(env: Env, key: string): string | undefined {
@@ -158,30 +165,97 @@ function roleHidden(role: string, env: Env, node?: RefNode): boolean {
 }
 const calStamp = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
 
-/** Lưới lịch tháng của ngày cưới, dựng từ ô mẫu của nguồn (giữ class, tim ở ô ngày cưới). */
+const WEEKDAY_HEAD = /^(T[2-7]|CN|MON|TUE|WED|THU|FRI|SAT|SUN)$/;
+/** Lưới lịch tháng của nguồn: 7 ô tiêu đề thứ rồi tới các ô ngày (lx-cal, tx-cal và lưới riêng của từng mẫu). */
+const isCalendar = (n: RefNode) => { const kids = n.c.filter(isEl); return kids.length >= 35 && kids.slice(0, 7).every((k) => WEEKDAY_HEAD.test(norm(textOf(k)))); };
+/** Lưới lịch tháng của ngày cưới, dựng từ ô mẫu của nguồn (giữ class, trang trí ở ô ngày cưới). */
 function buildCalendar(grid: RefNode, iso: string): RefNode {
   const p = parts(iso);
   if (!p.year) return grid;
   const kids = grid.c.filter(isEl);
-  const weekdays = kids.filter((k) => hasClass(k, 'lx-cal-wd'));
-  const days = kids.filter((k) => hasClass(k, 'lx-cal-d'));
-  const sample = days.find((k) => norm(textOf(k)) && !hasClass(k, 'on')) || days[0];
+  const head = kids.slice(0, 7).map((k) => ({ ...k, c: k.c.map((c) => (typeof c === 'string' ? raw(c) : c)) }));
+  const days = kids.slice(7);
+  const numberOf = (k: RefNode) => norm(textOf(k)).match(/\d+/)?.[0] || '';
+  const out = (k: RefNode) => /calOut/.test(k.a.class || '');
+  // Ngày cưới demo là 12: ô đó mang lớp/trang trí "ngày cưới".
+  const on = days.find((k) => numberOf(k) === '12' && !out(k));
+  const sample = days.find((k) => numberOf(k) && k !== on && !out(k));
   if (!sample) return grid;
-  const blank = days.find((k) => !norm(textOf(k))) || { ...sample, c: [] };
-  const on = days.find((k) => hasClass(k, 'on'));
-  const deco = on ? on.c.filter(isEl) : [];
-  const cells = monthGrid(p.year, p.month).map((d): RefNode => {
-    if (d === null) return { ...blank, c: [] };
-    const wedding = d === p.day;
-    return { ...sample, a: { ...sample.a, class: wedding ? `${classes(sample).join(' ')} on` : sample.a.class || '' }, c: [raw(String(d)), ...(wedding ? deco : [])] };
+  const blank = days.find((k) => !numberOf(k)) || { ...sample, c: [] };
+  // hong-phan: ô ngoài tháng hiện số của tháng trước/sau.
+  const outside = days.find(out);
+  const withDay = (k: RefNode, d: number): RefNode => ({ ...k, c: k.c.map((c) => (typeof c === 'string' ? (/^\s*\d{1,2}\s*$/.test(c) ? raw(String(d)) : c) : c.t === '#raw' ? c : withDay(c, d))) });
+  const month = monthGrid(p.year, p.month);
+  // Nguồn không đệm ô trống cuối tháng (nhung-hy, vang-do) thì cũng không đệm.
+  if (days.length % 7) while (month[month.length - 1] === null) month.pop();
+  const first = month.findIndex((d) => d !== null), count = month.filter((d) => d !== null).length;
+  const previous = new Date(p.year, p.month - 1, 0).getDate();
+  const cells = month.map((d, i): RefNode => {
+    if (d === null) return outside ? withDay(outside, i < first ? previous - first + i + 1 : i - first - count + 1) : blank;
+    return withDay(d === p.day && on ? on : sample, d);
   });
-  return { ...grid, a: { ...grid.a, 'aria-label': `Lịch tháng ${p.month} năm ${p.year}, ngày cưới ${p.day}` }, c: [...weekdays, ...cells] };
+  const a = { ...grid.a };
+  if (/^Lịch tháng \d/.test(a['aria-label'] || '')) a['aria-label'] = `Lịch tháng ${p.month} năm ${p.year}, ngày cưới ${p.day}`;
+  return { ...grid, a, c: [...head, ...cells] };
 }
 
-interface Scan { qr: Map<RefNode, Side | 'tab'>; block: Map<RefNode, Side>; tabs: Set<RefNode>; wishlist: Set<RefNode>; roleHasQr: Set<RefNode> }
+/** Dải 7 ngày quanh ngày cưới (o-liu): mỗi ô là thứ + ngày, ô giữa là ngày cưới. */
+const isWeek = (n: RefNode) => { const kids = n.c.filter(isEl); return kids.length === 7 && kids.every((k) => { const [wd, day, more] = ownRuns(k); return !more && WEEKDAY_HEAD.test(wd || '') && /^\d{1,2}$/.test(day || ''); }); };
+function buildWeek(strip: RefNode, iso: string): RefNode {
+  const date = parseISO(iso);
+  if (!date) return strip;
+  let i = 0;
+  return { ...strip, c: strip.c.map((cell) => {
+    if (!isEl(cell)) return cell;
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + i++ - 3);
+    const values = [d.getDay() ? `T${d.getDay() + 1}` : 'CN', String(d.getDate()).padStart(2, '0')];
+    let k = 0;
+    return mapRuns(cell, () => raw(values[k++]));
+  }) };
+}
+const CLOCK = /^(\d{1,2}):(\d{2})$/;
+const minutes = (t: string) => { const m = t.match(CLOCK); return m ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
+const clock = (n: number) => { const v = ((n % 1440) + 1440) % 1440; return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`; };
+/**
+ * Khối "Đón khách hh:mm · Khai tiệc hh:mm": nguồn tính giờ đón khách từ giờ tiệc (huong-cang trước 90', nhung-do 60', moc-thu 30').
+ * Trả undefined nếu không phải khối đó, null nếu sự kiện không có giờ (nguồn ẩn cả khối).
+ */
+function bindWelcome(n: RefNode, time: string): RefNode | null | undefined {
+  const runs = ownRuns(n);
+  const [a, from, b, to] = runs;
+  if (runs.length !== 4 || a !== 'Đón khách' || b !== 'Khai tiệc' || !CLOCK.test(from) || !CLOCK.test(to)) return undefined;
+  if (!CLOCK.test(time)) return null;
+  return mapRuns(n, (r) => (r.trim() === from ? raw(clock(minutes(time) + minutes(from) - minutes(to))) : r.trim() === to ? raw(time) : r));
+}
+
+const LUNAR_MONTHS = ['Giêng', 'Hai', 'Ba', 'Tư', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười', 'Mười Một', 'Chạp'];
+/**
+ * Âm lịch viết cứng trong chữ nguồn, tính theo ngày của sự kiện (hoặc ngày cưới). Các cách viết:
+ * "Tức ngày 4 tháng 11 năm Bính Ngọ" · "(Nhằm ngày " "4 tháng 11" " âm lịch)" · "4 tháng Mười Một năm Bính Ngọ" · " · Âm lịch " "4" "/" "11".
+ * Trả null khi tắt âm lịch mà cả phần tử chỉ nói về âm lịch.
+ */
+function bindLunar(node: RefNode, iso: string, show: boolean): RefNode | null {
+  const isLunar = node.a['data-edit'] === 'lunarDate' || node.c.some((c) => typeof c === 'string' && /(Tức|Nhằm) ngày|âm lịch/i.test(c));
+  if (!isLunar) return node;
+  // Dạng "d/m" nằm chung dòng với ngày dương (dong-co): chỉ bỏ/thay đúng đoạn âm lịch.
+  const at = node.c.findIndex((c, i) => typeof c === 'string' && /âm lịch\s*$/i.test(c) && /^\d{1,2}$/.test(String(node.c[i + 1]).trim()));
+  const [y, m, d] = (iso || '').split('-').map(Number);
+  if (!show || !y || !m || !d) return at < 0 ? null : { ...node, c: node.c.filter((_, i) => i < at || i > at + 3) };
+  const l = solarToLunar(d, m, y);
+  return { ...node, c: node.c.map((c, i) => {
+    if (typeof c !== 'string') return c;
+    if (at >= 0 && (i === at + 1 || i === at + 3)) return raw(String(i === at + 1 ? l.day : l.month));
+    if (/^\s*Tức ngày.*năm/i.test(c)) return raw(`Tức ${lunarText(iso).replace(/^Ngày/, 'ngày').replace(/(ngày|tháng) 0(\d)/g, '$1 $2')}`);
+    if (/^\s*\d{1,2} tháng \d{1,2}\s*$/.test(c)) return raw(`${l.day} tháng ${l.month}`);
+    if (/^\s*\d{1,2} tháng \D+ năm /.test(c)) return raw(`${l.day} tháng ${LUNAR_MONTHS[l.month - 1]} năm ${canChiYear(l.year)}`);
+    return c;
+  }) };
+}
+
+interface Scan { qr: Map<RefNode, Side | 'tab'>; block: Map<RefNode, Side>; tabs: Set<RefNode>; wishlist: Set<RefNode>; wishRun: Map<RefNode, RefNode[]>; roleHasQr: Set<RefNode> }
 /** Quét cây gốc (trước khi sao chép) để biết ô QR thuộc bên nào và danh sách lời chúc mẫu nằm đâu. */
 function scan(root: RefNode): Scan {
-  const s: Scan = { qr: new Map(), block: new Map(), tabs: new Set(), wishlist: new Set(), roleHasQr: new Set() };
+  const s: Scan = { qr: new Map(), block: new Map(), tabs: new Set(), wishlist: new Set(), wishRun: new Map(), roleHasQr: new Set() };
   const visit = (n: RefNode, anc: RefNode[]) => {
     if (n.c.some((c) => typeof c === 'string' && QR_TEXT.test(c))) {
       for (const a of anc) if (a.a['data-ref-role']) s.roleHasQr.add(a);
@@ -192,16 +266,23 @@ function scan(root: RefNode): Scan {
         if (g || b) { const side: Side = g ? 'groom' : 'bride'; s.block.set(anc[i], side); s.qr.set(n, side); break; }
       }
     }
-    if (n.a['data-ref-role'] === 'wishes') { const list = findWishList(n); if (list) s.wishlist.add(list); }
+    // "mixed": phần gộp nhiều thứ (vuon-xuan, anh-dao, ngoc-bich, vom-dat để danh sách lời chúc ở đây).
+    const role = n.a['data-ref-role'];
+    if (role === 'wishes' || (role === 'mixed' && wishForm(n))) {
+      const list = findWishList(n);
+      if (list) s.wishlist.add(list);
+      else { const items = wishItems(n); if (items.length >= 2) s.wishRun.set(n, items); }
+    }
     n.c.forEach((c) => isEl(c) && visit(c, [...anc, n]));
   };
   visit(root, []);
   return s;
 }
-/** Danh sách lời chúc mẫu: khối đầu tiên (sau form nếu có) có ≥2 con cùng thẻ/lớp, mỗi con có tên + lời. */
-function findWishList(root: RefNode): RefNode | null {
-  const hasForm = (n: RefNode): boolean => n.t === 'form' || n.c.some((c) => isEl(c) && hasForm(c));
-  let passedForm = !hasForm(root);
+const wishForm = (n: RefNode): boolean => (n.t === 'textarea' && /^(text|msg)$/.test(n.a.name || '')) || n.c.some((c) => isEl(c) && wishForm(c));
+const hasForm = (n: RefNode): boolean => n.t === 'form' || n.c.some((c) => isEl(c) && hasForm(c));
+/** Danh sách lời chúc mẫu: khối (ngoài form) có ≥2 con cùng thẻ/lớp, mỗi con có tên + lời. */
+function findList(root: RefNode, afterForm: boolean): RefNode | null {
+  let passedForm = !afterForm || !hasForm(root);
   let found: RefNode | null = null;
   const visit = (n: RefNode) => {
     if (found) return;
@@ -216,6 +297,10 @@ function findWishList(root: RefNode): RefNode | null {
   visit(root);
   return found;
 }
+/** Ưu tiên danh sách đứng sau form; nhiều mẫu (sen-hong, dem-sao, vom-dat) đặt danh sách trước form. */
+const findWishList = (root: RefNode) => findList(root, true) || findList(root, false);
+/** vom-dat: lời chúc mẫu là các khối .wish nằm thẳng trong phần, không có khung bọc riêng. */
+const wishItems = (n: RefNode) => n.c.filter((c): c is RefNode => isEl(c) && /(^|_)wish__/.test(c.a.class || '') && ownRuns(c).length >= 2);
 
 const IDS: Record<string, string> = { rsvp: 'rsvp', wishes: 'wishes', gift: 'gift' };
 const assigned = new Set<string>();
@@ -237,6 +322,22 @@ function assignIds(id: string) {
 export function prepare(root: RefNode, env: Env): RefNode | null {
   const s = scan(root);
   const { w } = env;
+  /** Nút đã được đổi khoá theo danh sách → chỉ số sự kiện nguồn của nó (khoá hiện tại là chỉ số của thiệp). */
+  const origin = new WeakMap<RefNode, number>();
+  const srcEvents = env.data.events?.length || 0, srcMain = sourceMainIndex(env.data);
+  /** Sự kiện mà phần tử mang khoá ev:eN hiển thị: sự kiện nguồn nào, lấy dữ liệu sự kiện thứ mấy của thiệp. */
+  const branchOf = (n: RefNode): EventBranch | undefined => {
+    const m = n.a['data-edit']?.match(/^ev:e(\d+)\./);
+    if (!m) return undefined;
+    const k = Number(m[1]), from = origin.get(n);
+    return from === undefined ? { src: k, user: eventIndex(w, env.data, k) } : { src: from, user: k };
+  };
+  const branchesIn = (n: RefNode, out = new Map<number, EventBranch>()) => {
+    const b = branchOf(n);
+    if (b && !out.has(b.user)) out.set(b.user, b);
+    n.c.forEach((c) => isEl(c) && branchesIn(c, out));
+    return out;
+  };
   const count = (g: string) => (g === 'ev:e' ? w.events.length : g === 'story:s' ? w.story.length : w.schedule.length);
   const listChildren = (children: (RefNode | string)[]): (RefNode | string)[] => {
     const ids = children.map((c) => { if (!isEl(c) || /^(section|main|footer|header)$/.test(c.t)) return null; const set = listIds(c); return set.size === 1 ? [...set][0] : null; });
@@ -247,13 +348,14 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
     const out: (RefNode | string)[] = [];
     // Chỉ số đích cho từng nhóm: mặc định 1..số mục của thiệp. Danh sách sự kiện mà nguồn bỏ sự kiện chính
     // (vd "Thông tin lễ cưới" chỉ có vu quy, thành hôn; tiệc cưới ở phần riêng) → các sự kiện không phải sự kiện chính.
-    const localMain = (() => { const i = w.events.findIndex((e) => e.date === w.mainDate && e.time === w.mainTime); return (i >= 0 ? i : w.events.length - 1) + 1; })();
+    const localMain = mainEventIndex(w, srcMain);
     const targets = (g: string, shown: number[]): number[] => {
       const all = Array.from({ length: count(g) }, (_, j) => j + 1);
-      const nonMain = Array.from({ length: env.srcEvents }, (_, j) => j + 1).filter((j) => j !== env.srcMain);
-      if (g === 'ev:e' && env.srcMain && shown.length > 0 && shown.join() === nonMain.join()) return all.filter((j) => j !== localMain);
-      // Danh sách liên tục 1..m: theo số mục của thiệp. Danh sách chọn riêng (vd e3 rồi e2): giữ nguyên chỉ số, không nhân thêm.
+      const nonMain = Array.from({ length: srcEvents }, (_, j) => j + 1).filter((j) => j !== srcMain);
+      if (g === 'ev:e' && srcMain && shown.length > 0 && shown.join() === nonMain.join()) return all.filter((j) => j !== localMain);
+      // Danh sách liên tục 1..m: theo số mục của thiệp. Danh sách chọn riêng (vd e3 rồi e2): giữ đúng vai trò từng mục, không nhân thêm.
       if (shown.every((k, i) => k === i + 1)) return all;
+      if (g === 'ev:e') return [...new Set(shown.map((k) => eventIndex(w, env.data, k)))].filter((k) => k <= count(g));
       return shown.filter((k) => k <= count(g));
     };
     const plan = new Map<string, number[]>();
@@ -268,13 +370,27 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
       const [, g, k] = id.match(/^(ev:e|story:s|program:p)(\d+)$/)!;
       const T = plan.get(g)!, t = ordinal.get(g) || 0;
       ordinal.set(g, t + 1);
-      if (t < T.length) out.push(remapKeys(c, g, Number(k), T[t]));
+      if (t < T.length) out.push(remapKeys(c, g, Number(k), T[t], origin));
       const group = ids.map((x, j) => (x?.startsWith(g) ? j : -1)).filter((j) => j >= 0);
-      if (i === group[group.length - 1]) for (let e = t + 1; e < T.length; e++) out.push(remapKeys(c, g, Number(k), T[e]));
+      if (i === group[group.length - 1]) for (let e = t + 1; e < T.length; e++) out.push(remapKeys(c, g, Number(k), T[e], origin));
     });
     return out;
   };
-  const prep = (n: RefNode, ev: number): RefNode | null => {
+  /** Mục chuyện tình duy nhất trong nhánh (chỉ số nguồn và chỉ số của thiệp). */
+  const storyIn = (n: RefNode): EventBranch | undefined => {
+    const found = new Map<number, number>();
+    const visit = (x: RefNode) => {
+      const k = Number(x.a['data-edit']?.match(/^story:s(\d+)\./)?.[1]);
+      if (k) found.set(k, origin.get(x) ?? k);
+      x.c.forEach((c) => isEl(c) && visit(c));
+    };
+    visit(n);
+    if (found.size !== 1) return undefined;
+    const [[user, src]] = found;
+    return { src, user };
+  };
+  /** `branch`: sự kiện của nhánh đang xét; `iso`: ngày áp cho chữ trong nhánh; `story`: mục chuyện tình của nhánh. */
+  const prep = (n: RefNode, branch: EventBranch | undefined, iso: string, story?: EventBranch): RefNode | null => {
     if (n.t === '#raw') return n;
     const role = n.a['data-ref-role'];
     if (role && roleHidden(role, env, n)) return null;
@@ -287,61 +403,82 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
     if (qr) a['data-ref-qr'] = qr;
     if (s.tabs.has(n)) a['data-ref-gifttabs'] = '';
     if (s.wishlist.has(n)) return { ...n, a: { ...a, 'data-ref-wishlist': '' } };
-    if (hasClass(n, 'lx-cal-grid')) {
-      // Lưới lịch theo cùng ngày với tiêu đề lịch (ev:eN.date của nguồn), mặc định ngày cưới chính.
-      const date = (ev ? eventAt(w, ev)?.date : '') || w.mainDate;
-      return buildCalendar({ ...n, a: { ...n.a, 'data-ref-date': date } }, date);
-    }
+    // Lịch có tiêu đề gắn sự kiện: cả khối lịch theo sự kiện đó.
     if (hasClass(n, 'lx-cal')) {
       const head = n.c.find((c): c is RefNode => typeof c !== 'string' && hasClass(c, 'lx-cal-head'));
-      const key = head?.a['data-edit']?.match(/^ev:e(\d+)\./);
-      if (key) ev = Number(key[1]);
+      branch = (head && branchOf(head)) || branch;
     }
-    // Sự kiện của nhánh: khóa ev:eN duy nhất trong nhánh, nếu không thì kế thừa.
-    const evs = [...listIds(n)].filter((x) => x.startsWith('ev:e'));
-    if (evs.length === 1) ev = Number(evs[0].slice(4));
-    const event = eventAt(w, ev);
+    // Sự kiện của nhánh: khóa của chính nút, hoặc khóa ev:eN duy nhất trong nhánh, nếu không thì kế thừa.
+    const inside = branchesIn(n);
+    const own = branchOf(n);
+    if (own) {
+      branch = own;
+      a['data-edit'] = a['data-edit'].replace(/^ev:e\d+/, `ev:e${own.user}`);
+    } else if (inside.size === 1) branch = [...inside.values()][0];
+    const event = branch ? w.events[branch.user - 1] : undefined;
+    const date = event?.date || iso;
+    if (date !== iso) a['data-ref-date'] = date;
+    // Lưới lịch theo cùng ngày với tiêu đề lịch (ev:eN.date của nguồn), mặc định ngày cưới chính.
+    if (isCalendar(n)) return buildCalendar({ ...n, a: hasClass(n, 'lx-cal-grid') ? { ...a, 'data-ref-date': date } : a }, date);
+    if (isWeek(n)) return buildWeek({ ...n, a }, date);
+    // Sở thích hai người không có trong dữ liệu thiệp: chỉ bản xem mẫu (có ảnh demo) mới hiện.
+    if (/^(groom|bride)\.likes$/.test(a['data-edit'] || '') && !('demoImages' in w)) return null;
+    // Nhãn trợ năng và chữ thay ảnh mang dữ liệu demo.
+    for (const name of ['aria-label', 'alt']) if (a[name]) a[name] = bindDemoNames(a[name], env.names, env.given) ?? bindEventLabel(a[name], env.data, w, branch);
+    const link = event ?? w.events[mainEventIndex(w, srcMain) - 1];
     // Link bản đồ / thêm vào lịch → link thật theo sự kiện; link khác giữ dạng chữ.
     if (a['data-href']) {
       const href = a['data-href'];
       delete a['data-href'];
       if (/calendar\.google\.com/.test(href)) {
-        const start = parseISO(event?.date || w.mainDate, event?.time || w.mainTime);
+        const start = parseISO(link?.date || w.mainDate, link?.time || w.mainTime);
         if (start) {
           const end = new Date(start.getTime() + 3 * 36e5);
-          const q = new URLSearchParams({ action: 'TEMPLATE', text: `Lễ cưới ${env.names.groom} & ${env.names.bride}`, dates: `${calStamp(start)}/${calStamp(end)}`, location: [event?.venue, event?.address].filter(Boolean).join(', ') });
+          const q = new URLSearchParams({ action: 'TEMPLATE', text: `Lễ cưới ${env.names.groom} & ${env.names.bride}`, dates: `${calStamp(start)}/${calStamp(end)}`, location: [link?.venue, link?.address].filter(Boolean).join(', ') });
           a = { ...a, href: `https://calendar.google.com/calendar/render?${q}`, target: '_blank', rel: 'noopener noreferrer' };
         }
       } else {
-        const q = event?.mapQuery || event?.address || event?.venue || '';
+        const q = link?.mapQuery || link?.address || link?.venue || '';
         if (q) a = { ...a, href: mapsLink(q), target: '_blank', rel: 'noopener noreferrer' };
       }
       if (a.href) n = { ...n, t: 'a' };
     }
-    let node: RefNode = { ...n, a };
+    story = storyIn(n) || story;
+    const welcome = bindWelcome({ ...n, a }, (event ?? link)?.time || '');
+    if (welcome === null) return null;
+    if (welcome) n = welcome;
     const key = a['data-edit'];
+    // Sự kiện không có địa chỉ: bỏ cả phần tử (kể cả ngoặc bao quanh của nguồn).
+    if (own && event && !event.address && key.endsWith('.address')) return null;
+    const lunar = bindLunar({ ...n, a }, date, w.showLunar);
+    if (!lunar) return null;
+    let node: RefNode = lunar;
+    // Không đặt hạn phản hồi: bỏ dòng chỉ có ngày hạn viết cứng.
+    if (!w.rsvp.deadline && node.c.some((c) => typeof c === 'string' && hasDemoDeadline(c) && /^\s*[\d./\s]+$/.test(c))) return null;
+    // Thứ tách đôi hai dòng "Thứ" / "Bảy" (hong-phan).
+    if (node.c.includes('Thứ') && node.c.includes('Bảy')) {
+      const [first, ...rest] = dateBits(date).weekday.split(' ');
+      node = { ...node, c: node.c.map((c) => (c === 'Thứ' ? raw(first || '') : c === 'Bảy' ? raw(rest.join(' ')) : c)) };
+    }
     const runs = ownRuns(node);
-    // Âm lịch: ẩn khi tắt; giữ ngoặc/chữ bao của nguồn.
-    // Dòng ngày viết thư ("<thành phố>, ngày D tháng M năm Y"): nguồn dùng ngày hôm nay.
+    // Âm lịch đã gắn ở trên. Dòng ngày viết thư ("<thành phố>, ngày D tháng M năm Y"): nguồn dùng ngày hôm nay.
     if (key && /\.address$/.test(key) && runs.some((r) => /^,?\s*ngày$/i.test(r.trim()))) {
-      const today = new Date(), parts = [String(today.getDate()), String(today.getMonth() + 1), String(today.getFullYear())];
+      const today = new Date(), now = [String(today.getDate()), String(today.getMonth() + 1), String(today.getFullYear())];
       let k = 0;
-      node = mapRuns(node, (r) => { if (/^\d{1,4}$/.test(r.trim()) && k < 3) return raw(parts[k++]); const b = bindText(key, r, env.src, env.user); return b !== undefined ? raw(b) : raw(r); });
-    } else if (key === 'lunarDate' || node.c.some((c) => typeof c === 'string' && /^\s*Tức ngày/i.test(c))) {
-      if (!env.lunar) return null;
-      node = mapRuns(node, (r) => (/^\s*Tức ngày/i.test(r) ? raw(`Tức ${env.lunar.replace(/^Ngày/, 'ngày').replace(/(ngày|tháng) 0(\d)/g, '$1 $2')}`) : r));
+      node = mapRuns(node, (r) => { if (/^\d{1,4}$/.test(r.trim()) && k < 3) return raw(now[k++]); const b = bindText(key, r, env.src, env.user); return b !== undefined ? raw(b) : raw(r); });
     } else if (key === 'rsvpDeadline') {
       if (!w.rsvp.deadline) return null;
       node = mapRuns(node, (r) => { const m = r.match(/\d{1,2}(\s*[./-]\s*)\d{1,2}\s*[./-]\s*\d{2,4}/); return m ? raw(r.replace(m[0], dotDate(w.rsvp.deadline, m[1]))) : r; });
     } else if (key && !key.endsWith('.date')) {
       // Ưu tiên gắn theo đúng cách trình bày của nguồn (tên gọi, buổi, "địa điểm · địa chỉ"…).
       let bound = false;
-      const viaSource = mapRuns(node, (r) => { const b = bindText(key, r, env.src, env.user); if (b === undefined) return r; bound = true; return raw(b); });
+      const src: View = own ? () => env.src(`ev:e${own.src}.`) : env.src;
+      const viaSource = mapRuns(node, (r) => { const b = own ? bindEventText(key, r, src, env.user, date) : bindText(key, r, src, env.user); if (b === undefined) return r; bound = true; return raw(b); });
       const value = bound ? undefined : bindValue(env, key);
       if (bound) node = viaSource;
       else if (value !== undefined) {
-        const demo = env.preview[key];
-        if (runs.length === 1) node = mapRuns(node, (r) => raw(value));
+        const demo = env.preview[own ? key.replace(/^ev:e\d+/, `ev:e${own.src}`) : key];
+        if (runs.length === 1) node = mapRuns(node, () => raw(value));
         else if (demo && runs.includes(norm(demo))) node = mapRuns(node, (r) => (norm(r) === norm(demo) ? raw(value) : r));
       }
     }
@@ -351,10 +488,22 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
       node = mapRuns(node, (r) => (/^\s*\d{1,2}h\d{2}(\s·\s|\s*$)/.test(r) ? r.replace(/\d{1,2}h\d{2}(\s·\s)?/, (_, sep?: string) => (hour ? `${hour}${sep || ''}` : '')) : r));
       node = { ...node, a: { ...node.a, 'data-ref-date': event?.date || w.mainDate } };
     }
-    const children = listChildren(node.c).map((c) => (isEl(c) ? prep(c, ev) : c)).filter((c): c is RefNode | string => c !== null);
+    // Chữ demo của sự kiện không gắn khoá riêng (tên lễ in hoa, địa điểm trong bản đồ vẽ, dòng "địa điểm · địa chỉ").
+    if (branch) node = { ...node, c: node.c.map((c) => { if (typeof c !== 'string' || !c.trim()) return c; const b = bindDemoEvent(replaceDemoDates(c, date), env.data, w, branch); return b === undefined ? c : raw(b); }) };
+    // Năm của mục chuyện tình viết ngoài phần tử gắn khoá (chấm mốc của anh-dao).
+    const year = story && env.data.story?.[story.src - 1]?.year;
+    if (year) node = { ...node, c: node.c.map((c) => (typeof c === 'string' && c.trim() === year ? raw(w.story[story!.user - 1]?.date || '') : c)) };
+    const run = s.wishRun.get(n);
+    if (run) {
+      // Gom các lời chúc mẫu vào một nhóm ảo (dựng không thêm thẻ) để thay bằng lời chúc thật.
+      const group: RefNode = { t: GROUP, a: {}, c: run };
+      s.wishlist.add(group);
+      node = { ...node, c: node.c.flatMap((c) => (c === run[0] ? [group] : run.includes(c as RefNode) ? [] : [c])) };
+    }
+    const children = listChildren(node.c).map((c) => (isEl(c) ? prep(c, branch, date, story) : c)).filter((c): c is RefNode | string => c !== null);
     return { ...node, c: children };
   };
-  return prep(root, 0);
+  return prep(root, undefined, w.mainDate);
 }
 
 // ───────────── Bước 2: dựng React ─────────────
@@ -438,16 +587,17 @@ function useSectionRenderer(id = '', playing = false, vinylOn = false) {
 
 /** Một phần nội dung cấp đầu (main/section/footer) của mẫu. */
 export function ReferenceSection({ id, index, playing = false, vinylOn = false }: { id: string; index: number; playing?: boolean; vinylOn?: boolean }) {
-  const { w, mode, guest, lunar } = useCard();
+  const { w, mode, guest } = useCard();
   const { run } = useSectionRenderer(id, playing, vinylOn);
   assignIds(id);
   const template = templates[id];
   const source = template?.layout?.[index]?.node;
   const names = w.brideFirst ? { groom: w.bride.name || '', bride: w.groom.name || '' } : { groom: w.groom.name || '', bride: w.bride.name || '' };
   const srcData = (template as { data?: SourceData } | undefined)?.data || {};
-  const node = useMemo(() => (source ? prepare({ ...source, a: { ...source.a, 'data-ref-part': 'section' } }, { w, mode, names, lunar, preview: template?.preview || {}, guestName: guest?.name || '', src: sourceView(srcData), user: weddingView(w, names, mode !== 'live'), srcMain: (srcData.events || []).findIndex((e) => (e as { main?: boolean }).main) + 1, srcEvents: srcData.events?.length || 0 }) : null),
+  const given = (name: string) => (mode === 'live' ? name : name.trim().split(/\s+/).pop() || '');
+  const node = useMemo(() => (source ? prepare({ ...source, a: { ...source.a, 'data-ref-part': 'section' } }, { w, mode, names, given, preview: template?.preview || {}, guestName: guest?.name || '', src: sourceView(srcData), user: weddingView(w, names, mode !== 'live'), data: srcData }) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [source, w, mode, lunar, guest?.name]);
+    [source, w, mode, guest?.name]);
   if (!node) return null;
   return <>{run(node, `${id}-s${index}`)}</>;
 }
@@ -477,16 +627,18 @@ function WishList({ node, st, render }: { node: RefNode; st: RenderState; render
   const { mode } = useCard();
   const ref = useRef_();
   const kids = node.c.filter(isEl);
-  if (!ref || !kids.length) return <>{render(node, 'wl', st)}</>;
+  if (!ref || !kids.length) return <>{kids.map((x, i) => render(x, `wl-${i}`, st))}</>;
   const seen = new Set<string>();
   const list = (mode === 'live' ? [...ref.added, ...ref.wishes] : ref.added).filter((x) => !seen.has(x.id) && !!seen.add(x.id));
   list.sort((x, y) => Number(!!y.pinned) - Number(!!x.pinned));
   // Link thật: chỉ lời chúc thật (chưa có thì không hiện gì); bản xem thử giữ lời chúc mẫu của nguồn.
   if (mode === 'live' && !list.length) return null;
   const items = list.map((x) => fillWish(kids[0], x));
+  const shown = mode === 'live' ? items : [...items, ...kids];
+  if (node.t === GROUP) return <>{shown.map((x, i) => render(x, `wl-${i}`, st))}</>;
   const a = { ...node.a };
   delete a['data-ref-wishlist'];
-  return <>{render({ ...node, a, c: mode === 'live' ? items : [...items, ...kids] }, 'wl', st)}</>;
+  return <>{render({ ...node, a, c: shown }, 'wl', st)}</>;
 }
 
 // ───────────── Quà mừng ─────────────
@@ -517,6 +669,8 @@ interface FormScope {
   kind: 'rsvp' | 'wishes';
   attending: 'yes' | 'no';
   setAttending: (v: 'yes' | 'no') => void;
+  seats: number;
+  setSeats: (v: number) => void;
   side: string;
   setSide: (v: string) => void;
   status: { text: string; error: boolean } | null;
@@ -524,12 +678,15 @@ interface FormScope {
   info: FormInfo;
   guestName: string;
 }
-interface FormInfo { attButtons: RefNode[]; attChecks: RefNode[]; submits: RefNode[]; statusEl: RefNode | null; alertEl: RefNode | null; selects: Map<RefNode, { name: string; label: string; special: boolean }>; labels: Map<RefNode, string>; initial: 'yes' | 'no' }
+interface FormInfo { attButtons: RefNode[]; seatButtons: RefNode[]; attChecks: RefNode[]; submits: RefNode[]; statusEl: RefNode | null; alertEl: RefNode | null; selects: Map<RefNode, { name: string; label: string; special: boolean }>; labels: Map<RefNode, string>; initial: 'yes' | 'no' }
+const isSeat = (n: RefNode) => n.t === 'button' && n.a.role === 'radio' && /^\d+$/.test(norm(textOf(n)).trim());
 function analyzeForm(form: RefNode): FormInfo {
-  const info: FormInfo = { attButtons: [], attChecks: [], submits: [], statusEl: null, alertEl: null, selects: new Map(), labels: new Map(), initial: 'yes' };
+  const info: FormInfo = { attButtons: [], seatButtons: [], attChecks: [], submits: [], statusEl: null, alertEl: null, selects: new Map(), labels: new Map(), initial: 'yes' };
   const visit = (n: RefNode, label: RefNode | null) => {
     if (n.t === 'label') label = n;
-    if (n.t === 'button' && n.a.role === 'radio' && !sideOfText(textOf(n))) { info.attButtons.push(n); if (hasClass(n, 'on') && info.attButtons.length === 2) info.initial = 'no'; }
+    // Nút số vé (lx-seats của thuoc-phim): chọn số người, không phải có/không tham dự.
+    if (isSeat(n)) info.seatButtons.push(n);
+    else if (n.t === 'button' && n.a.role === 'radio' && !sideOfText(textOf(n))) { info.attButtons.push(n); if (hasClass(n, 'on') && info.attButtons.length === 2) info.initial = 'no'; }
     if (n.t === 'button' && n.a.type === 'submit') info.submits.push(n);
     if (n.t === 'input' && n.a.type === 'checkbox' && !n.a.name) info.attChecks.push(n);
     if (n.t === 'input' && n.a.type === 'radio' && n.a.name === 'att' && 'checked' in n.a && n.a.value === 'no') info.initial = 'no';
@@ -584,6 +741,12 @@ function formHook(node: RefNode, key: string, st: RenderState, f: FormScope, ren
     const select = node.c.find((c): c is RefNode => isEl(c) && c.t === 'select');
     if (select) return <PickLabel key={key} node={node} select={select} st={st} render={render} propsOf={propsOf} />;
   }
+  // Như nguồn: bận không đến thì ẩn phần chọn số vé.
+  if (hasClass(node, 'lx-seats') && f.attending === 'no') return null;
+  if (isSeat(node)) {
+    const n = Number(norm(textOf(node))), on = f.seats === n;
+    return createElement('button', { ...props(), type: 'button', className: on ? 'on' : '', 'aria-checked': on, onClick: () => f.setSeats(n) }, ...kids());
+  }
   if (node.t === 'button' && a.role === 'radio') {
     const side = sideOfText(textOf(node));
     const base = classes(node).filter((c) => c !== 'on').join(' ');
@@ -623,6 +786,7 @@ function RefForm({ node, st, render, propsOf }: { node: RefNode; st: RenderState
   const isWish = (n: RefNode): boolean => (n.t === 'textarea' && /^(text|msg)$/.test(n.a.name || '')) || n.c.some((c) => isEl(c) && isWish(c));
   const kind: FormScope['kind'] = isWish(node) ? 'wishes' : 'rsvp';
   const [attending, setAttending] = useState<'yes' | 'no'>(info.initial);
+  const [seats, setSeats] = useState(1);
   const [side, setSide] = useState<string>(guest?.side || '');
   const [status, setStatus] = useState<FormScope['status']>(null);
   const [busy, setBusy] = useState(false);
@@ -657,7 +821,7 @@ function RefForm({ node, st, render, propsOf }: { node: RefNode; st: RenderState
     if (!name) return say('Bạn nhập tên giúp mình nhé', true);
     const viaButton = submitter?.getAttribute('data-ref-att') as 'yes' | 'no' | null;
     const att: 'yes' | 'no' = viaButton || (fd.has('att') ? (get('att') === 'no' ? 'no' : 'yes') : attending);
-    const count = att === 'yes' ? Math.max(1, Math.min(20, Math.round(Number(get('count')) || 1))) : 0;
+    const count = att === 'yes' ? Math.max(1, Math.min(20, Math.round(info.seatButtons.length ? seats : Number(get('count')) || 1))) : 0;
     const extras = [...info.selects.values()].filter((s) => !s.special).map(({ name: n, label }) => (get(n) ? `${label || n}: ${get(n)}` : '')).filter(Boolean);
     const message = [get('note'), ...extras].filter(Boolean).join(' · ');
     if (mode !== 'live') return say('Cảm ơn bạn! Bản xem thử — phản hồi sẽ không được lưu.');
@@ -667,7 +831,7 @@ function RefForm({ node, st, render, propsOf }: { node: RefNode; st: RenderState
       say(att === 'yes' ? 'Cảm ơn bạn! Hẹn gặp bạn trong ngày vui nhé.' : 'Cảm ơn bạn! Tiếc quá, hẹn gặp bạn dịp khác nhé.');
     } catch (err) { say((err as Error).message, true); } finally { setBusy(false); }
   };
-  const scope: FormScope = { kind, attending, setAttending, side, setSide, status, busy, info, guestName: guest?.name || '' };
+  const scope: FormScope = { kind, attending, setAttending, seats, setSeats, side, setSide, status, busy, info, guestName: guest?.name || '' };
   const inner: RenderState = { ...st, scope: { ...st.scope, form: scope, skip: node } };
   const children = formNode.c.map((c, i) => render(c, `f-${i}`, inner));
   // Form nguồn không có ô trạng thái thì thêm một dòng để báo kết quả.

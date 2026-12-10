@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { FullscreenCtx } from '../../card/ctx';
 import { dotDate } from '../../lib/date';
 import type { WeddingData } from '../../lib/types';
 import generated from '../generated/heroes.json';
@@ -27,7 +28,7 @@ export function ReferenceShell({ id, w, names: namesOverride, children }: { id: 
         {w.mainDate && <span className="ref-shell-date">{dotDate(w.mainDate, '.')}</span>}
         <span className="ref-shell-scroll">Cuộn để xem thiệp</span>
       </aside>
-      <div className="ref-shell-card">{children}</div>
+      <div className="ref-shell-card"><FullscreenCtx.Provider value>{children}</FullscreenCtx.Provider></div>
     </div>
   );
 }

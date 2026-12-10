@@ -20,3 +20,11 @@
 :where(.ref-sheet) :where(.lx-qr img) { max-width: 240px; margin: 0 auto; }
 :where(.ref-sheet) :where(.lx-msg) { text-align: center; font-size: 13px; min-height: 18px; margin: 0; }
 :where([data-reference-template] button[data-src-tag="button"]) { cursor: pointer; }
+
+/* Mảnh chữ tách cho hiệu ứng data-fx-split (splitText.tsx). Nguồn che cả dòng khi tách theo dòng: chỉ che chiều dọc để không cắt nét nghiêng giữa các từ. */
+fx-word, fx-char, fx-mask { display: inline-block; position: relative; }
+fx-mask { overflow: clip; }
+[data-fx-split="lines"] fx-mask { overflow: visible; overflow-y: clip; }
+
+/* Phần tử đang chạy hiệu ứng hiện dần (Web Animations) không được làm mốc neo cuộn: trình duyệt sẽ giật trang vài px khi hiệu ứng bắt đầu. Nguồn dùng GSAP nên không bị. */
+.ref-shell :is([data-fx], .tpl-rv, [data-fx-stagger] > *, [data-fx-split]) { overflow-anchor: none; }

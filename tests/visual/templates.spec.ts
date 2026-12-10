@@ -44,10 +44,6 @@ for (const [label, group] of groups) {
     if ((row as Row & { capturedAt?: string }).capturedAt) await page.clock.setSystemTime(new Date((row as Row & { capturedAt?: string }).capturedAt!));
     await page.goto(`/mau/invio/${row.id}?fullscreen=1`, { waitUntil: 'load' });
     await expect(page.locator(`[data-reference-template="${row.id}"]`)).toBeVisible();
-    // Chromium scroll anchoring: sau scrollTo, khi hoạt ảnh hiện dần (data-fx, WAAPI translateY) của phần tử neo vừa bắt đầu và có một lần
-    // layout, scrollTop bị lệch vài px (đo trên hy-su-vintage 390x844: 844→841 ở ~5% lần chạy, 768x1024: 1024→1021 ở ~4%; tắt overflow-anchor: 0/150).
-    // Chỉ loại phần tử data-fx khỏi vai trò mốc neo. Không tắt neo cho cả trang: baseline nguồn có neo cuộn thật (moc-thu 768x1024 scroll-1: 1024→1010).
-    await page.addStyleTag({ content: '.ref-shell [data-fx] { overflow-anchor: none !important }' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.evaluate(async()=>{const visible=Array.from(document.images).filter(img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth;});await Promise.all(visible.map(img=>img.decode()));});

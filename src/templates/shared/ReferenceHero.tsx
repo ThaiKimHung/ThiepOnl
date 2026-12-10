@@ -1,13 +1,14 @@
-import { cloneElement, createElement, isValidElement, useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
+import { cloneElement, createElement, isValidElement, useContext, useEffect, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { listAssets } from '../../assets/registry';
-import { useCard } from '../../card/ctx';
+import { FullscreenCtx, useCard } from '../../card/ctx';
 import { dotDate } from '../../lib/date';
 import {referenceStyle} from '../style';
-import { bindEventLine, bindText, sourceView, weddingView, type SourceData } from '../bind';
+import { bindDemoEvent, bindDemoNames, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, replaceDemoDates, replaceDemoDeadline, sourceView, weddingView, type SourceData } from '../bind';
 import generated from '../generated/heroes.json';
 import '../generated/heroes.css';
 import './reference.css';
 import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
+import { plainText, splitText, type SplitKind } from './splitText';
 
 /** Nút DOM nguồn đã làm sạch. `#raw`: chữ đã gắn dữ liệu, dựng nguyên văn (không thay chữ mẫu nữa). */
 export type RefNode = { t: string; a: Record<string, string>; c: (RefNode | string)[] };
@@ -110,11 +111,26 @@ const tagNames: Record<string, string> = { clippath: 'clipPath', lineargradient:
 const attributeNames: Record<string, string> = { class: 'className', viewbox: 'viewBox', preserveaspectratio: 'preserveAspectRatio', pathlength: 'pathLength', patternunits: 'patternUnits', patterntransform: 'patternTransform', patterncontentunits: 'patternContentUnits', gradientunits: 'gradientUnits', gradienttransform: 'gradientTransform', spreadmethod: 'spreadMethod', stddeviation: 'stdDeviation', startoffset: 'startOffset', textlength: 'textLength', lengthadjust: 'lengthAdjust', maskunits: 'maskUnits', clippathunits: 'clipPathUnits', maxlength: 'maxLength', tabindex: 'tabIndex', inputmode: 'inputMode', autocomplete: 'autoComplete', novalidate: 'noValidate', readonly: 'readOnly', enterkeyhint: 'enterKeyHint', for: 'htmlFor' };
 const reactAttr = (name: string) => attributeNames[name] || (name.startsWith('aria-') || name.startsWith('data-') ? name : name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()));
 
+/** Đếm các số "12" của một khối ngày: số đầu là ngày (monthFirst: là tháng); đã gặp "Tháng 12" thì số còn lại là ngày. */
+export type DateParts = { index: number; monthFirst?: boolean; monthDone?: boolean };
+const dateGroups = new WeakMap<RefNode, DateParts | null>();
+const textRuns = (n: RefNode | string): string[] => (typeof n === 'string' ? (n.trim() ? [n.trim()] : []) : n.c.flatMap(textRuns));
+/** Khối không gắn .date nhưng chỉ gồm các số ngày/tháng/năm demo ("12 12 2026", "'26 12 12", "12.12"): đếm như phần tử ngày. */
+function dateGroup(node: RefNode): DateParts | undefined {
+  let found = dateGroups.get(node);
+  if (found === undefined) {
+    const runs = textRuns(node).filter((r) => !/^[.·/'’—-]+$/.test(r));
+    found = runs.filter((r) => r === '12').length === 2 && runs.every((r) => r === '12' || r === '2026' || r === '26') ? { index: 0, monthFirst: runs[0] !== '12' } : null;
+    dateGroups.set(node, found);
+  }
+  return found ? { ...found } : undefined;
+}
+
 /** Trạng thái truyền xuống khi dựng cây nguồn. */
 export interface RenderState {
   parentClass: string;
   slot: string;
-  dateParts?: { index: number };
+  dateParts?: DateParts;
   /** Ngày (YYYY-MM-DD) cho chữ ngày tháng trong nhánh này; mặc định ngày cưới chính. */
   dateISO?: string;
   /** Chữ liền trước trong cùng phần tử cha ("Tháng" + "12" → tháng). */
@@ -133,6 +149,8 @@ export interface RenderState {
   dormant?: boolean;
   /** Bên trong nút nhạc nguồn (.lx-music). */
   music?: boolean;
+  /** Bên trong phần tử data-fx-split: chữ được tách thành mảnh để chạy hiệu ứng. */
+  split?: SplitKind;
   /** Bên trong nút bật/tắt nhạc có data-music-toggle (đĩa than). */
   toggle?: boolean;
   /** Vị trí ảnh của nhánh này theo data-edit-photo nguồn: cover, album.N, groom, bride. */
@@ -181,28 +199,19 @@ function DockTop({ node, render, st }: { node: RefNode; render: (node: RefNode |
   </button>;
 }
 
-const dateCache = new Map<string, { day: string; month: string; year: string; weekday: string }>();
-function dateBits(iso: string) {
-  let v = dateCache.get(iso);
-  if (!v) {
-    const date = iso ? new Date(`${iso}T12:00:00`) : null;
-    const ok = !!date && !isNaN(date.getTime());
-    v = ok ? { day: String(date!.getDate()).padStart(2, '0'), month: String(date!.getMonth() + 1).padStart(2, '0'), year: String(date!.getFullYear()), weekday: date!.toLocaleDateString('vi-VN', { weekday: 'long' }) } : { day: '', month: '', year: '', weekday: '' };
-    dateCache.set(iso, v);
-  }
-  return v;
-}
-
 /** Bộ dựng cây DOM nguồn gắn dữ liệu thiệp; dùng chung cho bìa, màn mở và các phần nội dung. */
 /** toggleId: mẫu có nút đĩa than ở phần nội dung (templateId để trống nên bộ dựng phần không gắn dữ liệu theo nguồn). */
 export function useReferenceRenderer(playing = false, musicHint = false, templateId = '', toggleOn = playing, toggleId = templateId) {
   const { w, guest, lunar } = useCard();
+  const canSplit = useContext(FullscreenCtx) && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const names = w.brideFirst ? { groom: w.bride.name || '', bride: w.groom.name || '' } : { groom: w.groom.name || '', bride: w.bride.name || '' };
   // Tên Việt: chữ lồng lấy chữ cái của tên gọi (từ cuối), "Văn Hoàng" → H.
   const lastInitial = (name: string) => name.trim().split(/\s+/).pop()?.charAt(0) || '';
   const lastWord = (name: string) => name.trim().split(/\s+/).pop() || '';
   const sourceData = (templates[templateId] as (RefTemplate & { data?: SourceData }) | undefined)?.data;
   const srcView = sourceData ? sourceView(sourceData) : null;
+  // Phần nội dung dựng với templateId trống: dữ liệu demo (để nhận ra chữ demo không gắn khoá) lấy theo toggleId.
+  const demoData = (templates[toggleId] as (RefTemplate & { data?: SourceData }) | undefined)?.data;
   const { mode } = useCard();
   const userView = weddingView(w, names, mode !== 'live');
   const given = (v: string) => (mode === 'live' ? v : lastWord(v));
@@ -234,44 +243,55 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
   };
   const replaceTextCore = (value: string, st: RenderState): string => {
     const { parentClass, slot, dateParts } = st;
-    const { day, month, year, weekday } = dateBits(st.dateISO || w.mainDate);
+    const iso = st.dateISO || w.mainDate;
+    const { day, month, year, weekday, weekdayEn } = dateBits(iso);
     const trimmed = value.trim();
     if (!trimmed) return value;
     if (/invio/i.test(trimmed)) return '';
+    // Khoá ev:eN ở bìa/màn mở là chỉ số của nguồn; phần nội dung đã đổi sang chỉ số của thiệp ở bước prepare.
+    const eventKey = slot.match(/^ev:e(\d+)\./);
+    const userSlot = eventKey && !st.section ? slot.replace(/^ev:e\d+/, `ev:e${eventIndex(w, demoData, Number(eventKey[1]))}`) : slot;
     // Gắn theo cách trình bày của nguồn (bind.ts): "Văn Hoàng" → tên ngắn, "Hoàng" → tên gọi, "SÁNG" → buổi…
-    if (slot && srcView) { const bound = bindText(slot, value, srcView, userView); if (bound !== undefined) return bound; }
+    if (slot && srcView) {
+      const bound = eventKey ? bindEventText(userSlot, value, () => srcView(slot), userView, iso) : bindText(slot, value, srcView, userView);
+      if (bound !== undefined) return bound;
+    }
     if (slot === 'groom.shortName') return names.groom;
     if (slot === 'bride.shortName') return names.bride;
-    const eventSlot=slot.match(/^ev:e(\d+)\.(title|time|venue|address)$/);
+    const eventSlot=userSlot.match(/^ev:e(\d+)\.(title|time|venue|address)$/);
     if(eventSlot){const event=w.events[Number(eventSlot[1])-1]||w.events[w.events.length-1];return event?.[eventSlot[2] as 'title'|'time'|'venue'|'address']||'';}
-    if (trimmed === 'Anh Minh') return guest?.name || '';
+    // Tên khách demo: link chung không có tên khách thì gọi "Quý khách" (để trống sẽ thành "Kính mời:", " ơi, tụi mình cưới rồi"); giữa câu thì nói "bạn" như nguồn.
+    if (trimmed === 'Anh Minh') return guest?.name || 'Quý khách';
+    if (value.includes('Anh Minh')) return value.replace(/Anh Minh/g, () => guest?.name || 'bạn');
     // Chữ không gắn khoá: dữ liệu demo nguồn là "Văn Hoàng"/"Thị Lan"; dạng một từ là tên gọi (từ cuối).
     if (trimmed === 'Văn Hoàng') return names.groom;
     if (trimmed === 'Hoàng') return given(names.groom);
     if (trimmed === 'Thị Lan') return names.bride;
     if (trimmed === 'Lan') return given(names.bride);
-    if (trimmed === 'Hoàng & Lan') return `${given(names.groom)} & ${given(names.bride)}`;
-    if (trimmed === 'Văn Hoàng & Thị Lan') return `${names.groom} & ${names.bride}`;
     if (trimmed === 'HL') return initials;
     if (trimmed === 'H') return initials[0] || '';
     if (trimmed === 'L') return initials[1] || '';
+    { const named = bindDemoNames(value, names, given); if (named !== undefined) return named; }
     if (/như sen nở giữa đầm/i.test(trimmed)) return w.quote;
     if (/^Tức ngày/i.test(trimmed)) return lunar ? `Tức ${lunar.replace(/^Ngày/, 'ngày').replace(/(ngày|tháng) 0(\d)/g, '$1 $2')}` : '';
-    // Dòng "địa điểm · địa chỉ" không gắn data-edit (hy-su-vintage): gắn theo từng sự kiện demo của nguồn.
-    { const line = bindEventLine(value, sourceData, userView); if (line !== undefined) return line; }
-    // "Hà Nội" không gắn khoá là chữ cố định của nguồn (vd "HÀ NỘI · 12.12.2026" ở bìa hy-su-vintage): giữ nguyên.
-    if (/Trung tâm tiệc cưới/i.test(trimmed)) return value.replace(/Trung tâm tiệc cưới/gi, w.events[0]?.venue || '');
+    if (hasDemoDeadline(value)) return replaceDemoDeadline(value, w.rsvp.deadline);
+    // Địa điểm / "địa điểm · địa chỉ" / thành phố của sự kiện demo mà không gắn data-edit.
+    { const line = bindDemoEvent(replaceDemoDates(value, iso), demoData, w); if (line !== undefined) return line; }
     if (trimmed === '18:00') return w.mainTime || '';
+    // Số hiệu chuyến bay của sao-bang: chữ lồng + ngày tháng.
+    if (trimmed === 'HL-1212') return `${initials}-${day}${month}`;
     if (/^thứ bảy$/i.test(trimmed)) return trimmed === trimmed.toUpperCase() ? weekday.toUpperCase() : weekday;
+    if (trimmed === 'SAT') return weekdayEn;
     if (trimmed === '2026') return year;
     if (trimmed === '26') return year.slice(-2);
-    if (trimmed === '12' && st.section && st.prev && /^tháng$/i.test(st.prev)) { if (dateParts) dateParts.index++; return month; }
-    if (trimmed === '12') return dateParts ? (++dateParts.index === 1 ? day : month) : /month|thang/i.test(parentClass) ? month : day;
-    if (/12\s*[.·—/-]\s*12|12 tháng 12|2026|18:00|thứ bảy/i.test(trimmed)) {
-      const text = value.replace(/Thứ Bảy/gi, (m: string) => (m === m.toUpperCase() ? weekday.toUpperCase() : weekday)).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)2026/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year}`).replace(/12(\s*[.·—/-]\s*)12(\s*[.·—/-]\s*)26/g, (_, a: string, b: string) => `${day}${a}${month}${b}${year.slice(2)}`).replace(/12(\s*[·—/-]\s*)12/g, (_, a: string) => `${day}${a}${month}`).replace(/ngày 12 tháng 12 năm 2026/g, `ngày ${day} tháng ${month} năm ${year}`).replace(/12 tháng 12/g, `${day} tháng ${month}`).replace(/2026(\.\s*)12(\.\s*)12 SAT/g, (_, a: string, b: string) => `${year}${a}${month}${b}${day} ${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][new Date(`${st.dateISO || w.mainDate}T12:00:00`).getDay()]}`).replace(/2026/g, year).replace(/18:00/g, w.mainTime || '');
-      return text;
+    if (trimmed === '12') {
+      if (st.prev && /^tháng$/i.test(st.prev)) { if (dateParts) dateParts.monthDone = true; return month; }
+      if (st.prev && /^ngày$/i.test(st.prev)) return day;
+      if (!dateParts) return /month|thang/i.test(parentClass) ? month : day;
+      if (dateParts.monthDone) return day;
+      return (++dateParts.index === 1) !== !!dateParts.monthFirst ? day : month;
     }
-    return value;
+    return replaceDemoDates(value, iso).replace(/18:00/g, () => w.mainTime || '');
   };
   /** Thuộc tính React từ thuộc tính nguồn; trả null khi ảnh không có bản cục bộ (không dựng phần tử). */
   const propsOf = (node: RefNode, key: string, photo = ''): Record<string, unknown> | null => {
@@ -296,8 +316,10 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     return props;
   };
   const render = (node: RefNode | string, key: string, st: RenderState): ReactNode => {
-    if (typeof node === 'string') return st.text?.(node, st) ?? replaceText(node, st);
-    if (node.t === '#raw') return node.c.join('');
+    if (typeof node === 'string' || node.t === '#raw') {
+      const value = typeof node === 'string' ? st.text?.(node, st) ?? replaceText(node, st) : node.c.join('');
+      return st.split ? splitText(value, st.split, key) : value;
+    }
     if (st.hook) { const hooked = st.hook(node, key, st); if (hooked !== undefined) return hooked; }
     if (!tagAllow.has(node.t)) return null;
     const props = propsOf(node, key, st.photo);
@@ -332,10 +354,18 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     // Slot tên chỉ áp khi phần tử có đúng một đoạn chữ; phần tử bọc "Hoàng & Lan" thay theo từng đoạn.
     const ownSlot = node.a['data-edit'] && textCount(node) === 1 ? node.a['data-edit'] : '';
     const edit = node.a['data-edit'] ? ownSlot : st.slot;
-    const parts = node.a['data-edit']?.endsWith('.date') ? { index: 0 } : st.dateParts;
+    const parts = node.a['data-edit']?.endsWith('.date') ? { index: 0 } : dateGroup(node) || st.dateParts;
+    // Bìa/màn mở: nhãn trợ năng mang tên demo; khoá sự kiện trỏ sang sự kiện khác chỉ số thì ghi lại (phần nội dung đã làm ở prepare).
+    if (!st.section) {
+      // Chỉ ghi đè khi thật sự có dữ liệu demo: nhãn của nút nhạc/nút mở đã được đặt theo trạng thái ở trên.
+      for (const name of ['aria-label', 'alt']) { const label = node.a[name]; const bound = label ? bindDemoNames(label, names, given) ?? bindDemoEvent(label, demoData, w) : undefined; if (bound !== undefined) props[name] = bound; }
+      const k = node.a['data-edit']?.match(/^ev:e(\d+)\./)?.[1];
+      if (k && eventIndex(w, demoData, Number(k)) !== Number(k)) props['data-ref-ev'] = String(eventIndex(w, demoData, Number(k)));
+    }
+    const ownSplit = canSplit ? node.a['data-fx-split'] as SplitKind | undefined : undefined;
     let prev = '';
     let children = node.c.map((child, i) => {
-      const out = render(child, `${key}-${i}`, { ...st, parentClass: cls, slot: edit, dateParts: parts, prev, music: st.music || isLx, toggle: st.toggle || toggleBtn, photo: node.a['data-edit-photo'] || st.photo });
+      const out = render(child, `${key}-${i}`, { ...st, parentClass: cls, slot: edit, dateParts: parts, prev, split: ownSplit || st.split, music: st.music || isLx, toggle: st.toggle || toggleBtn, photo: node.a['data-edit-photo'] || st.photo });
       if (typeof child === 'string' && child.trim()) prev = child.trim();
       return out;
     });
@@ -345,6 +375,7 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
       if (at >= 0) children.splice(at, 0, createElement('span', { key: 'vinyl-notes', className: vinyl.notes, 'aria-hidden': 'true' }, ...['♪', '♫', '♪'].map((n, i) => createElement('i', { key: i }, n))));
     }
     if (musicHint && /(^|\s)dk-in(\s|$)/.test(cls)) children.unshift(createElement('span', { key: 'dk-hint', className: 'dk-hint', 'aria-hidden': 'true' }, 'Chạm để bật nhạc ♪'));
+    if (ownSplit) props['aria-label'] = plainText(children).replace(/\s+/g, ' ').trim();
     return createElement(tagNames[node.t] || node.t, props, ...(VOID_TAGS.has(node.t) ? [] : children));
   };
   return { render, replaceText, propsOf, names, demoImage };

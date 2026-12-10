@@ -24,3 +24,5 @@ export interface CardCtxValue {
 
 export const CardCtx = createContext<CardCtxValue>(null as unknown as CardCtxValue);
 export const useCard = () => useContext(CardCtx);
+/** Thiệp chiếm toàn cửa sổ (trong ReferenceShell): nguồn chỉ tách chữ từng ký tự/từ ở đây, khung xem trong trang chỉnh sửa thì không. */
+export const FullscreenCtx = createContext(false);

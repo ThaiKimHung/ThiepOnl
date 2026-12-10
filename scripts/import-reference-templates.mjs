@@ -311,9 +311,9 @@ for(const [id,item] of Object.entries(data)){
    if(r.parent.type==='atrule' && /keyframes/.test(r.parent.name))return;
    const selectors=r.selectors.filter(s=>[...s.matchAll(/\.([a-zA-Z_][\w-]*)/g)].some(m=>classes.has(m[1])));
    if(!selectors.length){r.remove();return;}
-   // Thẻ <a> nguồn được dựng thành <span data-src-tag="a"> → selector phần tử `a` cũng phải trỏ vào span đó.
+   // Thẻ <a> nguồn được dựng thành <span data-src-tag="a"> → selector phần tử `a` cũng phải trỏ vào span đó. Link bản đồ/lịch được dựng lại thành <a> thật (vẫn mang data-src-tag) nên nhận cả hai.
    // Chỉ đổi token `a` đứng ở vị trí selector kiểu (sau đầu chuỗi/khoảng trắng/combinator), không đụng lớp (.a), thuộc tính, giả lớp.
-   const aTag=s=>s.replace(/\[[^\]]*\]|"[^"]*"|'[^']*'|(^|[\s>+~(])a(?![\w-])/g,(m,p)=>p===undefined?m:`${p}span:where([data-src-tag="a"])`);
+   const aTag=s=>s.replace(/\[[^\]]*\]|"[^"]*"|'[^']*'|(^|[\s>+~(])a(?![\w-])/g,(m,p)=>p===undefined?m:`${p}:is(span,a):where([data-src-tag="a"])`);
    r.selectors=selectors.map(s=>`${prefix} ${aTag(s)}`);
   });
   root.walkDecls(d=>{d.value=d.value.replace(/url\(([^)]+)\)/g,(all,v)=>{const u=v.trim().replace(/^["']|["']$/g,'');if(u.startsWith('data:'))return all;let target;try {target=new URL(u,'https://invio.click'+file).pathname}catch{return 'none'};const a=assets.find(a=>{if(a.replacementFor)return false;try{return new URL(a.sourceUrl).pathname===target}catch{return false}});return a?`url("${a.localUrl}")`:'none';})});

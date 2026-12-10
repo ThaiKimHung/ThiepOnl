@@ -5,8 +5,7 @@ import { useEffect, type RefObject } from 'react';
  * không tải GSAP. Giữ nguyên: bảng trạng thái ban đầu, điểm kích hoạt (mép trên phần tử chạm
  * 88% khung nhìn; vẽ nét 92%, chữ ký 90%), thời lượng/độ trễ, stagger 0,12s, và
  * toggleActions "play none none reverse" (cuộn ngược lên trên điểm kích hoạt thì ẩn lại).
- * Lược bớt có chủ ý: tách chữ từng ký tự (SplitText) dùng hiệu ứng thay thế của chính nguồn
- * (y 40px + hiện dần). Vẽ nét SVG (DrawSVG): dash-offset từng nét + fillOpacity của [data-fill], xem drawTargets. Parallax (scrub) dựng theo vị trí cuộn.
+ * Tách chữ (SplitText): xem splitTargets; nơi không tách được dùng hiệu ứng thay thế của chính nguồn (y 40px + hiện dần). Vẽ nét SVG (DrawSVG): dash-offset từng nét + fillOpacity của [data-fill], xem drawTargets. Parallax (scrub) dựng theo vị trí cuộn.
  * prefers-reduced-motion: như nguồn, không áp hiệu ứng nào.
  */
 
@@ -56,13 +55,19 @@ function bezier(ease: string): (p: number) => number {
  * hiện đủ phần tô [data-fill] ngay cả khi mới 1,8s như ảnh nguồn (GSAP không bị tua).
  * cancel() trả style về như chưa có hiệu ứng (nét/tô quay về thuộc tính trình bày gốc).
  */
+const NUMBER = /-?\d*\.?\d+(?:e-?\d+)?/g;
 function tweenStyle(el: Element, frames: Keyframe[], delay: number, duration: number, ease: string): { cancel(): void } {
   const st = (el as SVGElement).style as unknown as Record<string, string>;
   const [a, b] = frames, keys = Object.keys(a), f = bezier(ease);
   const apply = (p: number) => {
     for (const k of keys) {
-      const x = String(a[k]), y = String(b[k]), nx = parseFloat(x), ny = parseFloat(y);
-      st[k] = x === y || Number.isNaN(nx) || Number.isNaN(ny) ? (p >= 1 ? y : x) : String(nx + (ny - nx) * p);
+      const x = String(a[k]), y = String(b[k]);
+      // Như GSAP, xong thì chỉ còn translate(0px, 0px): để lại rotate(0deg) làm Chromium vẽ chữ lệch dưới 1px so với nguồn.
+      if (p >= 1 || x === y) { st[k] = k === 'transform' && /^translate\(0px, 0%\)/.test(y) ? 'translate(0px, 0px)' : y; continue; }
+      // Nội suy lần lượt từng số trong chuỗi ("translate(0px, 60%) rotate(12deg)"); hai chuỗi khác dạng thì đổi ở cuối.
+      const to = y.match(NUMBER) || [], from = x.match(NUMBER) || [];
+      let i = 0;
+      st[k] = from.length && from.length === to.length ? x.replace(NUMBER, (n) => String(Number(n) + (Number(to[i++]) - Number(n)) * p)) : x;
     }
   };
   let raf = 0;
@@ -122,6 +127,28 @@ function drawTargets(svg: Element): Target[] {
   return out;
 }
 
+/**
+ * Chữ đã tách (shared/splitText.tsx). chars: từng ký tự từ dưới 60%, xoay 12°, hiện dần (0,8s, cách nhau 0,035s);
+ * words/lines: từng từ/dòng trượt lên 110% trong khung che (1s, cách nhau 0,08s). Kích hoạt theo mép trên của cả phần tử.
+ */
+function splitTargets(el: HTMLElement): Target[] {
+  const kind = el.getAttribute('data-fx-split') || 'chars', chars = kind === 'chars';
+  const pieces = Array.from(el.querySelectorAll<HTMLElement>(chars ? 'fx-char' : 'fx-word'));
+  const delay = Number(el.getAttribute('data-fx-delay') || 0) * 1000;
+  let line = -1, top = -Infinity;
+  // Ghi style nội tuyến (js) như GSAP: kết thúc ở translate(0px, 0px) từng mảnh, và thay đổi transform nội tuyến không kích hoạt neo cuộn của trình duyệt.
+  // willChange như force3D của GSAP: chạy trên lớp riêng, xong thì gộp lại để chữ được vẽ lại nét (không thì Chromium giữ bản vẽ lúc đang xoay).
+  return pieces.flatMap((piece, i) => {
+    if (kind === 'lines') { const y = piece.parentElement!.getBoundingClientRect().top; if (y > top + 4) { line++; top = y; } }
+    const frames: Keyframe[] = chars ? [{ transform: 'translate(0px, 60%) rotate(12deg)', opacity: 0, willChange: 'transform' }, { transform: 'translate(0px, 0%) rotate(0deg)', opacity: 1, willChange: 'auto' }]
+      // Nguồn tách theo dòng nên chữ trong dòng liền nhau: chạy xong thì trả các từ về chữ liền dòng.
+      : kind === 'lines' ? [{ transform: 'translate(0px, 110%)', display: 'inline-block' }, { transform: 'translate(0px, 0%)', display: 'inline' }]
+        : [{ transform: 'translate(0px, 110%)', willChange: 'transform' }, { transform: 'translate(0px, 0%)', willChange: 'auto' }];
+    const target: Target = { el: piece, kind: 'split-piece', js: true, start: 0.88, trigger: el, delay: delay + (kind === 'lines' ? line * 80 : i * (chars ? 35 : 80)), duration: chars ? 800 : 1000, ease: POWER4_OUT, shown: false, frames };
+    return kind === 'lines' ? [target, { ...target, el: piece.parentElement!, frames: [{ display: 'inline-block' }, { display: 'inline' }] }] : [target];
+  });
+}
+
 function collect(root: HTMLElement): Target[] {
   const out: Target[] = [];
   const add = (el: Element, kind: string, extra: Partial<Target> = {}) => {
@@ -135,7 +162,11 @@ function collect(root: HTMLElement): Target[] {
     const kind = group.getAttribute('data-fx-stagger') || 'fade-up';
     Array.from(group.children).forEach((child, i) => { if (child instanceof HTMLElement) add(child, kind, { duration: 900, delay: i * 120, trigger: group }); });
   });
-  root.querySelectorAll<HTMLElement>('[data-fx-split]').forEach(el => add(el, 'split', { duration: 1000, ease: POWER4_OUT }));
+  root.querySelectorAll<HTMLElement>('[data-fx-split]').forEach(el => {
+    const pieces = splitTargets(el);
+    if (pieces.length) out.push(...pieces);
+    else add(el, 'split', { duration: 1000, ease: POWER4_OUT }); // chữ không được tách (khung xem nhỏ): hiệu ứng thay thế của nguồn
+  });
   root.querySelectorAll<SVGElement>('[data-fx-draw]').forEach(svg => drawTargets(svg).forEach(t => out.push(t)));
   // Chữ ký: nét chạy 1400 → 0 (2,6s, power1.inOut), rồi tô chữ 0 → 1 (0,8s, power1.out) bắt đầu 0,6s trước khi nét xong.
   root.querySelectorAll('[data-fx-sign]').forEach(el => {

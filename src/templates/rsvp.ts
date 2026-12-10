@@ -5,7 +5,7 @@ const elements=(node:RefNode):RefNode[]=>[node,...node.c.flatMap(child=>typeof c
 export function configureRsvpForm(source:RefNode,options:WeddingData['rsvp']):RefNode{
  if(elements(source).some(node=>node.t==='textarea'&&['text','msg'].includes(node.a.name)))return source;
  const includesField=(node:RefNode,name:string)=>elements(node).some(el=>['input','select','textarea'].includes(el.t)&&el.a.name===name);
- const visit=(node:RefNode):RefNode=>({...node,c:node.c.filter(child=>typeof child==='string'||!((child.t==='label'||['input','select','textarea'].includes(child.t))&&(!options.askCount&&includesField(child,'count')||!options.askPhone&&includesField(child,'phone')))).map(child=>typeof child==='string'?child:visit(child))});
+ const visit=(node:RefNode):RefNode=>({...node,c:node.c.filter(child=>typeof child==='string'||!(!options.askCount&&/(^|\s)lx-seats(\s|$)/.test(child.a.class||'')||(child.t==='label'||['input','select','textarea'].includes(child.t))&&(!options.askCount&&includesField(child,'count')||!options.askPhone&&includesField(child,'phone')))).map(child=>typeof child==='string'?child:visit(child))});
  const form=visit(source);
  if(options.askPhone&&!includesField(form,'phone')){
   const phone:RefNode={t:'label',a:{class:'lx-phone'},c:['Số điện thoại',{t:'input',a:{name:'phone',type:'tel',inputmode:'tel',autocomplete:'tel',maxlength:'20'},c:[]}]};

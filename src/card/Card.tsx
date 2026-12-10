@@ -19,6 +19,7 @@ import { ReferenceProvider, ReferenceSection, ReferenceSheet } from '../template
 import { ReferenceInteractBar } from '../templates/shared/ReferenceInteractBar';
 import { useReferenceFx } from '../templates/fx';
 import { useCoverPetals } from '../templates/petals';
+import { useFitNames } from '../templates/fitNames';
 import { applyHeroChanges, gateHeroChanges, gateLeaveMs } from '../templates/opener';
 import { playGateTimeline, trackGateFrames } from '../templates/gate/timelines';
 import { AutoScrollStatus, useAutoScroll } from '../templates/autoscroll';
@@ -259,8 +260,9 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   }, [leaving, referenceId, persistentGate]);
 
   // Bìa sau khi mở màn mở: lớp trạng thái nguồn thêm vào (vd ảnh polaroid "rửa" từ mờ sang nét).
+  // Không có màn mở (người dùng tắt) cũng phải áp, nếu không bìa hong-phan trống trơn.
   useLayoutEffect(() => {
-    if (!referenceId || !useRefGate || mode === 'thumb') return;
+    if (!referenceId) return;
     const heroCls = (referenceTemplates[referenceId]?.hero.a.class || '').split(/\s+/)[0];
     if (!heroCls) return;
     // Màn mở có thể dùng chung lớp nền với bìa (nhung-do): bỏ qua màn mở khi tìm bìa.
@@ -268,11 +270,12 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     const changes = gateHeroChanges(referenceId);
     applyHeroChanges(hero, changes.filter((c) => c.early), opened || leaving);
     applyHeroChanges(hero, changes.filter((c) => !c.early), opened);
-  }, [referenceId, useRefGate, mode, opened, leaving]);
+  }, [referenceId, mode, opened, leaving]);
 
   // Hiệu ứng hiện dần khi cuộn của mẫu nguồn (data-fx, tpl-rv…).
   // Như nguồn: tạo một lần khi tải (bìa chạy hiệu ứng ngay dưới màn mở), gỡ màn mở không phát lại.
   useReferenceFx(refRootRef, scrollRef, !!referenceId && mode !== 'thumb', [referenceId, mode, replay]);
+  useFitNames(refRootRef, referenceId, [w.groom.name, w.bride.name, w.brideFirst, mode, replay, opened]);
   useCoverPetals(refRootRef, referenceId === 'vintage-1' && mode !== 'thumb', [mode, replay]);
 
   const play = useCallback(() => {
@@ -395,7 +398,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
       >
         <div className="card-scroll" ref={scrollRef}>
           <div className="card-page">
-            <div ref={refRootRef} data-gate-stage={referenceId && useRefGate && mode !== 'thumb' ? (opened ? 'open' : leaving ? 'leaving' : 'closed') : undefined} className={referenceId ? referenceRootClass(referenceId) : undefined} style={referenceId ? referenceRootStyle(referenceId) : undefined} onClick={referenceId ? onReferenceClick : undefined} onKeyDown={referenceId ? onReferenceKey : undefined}>
+            <div ref={refRootRef} data-gate-stage={refGate ? (!useRefGate || mode === 'thumb' || opened ? 'open' : leaving ? 'leaving' : 'closed') : undefined} className={referenceId ? referenceRootClass(referenceId) : undefined} style={referenceId ? referenceRootStyle(referenceId) : undefined} onClick={referenceId ? onReferenceClick : undefined} onKeyDown={referenceId ? onReferenceKey : undefined}>
             {!referenceId && <Hero />}
             {!referenceId && order.map((k) => {
               const C = SECTIONS[k];
@@ -426,9 +429,10 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
               </ReferenceProvider>
             )}
             </div>
-            <footer className="card-foot">
+            {/* Mẫu tham chiếu đã có phần kết riêng; nguồn không có dòng này. */}
+            {!referenceId && <footer className="card-foot">
               Thiệp cưới {names[0]} & {names[1]} · {dotDate(w.mainDate, '.')}
-            </footer>
+            </footer>}
           </div>
         </div>
 
