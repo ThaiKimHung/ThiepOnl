@@ -137,7 +137,12 @@ function collect(root: HTMLElement): Target[] {
   });
   root.querySelectorAll<HTMLElement>('[data-fx-split]').forEach(el => add(el, 'split', { duration: 1000, ease: POWER4_OUT }));
   root.querySelectorAll<SVGElement>('[data-fx-draw]').forEach(svg => drawTargets(svg).forEach(t => out.push(t)));
-  root.querySelectorAll<HTMLElement>('[data-fx-sign]').forEach(el => add(el, 'draw', { start: 0.9, duration: 2600 }));
+  // Chữ ký: nét chạy 1400 → 0 (2,6s, power1.inOut), rồi tô chữ 0 → 1 (0,8s, power1.out) bắt đầu 0,6s trước khi nét xong.
+  root.querySelectorAll('[data-fx-sign]').forEach(el => {
+    const base = { el, kind: 'draw', start: 0.9, trigger: el, shown: false, js: true };
+    out.push({ ...base, delay: 0, duration: 2600, ease: 'cubic-bezier(.455,.03,.515,.955)', frames: [{ strokeDasharray: 1400, strokeDashoffset: 1400 }, { strokeDasharray: 1400, strokeDashoffset: 0 }] });
+    out.push({ ...base, delay: 2000, duration: 800, ease: 'cubic-bezier(.25,.46,.45,.94)', frames: [{ fillOpacity: 0 }, { fillOpacity: 1 }] });
+  });
   return out;
 }
 FROM.split = { y: 40, opacity: 0 };
@@ -150,12 +155,41 @@ function viewport(scroller: HTMLElement) {
   return full ? { top: 0, height: window.innerHeight } : { top: r.top, height: r.height };
 }
 
+/**
+ * Chuyển động lặp của nguồn (chunk 8978): float (lên 12px), sway (xoay -4° → 4° quanh mép trên), spin (một vòng 40s), pulse (phóng 1,08).
+ * sine.inOut, yoyo, lặp mãi; ghi thuộc tính riêng translate/rotate/scale nên không đụng transform của hiệu ứng hiện dần.
+ */
+function startLoops(root: HTMLElement) {
+  type Loop = { el: HTMLElement; t0: number; apply: (t: number) => void; prop: 'translate' | 'rotate' | 'scale' };
+  let loops: Loop[] = [], raf = 0;
+  const yoyo = (t: number, dur: number) => { const p = (1 - Math.cos(Math.PI * ((t / dur) % 1))) / 2; return Math.floor(t / dur) % 2 ? 1 - p : p; };
+  const tick = (now: number) => { for (const l of loops) l.apply(Math.max(0, now - l.t0)); raf = requestAnimationFrame(tick); };
+  const scan = () => {
+    loops = loops.filter(l => l.el.isConnected);
+    const known = new Set(loops.map(l => l.el)), t0 = performance.now();
+    const each = (kind: string, make: (el: HTMLElement, i: number) => Pick<Loop, 'apply' | 'prop'>) =>
+      root.querySelectorAll<HTMLElement>(`[data-fx-${kind}]`).forEach((el, i) => { if (!known.has(el)) loops.push({ el, t0, ...make(el, i) }); });
+    each('float', (el, i) => {
+      const [x = '0px', y = '0px'] = getComputedStyle(el).translate.replace('none', '').split(' ').filter(Boolean);
+      return { prop: 'translate', apply: t => { el.style.translate = `${x} calc(${y} - ${(12 * yoyo(t, 2600 + (i % 3) * 400)).toFixed(3)}px)`; } };
+    });
+    each('sway', (el, i) => { el.style.transformOrigin = '50% 0%'; return { prop: 'rotate', apply: t => { el.style.rotate = `${(8 * yoyo(t, 3000 + (i % 2) * 1000) - 4).toFixed(3)}deg`; } }; });
+    each('spin', el => ({ prop: 'rotate', apply: t => { el.style.rotate = `${(t / 40000 * 360 % 360).toFixed(3)}deg`; } }));
+    each('pulse', el => ({ prop: 'scale', apply: t => { el.style.scale = (1 + 0.08 * yoyo(t, 1100)).toFixed(4); } }));
+    if (loops.length && !raf) raf = requestAnimationFrame(tick);
+    if (!loops.length && raf) { cancelAnimationFrame(raf); raf = 0; }
+  };
+  scan();
+  return { scan, stop: () => { cancelAnimationFrame(raf); loops.forEach(l => { l.el.style[l.prop] = ''; }); } };
+}
+
 export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: RefObject<HTMLElement>, enabled: boolean, deps: unknown[]) {
   useEffect(() => {
     const root = rootRef.current, scroller = scrollerRef.current;
     if (!enabled || !root || !scroller || typeof window === 'undefined' || !('animate' in HTMLElement.prototype)) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     let targets = collect(root);
+    const loops = startLoops(root);
     const set = (t: Target, show: boolean, instant: boolean) => {
       if (t.shown === show && t.anim) return;
       t.shown = show;
@@ -239,10 +273,11 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
       const fresh = collect(root).filter(t => !known.has(t.el));
       if (fresh.length) { targets = targets.concat(fresh); init(fresh); }
       plx = Array.from(root.querySelectorAll<HTMLElement>('[data-fx-parallax]')); parallax();
+      loops.scan();
     });
     mo.observe(root, { childList: true, subtree: true });
     return () => {
-      alive = false; fontWaits.forEach(id => clearTimeout(id)); cancelAnimationFrame(raf); mo.disconnect();
+      loops.stop(); alive = false; fontWaits.forEach(id => clearTimeout(id)); cancelAnimationFrame(raf); mo.disconnect();
       document.removeEventListener('scroll', onScroll, { capture: true }); window.removeEventListener('resize', onResize);
       ro?.disconnect(); clearTimeout(refreshTimer);
       targets.forEach(t => t.anim?.cancel());

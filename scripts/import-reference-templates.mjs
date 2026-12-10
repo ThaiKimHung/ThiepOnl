@@ -47,7 +47,7 @@ def clean(n, section=False):
     elif t == 'button': a['data-src-tag'] = 'button'
     if t in ['script','style','iframe','form','audio','video','input','textarea','select']: return None
   allowed = ALLOWED + SECTION_ATTRS if section else ALLOWED + ['data-fx','data-fx-delay','data-fx-stagger','data-fx-split']
-  a = {k: v for k, v in a.items() if (k in allowed or k in ('data-on', 'data-opener', 'data-music-toggle', 'data-ref-nopad', 'data-fx-parallax')) and v is not None and not (k == 'href' and not v.startswith('#'))}
+  a = {k: v for k, v in a.items() if (k in allowed or k in ('data-on', 'data-opener', 'data-music-toggle', 'data-ref-nopad', 'data-fx-parallax', 'data-fx-float', 'data-fx-sway', 'data-fx-spin', 'data-fx-pulse', 'data-fx-sign')) and v is not None and not (k == 'href' and not v.startswith('#'))}
   # Không mang giá trị mẫu của ô chữ (tên khách mẫu…) vào thiệp thật; chỉ giữ số người và giá trị lựa chọn.
   if 'value' in a and not (t == 'option' or (t == 'input' and (a.get('name') == 'count' or a.get('type') in ('radio','checkbox')))): del a['value']
   return {'t': t, 'a': a, 'c': [v for c in n['c'] if (v := clean(c, section)) is not None]}

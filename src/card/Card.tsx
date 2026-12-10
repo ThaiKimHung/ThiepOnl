@@ -18,6 +18,7 @@ import { templates as referenceTemplates, hasGateOpen, hasHeroOpener, hasReferen
 import { ReferenceProvider, ReferenceSection, ReferenceSheet } from '../templates/shared/ReferenceSection';
 import { ReferenceInteractBar } from '../templates/shared/ReferenceInteractBar';
 import { useReferenceFx } from '../templates/fx';
+import { useCoverPetals } from '../templates/petals';
 import { applyHeroChanges, gateHeroChanges, gateLeaveMs } from '../templates/opener';
 import { playGateTimeline, trackGateFrames } from '../templates/gate/timelines';
 import { AutoScrollStatus, useAutoScroll } from '../templates/autoscroll';
@@ -272,6 +273,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   // Hiệu ứng hiện dần khi cuộn của mẫu nguồn (data-fx, tpl-rv…).
   // Như nguồn: tạo một lần khi tải (bìa chạy hiệu ứng ngay dưới màn mở), gỡ màn mở không phát lại.
   useReferenceFx(refRootRef, scrollRef, !!referenceId && mode !== 'thumb', [referenceId, mode, replay]);
+  useCoverPetals(refRootRef, referenceId === 'vintage-1' && mode !== 'thumb', [mode, replay]);
 
   const play = useCallback(() => {
     const a = audioRef.current;
