@@ -57,6 +57,9 @@ async function withSource(browser, id, viewport, clockTime, run) {
     await page.goto(`https://invio.click/mau/${id}/xem`, { waitUntil: 'load', timeout: 30000 });
     const driver = motionDriver(page);
     await driver.settle();
+    // Không chụp trạng thái nhạc bị chặn ("Chạm để bật nhạc", SOUND OFF, chú thích đĩa): lỗi rõ ràng cho dòng này.
+    if (await page.locator('.dk-music, .lx-music').count() && !(await page.locator('.dk-music.on, .lx-music.on').count()))
+      throw new Error('nhạc nguồn không tự phát (.dk-music.on không xuất hiện); không chụp trạng thái bị chặn');
     return await run(page, driver, missing);
   } finally { await context.close(); }
 }
@@ -95,7 +98,8 @@ async function shoot(browser, id, viewport, clockTime, plan) {
   });
 }
 
-const browser = await chromium.launch({ headless: true, executablePath: browserPath() });
+// Nhạc luôn ở trạng thái đang phát (như bản local và capture-reference-baselines.mjs): bỏ chặn tự phát; withSource báo lỗi nếu .on không xuất hiện.
+const browser = await chromium.launch({ headless: true, executablePath: browserPath(), args: ['--autoplay-policy=no-user-gesture-required'] });
 const failures = [];
 const queue = ids.flatMap(id => viewports.map(viewport => ({ id, viewport })));
 async function one({ id, viewport }) {

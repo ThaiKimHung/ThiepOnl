@@ -24,7 +24,8 @@ const previous=fs.existsSync(manifestFile)?JSON.parse(fs.readFileSync(manifestFi
 const keyOf=r=>`${r.id}@${r.viewport?.width}x${r.viewport?.height}@${r.state||'closed'}`;
 const report=new Map(previous.map(r=>[keyOf(r),r]));
 const SCROLL_STEPS=[1,2,3];
-const browser=await chromium.launch({headless:true,executablePath:browserPath()});
+// Nhạc tự phát phải luôn ở trạng thái đang phát (như bản local): bỏ chặn tự phát của trình duyệt, rồi bắt buộc thấy .on (xem MUSIC bên dưới).
+const browser=await chromium.launch({headless:true,executablePath:browserPath(),args:['--autoplay-policy=no-user-gesture-required']});
 try {for(const id of ids){for(const viewport of viewports){
  const context=await browser.newContext({viewport});const missing=new Set();
  await context.route('**/*',async route=>{
@@ -46,11 +47,14 @@ try {for(const id of ids){for(const viewport of viewports){
   // Ổn định trước khi chụp: ảnh đang hiển thị đã giải mã; nhạc tự phát (WebAudio) có lúc chậm, chờ thêm tối đa 3s.
   await page.evaluate(async()=>{const vis=Array.from(document.images).filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;});await Promise.all(vis.map(i=>i.decode().catch(()=>{})));});
   // Lần tải đầu (bộ đệm trống) nhạc nguồn đôi khi chưa kịp phát; khi đó tải lại một lần và ghi chú vào manifest.
-  let musicRetry=false;
-  if(await page.locator('.dk-music').count()&&!(await page.locator('.dk-music.on').first().waitFor({timeout:3000}).then(()=>true).catch(()=>false))){
+  // Nếu vẫn chưa phát thì BÁO LỖI cho dòng này (không chụp ảnh nút nhạc ở trạng thái bị chặn: "Chạm để bật nhạc", SOUND OFF, chú thích đĩa).
+  const MUSIC='.dk-music.on, .lx-music.on';let musicRetry=false;
+  const musicPlaying=()=>page.locator(MUSIC).first().waitFor({state:'attached',timeout:8000}).then(()=>true).catch(()=>false);
+  const hasMusic=await page.locator('.dk-music, .lx-music').count()>0;
+  if(hasMusic&&!(await musicPlaying())){
    musicRetry=true;await page.reload({waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(3500);
    await page.evaluate(async()=>{const vis=Array.from(document.images).filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;});await Promise.all(vis.map(i=>i.decode().catch(()=>{})));});
-   await page.locator('.dk-music.on').first().waitFor({timeout:3000}).catch(()=>{});
+   if(!(await musicPlaying()))throw new Error('nhạc nguồn không tự phát (.dk-music.on không xuất hiện sau khi tải lại); không chụp trạng thái bị chặn');
   }
   if(states.has('closed'))await shot('closed',musicRetry?{note:'tải lại một lần vì nhạc nguồn chưa tự phát ở lần tải đầu'}:{});
   if(states.has('open')||states.has('scroll')){
@@ -77,4 +81,6 @@ try {for(const id of ids){for(const viewport of viewports){
  }catch(error){report.set(keyOf({id,viewport,state:'error'}),{id,viewport,state:'error',error:String(error),missing:[...missing],review:'pending'});}
  await context.close();
 }console.log('Captured source baseline:',id);}}
-finally{await browser.close();fs.writeFileSync(manifestFile,JSON.stringify([...report.values()],null,2));}
+finally{await browser.close();fs.writeFileSync(manifestFile,JSON.stringify([...report.values()],null,2));
+ const failed=[...report.values()].filter(r=>r.state==='error'&&ids.includes(r.id));
+ if(failed.length){console.error(`${failed.length} dòng lỗi:\n - ${failed.map(r=>`${r.id} ${r.viewport.width}x${r.viewport.height}: ${r.error}`).join('\n - ')}`);process.exitCode=1;}}
