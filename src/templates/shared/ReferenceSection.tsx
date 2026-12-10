@@ -367,10 +367,10 @@ const scrollToId = (target: string) => {
 };
 
 /** Bộ móc phần nội dung: trả về hàm dựng một cây đã chuẩn bị. */
-function useSectionRenderer() {
+function useSectionRenderer(id = '', playing = false, vinylOn = false) {
   const { w, mode } = useCard();
   const ref = useRef_();
-  const { render, propsOf } = useReferenceRenderer();
+  const { render, propsOf } = useReferenceRenderer(playing, false, '', playing || vinylOn, id);
   const hook = (node: RefNode, key: string, st: RenderState): ReactNode | undefined => {
     const scope = st.scope || {};
     if (scope.skip === node) return undefined;
@@ -437,9 +437,9 @@ function useSectionRenderer() {
 }
 
 /** Một phần nội dung cấp đầu (main/section/footer) của mẫu. */
-export function ReferenceSection({ id, index }: { id: string; index: number }) {
+export function ReferenceSection({ id, index, playing = false, vinylOn = false }: { id: string; index: number; playing?: boolean; vinylOn?: boolean }) {
   const { w, mode, guest, lunar } = useCard();
-  const { run } = useSectionRenderer();
+  const { run } = useSectionRenderer(id, playing, vinylOn);
   assignIds(id);
   const template = templates[id];
   const source = template?.layout?.[index]?.node;

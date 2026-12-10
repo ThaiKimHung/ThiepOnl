@@ -83,6 +83,18 @@ function alignOpen(closed: RefNode | string, open: RefNode | string): RefNode | 
 }
 /** Lớp nguồn thêm trễ sau khi mở (vang-do: stage thêm "grow" sau 2,3 giây). */
 const LATE_OPEN: Record<string, { cls: string; ms: number }> = { 'vang-do': { cls: 'style_grow__Xyass', ms: 2300 } };
+/**
+ * Nút đĩa than có data-music-toggle (hong-phan, chunk 9972 component A): khi đang phát đĩa thêm lớp quay (spin), cần gạt thêm armOn,
+ * thêm khối nốt nhạc (notes) trước dòng gợi ý và dòng gợi ý đổi chữ. Khoá là lớp đầu của phần tử nguồn.
+ */
+const VINYL_TOGGLE: Record<string, { on: Record<string, string>; notes: string; hint: string }> = {
+  'hong-phan': { on: { style_vinyl__KXTgZ: 'style_spin__9uvGJ', style_arm__ndjQY: 'style_armOn__aZnYU' }, notes: 'style_notes__aUURL', hint: 'style_vinylHint__riNvD' },
+};
+/** Nút có data-music-toggle mà không phải nút mở thiệp (data-opener) là nút bật/tắt nhạc. */
+export const isMusicToggle = (a: Record<string, string>) => a['data-music-toggle'] !== undefined && a['data-opener'] === undefined;
+const hasToggle = (n: RefNode | string): boolean => typeof n !== 'string' && (isMusicToggle(n.a) || n.c.some(hasToggle));
+/** Phần nội dung thứ index có nút bật/tắt nhạc (chỉ phần này cần biết trạng thái phát để dựng lại). */
+export const sectionHasMusicToggle = (id: string, index: number) => { const node = templates[id]?.layout?.[index]?.node; return !!node && hasToggle(node); };
 const withoutClass = (node: RefNode | string, cls: string): RefNode | string => typeof node === 'string' ? node
   : { t: node.t, a: node.a.class?.includes(cls) ? { ...node.a, class: node.a.class.split(/\s+/).filter((c) => c !== cls).join(' ') } : node.a, c: node.c.map((c) => withoutClass(c, cls)) };
 
@@ -121,6 +133,8 @@ export interface RenderState {
   dormant?: boolean;
   /** Bên trong nút nhạc nguồn (.lx-music). */
   music?: boolean;
+  /** Bên trong nút bật/tắt nhạc có data-music-toggle (đĩa than). */
+  toggle?: boolean;
   /** Vị trí ảnh của nhánh này theo data-edit-photo nguồn: cover, album.N, groom, bride. */
   photo?: string;
 }
@@ -180,7 +194,8 @@ function dateBits(iso: string) {
 }
 
 /** Bộ dựng cây DOM nguồn gắn dữ liệu thiệp; dùng chung cho bìa, màn mở và các phần nội dung. */
-export function useReferenceRenderer(playing = false, musicHint = false, templateId = '') {
+/** toggleId: mẫu có nút đĩa than ở phần nội dung (templateId để trống nên bộ dựng phần không gắn dữ liệu theo nguồn). */
+export function useReferenceRenderer(playing = false, musicHint = false, templateId = '', toggleOn = playing, toggleId = templateId) {
   const { w, guest, lunar } = useCard();
   const names = w.brideFirst ? { groom: w.bride.name || '', bride: w.groom.name || '' } : { groom: w.groom.name || '', bride: w.bride.name || '' };
   // Tên Việt: chữ lồng lấy chữ cái của tên gọi (từ cuối), "Văn Hoàng" → H.
@@ -294,7 +309,14 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     }
     if (playing && /(^|\s)dk-slash(\s|$)/.test(cls)) return null;
     const isLx = /(^|\s)lx-music(\s|$)/.test(cls);
-    if (isLx) Object.assign(props, { className: `${cls} ${playing ? 'on' : ''}`.trim(), 'aria-pressed': playing, 'aria-label': playing ? 'Tắt nhạc' : 'Bật nhạc' });
+    // Nguồn chỉ thêm lớp musicOn (biểu tượng quay) khi đang phát; DOM lưu trữ chụp lúc đang phát nên lớp này nằm sẵn trong cây.
+    if (isLx) Object.assign(props, { className: `${playing ? cls : cls.replace(/\s*style_musicOn__[\w-]+/, '')} ${playing ? 'on' : ''}`.trim(), 'aria-pressed': playing, 'aria-label': playing ? 'Tắt nhạc' : 'Bật nhạc' });
+    // Nút đĩa than: aria-pressed theo trạng thái phát, lớp quay/cần gạt/nốt nhạc/chữ gợi ý như nguồn.
+    const vinyl = VINYL_TOGGLE[toggleId];
+    const toggleBtn = node.t === 'button' && isMusicToggle(node.a);
+    if (toggleBtn) Object.assign(props, { 'aria-pressed': toggleOn, 'aria-label': toggleOn ? 'Tắt nhạc' : 'Bật nhạc' });
+    const vinylOn = st.toggle && toggleOn && vinyl?.on[firstClass(node)];
+    if (vinylOn) props.className = `${cls.trim()} ${vinylOn}`;
     // Icon nhạc nguồn bỏ nét gạch chéo khi đang phát.
     if (playing && st.music && node.t === 'path' && node.a.d === 'M3 3l18 18') return null;
     if (node.t === 'button') {
@@ -312,19 +334,25 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     const edit = node.a['data-edit'] ? ownSlot : st.slot;
     const parts = node.a['data-edit']?.endsWith('.date') ? { index: 0 } : st.dateParts;
     let prev = '';
-    const children = node.c.map((child, i) => {
-      const out = render(child, `${key}-${i}`, { ...st, parentClass: cls, slot: edit, dateParts: parts, prev, music: st.music || isLx, photo: node.a['data-edit-photo'] || st.photo });
+    let children = node.c.map((child, i) => {
+      const out = render(child, `${key}-${i}`, { ...st, parentClass: cls, slot: edit, dateParts: parts, prev, music: st.music || isLx, toggle: st.toggle || toggleBtn, photo: node.a['data-edit-photo'] || st.photo });
       if (typeof child === 'string' && child.trim()) prev = child.trim();
       return out;
     });
+    if (st.toggle && toggleOn && vinyl && firstClass(node) === vinyl.hint) children = ['Chạm đĩa để tắt nhạc'];
+    if (toggleBtn && toggleOn && vinyl) {
+      const at = node.c.findIndex((c) => typeof c !== 'string' && firstClass(c) === vinyl.hint);
+      if (at >= 0) children.splice(at, 0, createElement('span', { key: 'vinyl-notes', className: vinyl.notes, 'aria-hidden': 'true' }, ...['♪', '♫', '♪'].map((n, i) => createElement('i', { key: i }, n))));
+    }
     if (musicHint && /(^|\s)dk-in(\s|$)/.test(cls)) children.unshift(createElement('span', { key: 'dk-hint', className: 'dk-hint', 'aria-hidden': 'true' }, 'Chạm để bật nhạc ♪'));
     return createElement(tagNames[node.t] || node.t, props, ...(VOID_TAGS.has(node.t) ? [] : children));
   };
   return { render, replaceText, propsOf, names, demoImage };
 }
 
-export function ReferenceHero({ id, gate = false, part, playing = false, heroOpened = false, musicHint = false, leaving = false, gateOpened = false }: { id: string; gate?: boolean; part?: 'hero' | 'gate' | number; playing?: boolean; heroOpened?: boolean; musicHint?: boolean; leaving?: boolean; gateOpened?: boolean }) {
-  const { render } = useReferenceRenderer(playing, musicHint, id);
+export function ReferenceHero({ id, gate = false, part, playing = false, heroOpened = false, musicHint = false, leaving = false, gateOpened = false, vinylOn = false }: { id: string; gate?: boolean; part?: 'hero' | 'gate' | number; playing?: boolean; heroOpened?: boolean; musicHint?: boolean; leaving?: boolean; gateOpened?: boolean; vinylOn?: boolean }) {
+  // vinylOn: thiệp không bật nhạc → nguồn không có nút nhạc ở dock, nút đĩa chỉ đổi trạng thái hiển thị (state O của chunk 9972).
+  const { render } = useReferenceRenderer(playing, musicHint, id, playing || vinylOn);
   const template = templates[id];
   const late = LATE_OPEN[id];
   const [lateDone, setLateDone] = useState(false);

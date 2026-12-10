@@ -180,15 +180,36 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
     const measure = (list: Target[]) => { const off = offset(); for (const t of list) t.pos = (t.trigger || t.el).getBoundingClientRect().top + off - (t.shifted ? FROM.split.y || 0 : 0); };
     const check = (list: Target[] = targets, instant = false) => {
       const v = viewport(scroller), off = offset();
-      for (const t of list) set(t, (t.pos ?? 0) - off < v.top + v.height * t.start, instant);
+      for (const t of list) { if (t.pos === undefined) continue; set(t, t.pos - off < v.top + v.height * t.start, instant); } // chưa đo (đang chờ phông) thì giữ trạng thái ẩn
     };
     const init = (list: Target[]) => {
       // Tách chữ: nguồn chỉ dịch từng ký tự, phần tử kích hoạt đứng yên → đo không kèm độ dịch thay thế (y 40px).
       for (const t of list) { if (t.js) { t.shown = false; continue; } const f = t.kind === 'split' ? { opacity: 0 } : (t.frames || keyframes(t.kind))[0]; t.shown = false; t.anim = t.el.animate([f, f], { duration: 0, fill: 'both' }); }
-      measure(list);
-      for (const t of list) { t.anim?.cancel(); t.anim = undefined; } // set() lần đầu: ẩn ngay hoặc chạy hiệu ứng vào
-      check(list);
+      // Như nguồn: ScrollTrigger tạo sau khi chunk GSAP tải xong, lúc phông đã tải nên điểm kích hoạt đo trên bố cục cuối.
+      // Đo ngay khi gắn thì bố cục còn dùng phông dự phòng (đo được: hoang-gia 1440x900 "Thị Lan" nằm cao hơn bố cục cuối 9,5px, sao-bang 390x844 câu trích cao hơn 62px)
+      // làm phần tử lọt dưới 88% và hiện sớm, về sau không bị ẩn lại. Ép layout để phông bắt đầu tải, chờ tải xong rồi mới đo; trong lúc chờ giữ ẩn.
+      void root.offsetHeight;
+      const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
+      const run = () => {
+        measure(list);
+        for (const t of list) { t.anim?.cancel(); t.anim = undefined; } // set() lần đầu: ẩn ngay hoặc chạy hiệu ứng vào
+        check(list);
+      };
+      if (fonts?.status === 'loading') {
+        for (const t of list) if (t.js) set(t, false, true); // nét vẽ SVG không có trạng thái ẩn qua animate(): ẩn tay trong lúc chờ
+        // Mạng chậm hoặc phông treo: chờ tối đa 3 giây rồi đo, không để thiệp trống chữ.
+        let started = false;
+        const start = () => { clearTimeout(cap); fontWaits.delete(cap); if (alive && !started) { started = true; run(); } };
+        const cap = window.setTimeout(start, 3000);
+        fontWaits.add(cap);
+        // Đợt phông này xong có thể kéo theo đợt khác (chữ mới được dàn trang): chờ tới khi không còn phông đang tải.
+        // fonts.ready có lúc báo trước khi bố cục tính lại theo phông mới (đo được ~10% lần tải): chờ thêm hai khung vẽ.
+        const wait = () => { void fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { if (!alive || started) return; if (fonts.status === 'loading') wait(); else start(); }))); };
+        wait();
+      } else run();
     };
+    let alive = true;
+    const fontWaits = new Set<number>();
     init(targets);
     // Parallax (chunk 8978): yPercent -a/2 → a/2 khi khung cha đi từ "top bottom" tới "bottom top", scrub.
     let plx = Array.from(root.querySelectorAll<HTMLElement>('[data-fx-parallax]'));
@@ -204,7 +225,7 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
     parallax();
     let raf = 0;
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); parallax(); }); };
-    const onResize = () => { measure(targets.filter(t => !t.shown)); onScroll(); };
+    const onResize = () => { measure(targets.filter(t => !t.shown && t.pos !== undefined)); onScroll(); }; // chưa có pos = đang chờ phông, không được đo sớm
     // scroll không nổi bọt: bắt ở pha capture trên document để nhận từ mọi vùng cuộn.
     document.addEventListener('scroll', onScroll, { passive: true, capture: true });
     window.addEventListener('resize', onResize);
@@ -221,7 +242,7 @@ export function useReferenceFx(rootRef: RefObject<HTMLElement>, scrollerRef: Ref
     });
     mo.observe(root, { childList: true, subtree: true });
     return () => {
-      cancelAnimationFrame(raf); mo.disconnect();
+      alive = false; fontWaits.forEach(id => clearTimeout(id)); cancelAnimationFrame(raf); mo.disconnect();
       document.removeEventListener('scroll', onScroll, { capture: true }); window.removeEventListener('resize', onResize);
       ro?.disconnect(); clearTimeout(refreshTimer);
       targets.forEach(t => t.anim?.cancel());

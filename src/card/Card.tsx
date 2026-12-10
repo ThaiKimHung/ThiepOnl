@@ -14,7 +14,7 @@ import { Opener } from './Openers';
 import { Fx } from './Fx';
 import { Gift } from './Gift';
 import {orderReferenceLayout} from '../templates/order';
-import { templates as referenceTemplates, hasGateOpen, hasHeroOpener, hasReferenceGate, hasReferenceHero, referenceLayout, referenceRevealPairs, referenceRoles, referenceRootClass, referenceRootStyle, referenceSectionClass, ReferenceHero } from '../templates/shared/ReferenceHero';
+import { templates as referenceTemplates, hasGateOpen, hasHeroOpener, hasReferenceGate, hasReferenceHero, referenceLayout, referenceRevealPairs, referenceRoles, referenceRootClass, referenceRootStyle, referenceSectionClass, sectionHasMusicToggle, ReferenceHero } from '../templates/shared/ReferenceHero';
 import { ReferenceProvider, ReferenceSection, ReferenceSheet } from '../templates/shared/ReferenceSection';
 import { ReferenceInteractBar } from '../templates/shared/ReferenceInteractBar';
 import { useReferenceFx } from '../templates/fx';
@@ -97,6 +97,9 @@ export function Card(props: CardProps) {
   return <CardContent {...props} />;
 }
 
+/** Như bộ chọn của nguồn (chunk 5742): dock, nút nhạc thư viện lx, nút đĩa than / nút mở phong bì có data-music-toggle tự xử lý nhạc. */
+const MUSIC_CONTROLS = '.dk-music, .lx-music, [data-music-toggle]';
+
 function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = false, autoplay = false, className = '' }: CardProps) {
   const referenceId = w.template.startsWith('invio:') ? w.template.slice(6) : '';
   const pilotTheme: Record<string, string> = { 'moc-thu': 'thu-tay', 'huong-cang': 'song-hy', 'tinh-khoi': 'khan-voan' };
@@ -113,6 +116,8 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   const showOpener = mode !== 'thumb' && !skipOpener && (useRefGate || opener !== 'none');
   const [opened, setOpened] = useState(!showOpener);
   const [playing, setPlaying] = useState(false);
+  // Nút đĩa than của nguồn (data-music-toggle): không có nhạc thì chỉ đổi hiển thị (nguồn: state O khi dock không có .dk-music).
+  const [vinylOn, setVinylOn] = useState(false);
   const [heroOpened, setHeroOpened] = useState(false);
   // Màn mở đang rời đi (is-leaving của nguồn) trước khi gỡ và mở khoá cuộn.
   const [leaving, setLeaving] = useState(false);
@@ -124,6 +129,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     if (mode === 'thumb') return;
     setOpened(!showOpener);
     setHeroOpened(false);
+    setVinylOn(false);
     setLeaving(false);
     scrollRef.current?.scrollTo({ top: 0 });
   }, [replay, showOpener, mode]);
@@ -299,21 +305,24 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   useEffect(() => {
     if (!musicBlocked || playing) return;
     // Lần tương tác đầu (trừ chính nút nhạc/nút mở có bật nhạc) phát nhạc.
-    const h = (e: Event) => { if ((e.target as Element | null)?.closest?.('.dk-music, .lx-music, [data-music-toggle]')) return; play(); };
+    // Như nguồn: lần tương tác chạm vào nút nhạc không tính (nút tự bật/tắt), listener giữ đến khi có lần tương tác khác.
+    const h = (e: Event) => { if ((e.target as Element | null)?.closest?.(MUSIC_CONTROLS)) { clearInterval(poll); return; } off(); play(); }; // dừng bộ dò: nếu nó bật nhạc giữa pointerdown và click thì click lại tắt
     const events = ['pointerdown', 'touchend', 'keydown', 'click']; // như nguồn
-    events.forEach((ev) => window.addEventListener(ev, h, { capture: true, passive: true, once: true }));
+    const off = () => events.forEach((ev) => window.removeEventListener(ev, h, { capture: true }));
+    events.forEach((ev) => window.addEventListener(ev, h, { capture: true, passive: true }));
     // Như nguồn: trình phát nguồn tạo sau khi trang đã có kích hoạt người dùng thì chạy ngay → trang đã từng kích hoạt
     // (vd khách đã chạm trước khi nhạc tải xong) mà nhạc còn bị chặn thì thử phát lại.
     const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
     const poll = ua ? window.setInterval(() => { if (ua.hasBeenActive) { clearInterval(poll); play(); } }, 250) : 0;
-    return () => { clearInterval(poll); events.forEach((ev) => window.removeEventListener(ev, h, { capture: true })); };
+    return () => { clearInterval(poll); off(); };
   }, [musicBlocked, playing, play]);
 
   useEffect(() => {
     // Không có hiệu ứng mở → phát nhạc ở lần chạm đầu tiên
     if (mode !== 'live' || showOpener) return;
-    const h = () => play();
-    window.addEventListener('pointerdown', h, { once: true });
+    // Chạm vào chính nút nhạc không tính là "lần chạm đầu": nếu phát ngay ở pointerdown thì click sau đó sẽ tắt nhạc ngay.
+    const h = (e: Event) => { if ((e.target as Element | null)?.closest?.(MUSIC_CONTROLS)) return; window.removeEventListener('pointerdown', h); play(); };
+    window.addEventListener('pointerdown', h);
     return () => window.removeEventListener('pointerdown', h);
   }, [mode, showOpener, play]);
 
@@ -338,6 +347,9 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   const onReferenceClick = (e: React.MouseEvent) => {
     const el = e.target as HTMLElement;
     if (el.closest('.dk-music, .lx-music')) { e.stopPropagation(); toggle(); return; }
+    // Nút đĩa than (data-music-toggle, trừ nút mở thiệp data-opener): là <button> thật nên Enter/Space đã sinh click, không xử lý thêm ở onKeyDown.
+    // Nguồn bấm .dk-music của dock; thiệp không bật nhạc (không có dock) thì chỉ đổi trạng thái hiển thị.
+    if (el.closest('[data-music-toggle]:not([data-opener])')) { e.stopPropagation(); if (hasMusic) toggle(); else setVinylOn((v) => !v); return; }
     // Nút mở nằm trong bìa (phong bì vang-do, nhung-hy, o-liu): chuyển sang bìa đã mở và bật nhạc như nguồn.
     if (!heroOpened && el.closest('[data-opener]') && hasHeroOpener(referenceId)) { setHeroOpened(true); if (!playing) play(); return; }
     const gate = el.closest('[data-reference-gate]');
@@ -393,7 +405,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
               <ReferenceProvider>
                 {orderReferenceLayout(referenceLayout(referenceId),w.order).map((l) => {
                   if (l.k === 'gate') return useRefGate && mode !== 'thumb' && (!opened || hasGateOpen(referenceId)) ? <ReferenceHero key={`gate-${replay}`} id={referenceId} part="gate" playing={playing} leaving={leaving} gateOpened={opened} /> : null;
-                  if (l.k === 'hero') return <ReferenceHero key="hero" id={referenceId} part="hero" playing={playing} heroOpened={heroOpened} />;
+                  if (l.k === 'hero') return <ReferenceHero key="hero" id={referenceId} part="hero" playing={playing} heroOpened={heroOpened} vinylOn={vinylOn} />;
                   const legacy = l.index === legacyAt ? legacyExtra.map((k) => {
                     const C = SECTIONS[k];
                     return <div className={referenceSectionClass(referenceId, k)} key={`legacy-${k}`}><C /></div>;
@@ -402,7 +414,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
                     if ((l.node?.a.class || '').split(/\s+/).includes('ib')) return mode === 'thumb' ? null : <ReferenceInteractBar key={l.index} show={opened} />;
                     return <Fragment key={l.index}>{legacy}{l.dock && !hasMusic ? null : <ReferenceHero id={referenceId} part={l.index} playing={playing} musicHint={musicBlocked && !playing} />}</Fragment>;
                   }
-                  return <Fragment key={l.index}>{legacy}<ReferenceSection id={referenceId} index={l.index} /></Fragment>;
+                  return <Fragment key={l.index}>{legacy}<ReferenceSection id={referenceId} index={l.index} {...(sectionHasMusicToggle(referenceId, l.index) ? { playing, vinylOn } : {})} /></Fragment>;
                 })}
                 {legacyAt < 0 && legacyExtra.map((k) => {
                   const C = SECTIONS[k];

@@ -6,6 +6,12 @@ const item = (file, title) => ({ file: `tests/e2e/${file}.spec.ts`, title });
 export function behaviorRequirements(kind, row) {
   if (kind === 'template') return [item('reference-acceptance', `reference acceptance ${row.id} ${row.viewport}`),
     ...(row.id === 'vintage-1' ? [item('reference-persistent-gate', 'persistent vintage envelope permits scrolling before opening and never schedules automatic scrolling')] : []),
+    // Nút đĩa than của hong-phan là nút bật/tắt nhạc thật (chunk 9972): phải có test bấm → tắt → bấm → phát.
+    ...(row.id === 'hong-phan' ? [
+      'hong-phan vinyl toggles music exactly once per click when music is blocked until the first tap',
+      'hong-phan vinyl in the preview with its opening gate: click → pause → click → play',
+      'hong-phan vinyl without music only flips its own state like the source',
+    ].map(title => item('reference-music-toggle', title)) : []),
     ...(row.id === 'ngoc-trai' ? [
       'ngoc-trai interaction bar appears after opening and opens RSVP',
       'preview wishes do not post and hearts persist',

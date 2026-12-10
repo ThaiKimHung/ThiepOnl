@@ -242,6 +242,8 @@ const SYNTH_CLASSES='lx-sheet lx-sheet-bg lx-sheet-in lx-sheet-grip lx-sheet-x i
 // Lớp trạng thái do runtime nguồn thêm khi phần tử cuộn tới (không có trong DOM tĩnh).
 // Lớp nháy của widget xoay ảnh (src/templates/shared/rotation.tsx), runtime nguồn bật/tắt theo hẹn giờ.
 const ROTATION_CLASSES={'nhung-hy':['style_flashOn__W1ALK'],'o-liu':['style_flashOn__OkCR3']};
+// Lớp theo trạng thái phát nhạc mà nguồn thêm lúc chạy (chunk 9972, nút đĩa than hong-phan): đĩa quay (spin), cần gạt hạ xuống (armOn), nốt nhạc bay (notes).
+const MUSIC_CLASSES={'hong-phan':['style_spin__9uvGJ','style_armOn__aZnYU','style_notes__aUURL']};
 const STATE_RE=/^(style_on__|is-on$|style_in__|is-in$|style_show__)/;
 const CONTROL_TAGS=new Set(['button','input','label','select','option','textarea','form','fieldset']);
 function indexNodes(roots){
@@ -300,6 +302,7 @@ for(const [id,item] of Object.entries(data)){
  // Giữ CSS của lớp trạng thái do runtime thêm (luật đứng riêng như .style_flowerOn{opacity:1}).
  for(const [,st] of item.revealPairs)classes.add(st);
  for(const c of ROTATION_CLASSES[id]||[])classes.add(c);
+ for(const c of MUSIC_CLASSES[id]||[])classes.add(c);
  // Lớp nguồn thêm vào bìa khi mở màn mở (openers.json): giữ cả luật đứng riêng, vd .style_go{--g:1.25s} đặt độ trễ hoạt ảnh bìa.
  for(const change of openerStates[id]?.kind==='gate'?openerStates[id].changes:[])for(const c of change.add||[])if(/^style_/.test(c))classes.add(c);
  for(const {file,root} of sheets){
