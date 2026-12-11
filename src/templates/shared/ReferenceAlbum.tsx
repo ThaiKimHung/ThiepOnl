@@ -646,6 +646,14 @@ function Rail(p: AlbumProps) {
   return <>{draw(p, tree, extras)}{lightbox}</>;
 }
 
+/** dong-co không có album: ảnh rải trong các phần. Bấm ảnh nào cũng mở trình chiếu toàn bộ album (kể cả ảnh không có ô). */
+function ScatteredPhoto(p: Pick<AlbumProps, 'node' | 'st' | 'nodeKey' | 'render' | 'propsOf' | 'photos'>) {
+  const { open, lightbox } = useLightbox(p.photos);
+  const index = Number(p.node.a['data-edit-photo'].slice(6)) % p.photos.length;
+  const extras: Extras = new Map([[p.node, { 'data-ref-photo': index, ...actsAsButton(open, index), style: { ...(p.propsOf(p.node, p.nodeKey)?.style as object), cursor: 'zoom-in' } }]]);
+  return <>{draw(p, p.node, extras)}{lightbox}</>;
+}
+
 // ───────────── Móc ─────────────
 type Kind = (p: AlbumProps) => ReactNode;
 const childHas = (n: RefNode, c: string) => n.c.some((x) => isEl(x) && has(x, c));
@@ -677,6 +685,10 @@ export function albumPhotos({ id, w, demoImage }: Pick<AlbumCtx, 'id' | 'w' | 'd
 /** Móc phần nội dung: dựng các khối album có tương tác; trả undefined để dựng mặc định. */
 export function albumHook(node: RefNode, key: string, st: RenderState, ctx: AlbumCtx): ReactNode | undefined {
   if (st.scope?.inAlbum) return undefined;
+  if (ctx.id === 'dong-co' && /^album\.\d+$/.test(node.a['data-edit-photo'] || '')) {
+    const all = ctx.w.sections.gallery === false ? [] : albumPhotos(ctx);
+    return all.length ? <ScatteredPhoto key={key} {...ctx} node={node} st={st} nodeKey={key} photos={all} /> : undefined;
+  }
   const Album = kindOf(node);
   if (!Album) return undefined;
   const photos = albumPhotos(ctx);

@@ -41,3 +41,5 @@
 [data-reference-template] [data-ref-live].tx-gal-filmstrip .tx-ph:only-child,
 [data-reference-template] [data-ref-live].style_rail__c_2MU > :only-child { margin-left: auto; margin-right: auto; }
 [data-reference-template] .tx-gal-carousel:has(> .tx-ph:only-child) + p { display: none; }
+/* dong-co: ảnh nền của tờ lịch nằm dưới lớp chữ (không có nút bấm) → cho chạm xuyên qua để mở trình chiếu. */
+[data-reference-template="dong-co"] [data-ref-photo] ~ .style_dateIn__wxCYU { pointer-events: none; }

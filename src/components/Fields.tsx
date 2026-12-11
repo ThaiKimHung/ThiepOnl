@@ -1,6 +1,12 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/api';
 import { compressImage } from '../lib/image';
+
+/** Xoá xong còn lấy lại được: trang soạn hiện thanh "Hoàn tác". */
+export const UndoContext = createContext<(message: string, restore: () => void) => void>(() => {});
+/** Thay đổi danh sách tính trên bản mới nhất (người dùng vẫn sửa trong lúc ảnh đang tải lên). */
+export type ListChange<T> = (update: (current: T[]) => T[]) => void;
+const insertAt = <T,>(list: T[], index: number, item: T) => [...list.slice(0, index), item, ...list.slice(index)];
 
 export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: ReactNode }) {
   return (
@@ -63,13 +69,18 @@ export function useUploader(kind: 'image' | 'audio' | 'font' | 'video') {
     setBusy(true);
     setErr('');
     const out: string[] = [];
-    try {
-      for (const f of Array.from(files)) out.push(await uploadFile(f, kind));
-    } catch (e) {
-      setErr((e as Error).message);
-    } finally {
-      setBusy(false);
+    const list = Array.from(files);
+    const failed: string[] = [];
+    // Một file hỏng không làm mất các file còn lại.
+    for (const f of list) {
+      try {
+        out.push(await uploadFile(f, kind));
+      } catch (e) {
+        failed.push(list.length > 1 ? `${f.name}: ${(e as Error).message}` : (e as Error).message);
+      }
     }
+    if (failed.length) setErr(list.length > 1 ? `${failed.length}/${list.length} file chưa tải được. ${failed[0]}` : failed[0]);
+    setBusy(false);
     return out;
   };
   return { busy, err, run };
@@ -78,11 +89,12 @@ export function useUploader(kind: 'image' | 'audio' | 'font' | 'video') {
 export function ImageField({ label, value, onChange, hint, aspect = '4 / 5' }: { label: string; value: string; onChange: (v: string) => void; hint?: string; aspect?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const up = useUploader('image');
+  const offerUndo = useContext(UndoContext);
   return (
     <div className="field">
       <span>{label}</span>
       <div className="img-field">
-        <button type="button" className="img-thumb" style={{ aspectRatio: aspect }} onClick={() => input.current?.click()}>
+        <button type="button" className="img-thumb" aria-label={value ? `Đổi ${label.toLowerCase()}` : `Chọn ${label.toLowerCase()}`} style={{ aspectRatio: aspect }} onClick={() => input.current?.click()}>
           {value ? <img src={value} alt="" /> : <span>{up.busy ? 'Đang tải…' : '+ Chọn ảnh'}</span>}
         </button>
         <div className="img-actions">
@@ -90,7 +102,7 @@ export function ImageField({ label, value, onChange, hint, aspect = '4 / 5' }: {
             {up.busy ? 'Đang tải…' : value ? 'Đổi ảnh' : 'Tải ảnh lên'}
           </button>
           {value && (
-            <button type="button" className="ui-btn sm ghost" onClick={() => onChange('')}>
+            <button type="button" className="ui-btn sm ghost" onClick={() => { onChange(''); offerUndo(`Đã xoá ${label.toLowerCase()}`, () => onChange(value)); }}>
               Xoá
             </button>
           )}
@@ -113,15 +125,21 @@ export function ImageField({ label, value, onChange, hint, aspect = '4 / 5' }: {
   );
 }
 
-export function GalleryField({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+export function GalleryField({ value, onChange }: { value: string[]; onChange: ListChange<string> }) {
   const input = useRef<HTMLInputElement>(null);
   const up = useUploader('image');
+  const offerUndo = useContext(UndoContext);
   const [drag, setDrag] = useState<number | null>(null);
-  const move = (from: number, to: number) => {
-    const next = [...value];
+  const move = (from: number, to: number) => onChange((current) => {
+    const next = [...current];
     const [x] = next.splice(from, 1);
     next.splice(to, 0, x);
-    onChange(next);
+    return next;
+  });
+  const remove = (index: number) => {
+    const src = value[index];
+    onChange((current) => current.filter((_, j) => j !== index));
+    offerUndo(`Đã xoá ảnh ${index + 1} khỏi album`, () => onChange((current) => insertAt(current, index, src)));
   };
   return (
     <div className="field">
@@ -139,14 +157,19 @@ export function GalleryField({ value, onChange }: { value: string[]; onChange: (
               setDrag(null);
             }}
           >
-            {src ? <img src={src} alt="" /> : <span className="ph">Ảnh {i + 1}</span>}
+            {src ? <img src={src} alt={`Ảnh ${i + 1}`} /> : <span className="ph">Ảnh {i + 1}</span>}
             <div className="gal-cell-actions">
               {i > 0 && (
-                <button type="button" onClick={() => move(i, i - 1)} title="Lên trước">
+                <button type="button" onClick={() => move(i, i - 1)} title="Lên trước" aria-label={`Đưa ảnh ${i + 1} lên trước`}>
                   ←
                 </button>
               )}
-              <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} title="Xoá">
+              {i < value.length - 1 && (
+                <button type="button" onClick={() => move(i, i + 1)} title="Ra sau" aria-label={`Đưa ảnh ${i + 1} ra sau`}>
+                  →
+                </button>
+              )}
+              <button type="button" onClick={() => remove(i)} title="Xoá" aria-label={`Xoá ảnh ${i + 1}`}>
                 ✕
               </button>
             </div>
@@ -166,15 +189,17 @@ export function GalleryField({ value, onChange }: { value: string[]; onChange: (
         hidden
         onChange={async (e) => {
           const urls = await up.run(e.target.files);
-          // thay các ô ảnh tạm trống trước, rồi thêm vào cuối
-          const next = [...value];
-          for (const u of urls) {
-            const empty = next.indexOf('');
-            if (empty >= 0) next[empty] = u;
-            else next.push(u);
-          }
-          onChange(next);
           e.target.value = '';
+          // thay các ô ảnh tạm trống trước, rồi thêm vào cuối
+          if (urls.length) onChange((current) => {
+            const next = [...current];
+            for (const u of urls) {
+              const empty = next.indexOf('');
+              if (empty >= 0) next[empty] = u;
+              else next.push(u);
+            }
+            return next;
+          });
         }}
       />
     </div>
@@ -191,40 +216,49 @@ export function ListEditor<T extends { id: string }>({
   title,
 }: {
   items: T[];
-  onChange: (v: T[]) => void;
+  onChange: ListChange<T>;
   render: (item: T, set: (patch: Partial<T>) => void, i: number) => ReactNode;
   make: () => T;
   addLabel: string;
   title: (item: T, i: number) => string;
 }) {
   const [open, setOpen] = useState<string | null>(items[0]?.id || null);
-  const set = (i: number, patch: Partial<T>) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const offerUndo = useContext(UndoContext);
+  // Theo id: ảnh tải xong sau khi đã đổi thứ tự vẫn vào đúng mục.
+  const set = (id: string, patch: Partial<T>) => onChange((current) => current.map((x) => (x.id === id ? { ...x, ...patch } : x)));
   const move = (i: number, d: number) => {
     const j = i + d;
     if (j < 0 || j >= items.length) return;
-    const next = [...items];
-    [next[i], next[j]] = [next[j], next[i]];
-    onChange(next);
+    onChange((current) => {
+      const next = [...current];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
   };
+  const remove = (item: T, i: number) => {
+    onChange((current) => current.filter((x) => x.id !== item.id));
+    offerUndo(`Đã xoá “${title(item, i).trim() || `Mục ${i + 1}`}”`, () => onChange((current) => (current.some((x) => x.id === item.id) ? current : insertAt(current, i, item))));
+  };
+  const toggle = (id: string) => setOpen(open === id ? null : id);
   return (
     <div className="list-editor">
       {items.map((it, i) => (
         <div className={`le-item ${open === it.id ? 'open' : ''}`} key={it.id}>
-          <div className="le-head" onClick={() => setOpen(open === it.id ? null : it.id)}>
-            <b>{title(it, i) || `Mục ${i + 1}`}</b>
+          <div className="le-head" onClick={() => toggle(it.id)}>
+            <b role="button" tabIndex={0} aria-expanded={open === it.id} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(it.id); } }}>{title(it, i) || `Mục ${i + 1}`}</b>
             <div className="le-tools" onClick={(e) => e.stopPropagation()}>
-              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Lên">
+              <button type="button" onClick={() => move(i, -1)} disabled={i === 0} title="Lên" aria-label="Chuyển mục lên">
                 ↑
               </button>
-              <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} title="Xuống">
+              <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} title="Xuống" aria-label="Chuyển mục xuống">
                 ↓
               </button>
-              <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))} title="Xoá">
+              <button type="button" onClick={() => remove(it, i)} title="Xoá" aria-label="Xoá mục">
                 ✕
               </button>
             </div>
           </div>
-          {open === it.id && <div className="le-body">{render(it, (p) => set(i, p), i)}</div>}
+          {open === it.id && <div className="le-body">{render(it, (p) => set(it.id, p), i)}</div>}
         </div>
       ))}
       <button
@@ -232,7 +266,7 @@ export function ListEditor<T extends { id: string }>({
         className="ui-btn sm dashed"
         onClick={() => {
           const n = make();
-          onChange([...items, n]);
+          onChange((current) => [...current, n]);
           setOpen(n.id);
         }}
       >

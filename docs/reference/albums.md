@@ -49,8 +49,8 @@ Chỗ khác nguồn (cố ý):
 
 - sao-bang, nhung-do, hong-phan, vang-do, sen-hac, ky-vat: bỏ giới hạn số ô, lặp lại cả cụm khung cho đủ ảnh.
 - ngoc-trai: giữ như nguồn (7 ô + "Xem thêm N ảnh").
-- nhung-hy, o-liu: giữ như nguồn (số ô cố định, xoay ảnh; ít ảnh hơn ô thì ảnh lặp lại).
-- dong-co: không có album nên chỉ hiện được tối đa 11 ảnh ở các ô trang trí.
+- nhung-hy, o-liu: đủ ảnh thì như nguồn (số ô cố định, xoay ảnh). Album ít ảnh hơn số ô (4 / 5) thì bớt ô, chia lại lưới, mỗi ảnh một lần, không xoay. Quạt ảnh nhung-hy giữ như nguồn.
+- dong-co: không có album, ảnh trang trí hiện tối đa 11 ảnh; bấm ảnh nào cũng mở trình chiếu toàn bộ album.
 - ky-vat: thêm trình chiếu khi bấm ảnh.
 - thien-ha, tap-chi, vintage-1: không dùng Swiper; hiệu ứng lật làm lại bằng CSS.
 - Ô ảnh mốc chuyện tình (bien-hen, hy-su-vintage, hoai-niem, hong-phan) ưu tiên `story[i].photo`.

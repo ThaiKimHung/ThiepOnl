@@ -43,8 +43,10 @@ function admin(req, res, next) {
   if (isAdmin(req)) return next();
   res.status(401).json({ error: 'Cần mã quản lý' });
 }
+// Tra theo khoá riêng của object: "constructor", "__proto__"… không phải tên thiệp.
+const findWedding = (slug) => (Object.hasOwn(store.db.weddings, slug) ? store.db.weddings[slug] : undefined);
 function wedding(req, res, next) {
-  const w = store.db.weddings[req.params.slug];
+  const w = findWedding(req.params.slug);
   if (!w) return res.status(404).json({ error: 'Không tìm thấy thiệp' });
   req.w = w;
   next();
@@ -104,7 +106,7 @@ app.post('/api/weddings', admin, (req, res) => {
   const data = req.body || {};
   const slug = clip(data.slug, 60).toLowerCase();
   if (!SLUG.test(slug)) return res.status(400).json({ error: 'Đường link chỉ gồm chữ thường không dấu, số và dấu gạch ngang' });
-  if (store.db.weddings[slug]) return res.status(409).json({ error: 'Đường link này đã có, chọn tên khác nhé' });
+  if (findWedding(slug)) return res.status(409).json({ error: 'Đường link này đã có, chọn tên khác nhé' });
   const w = migrateWedding({ ...data, slug, createdAt: now(), updatedAt: now(), views: 0, revision: 0 });
   store.db.weddings[slug] = w;
   store.db.guests[slug] = [];
@@ -112,7 +114,12 @@ app.post('/api/weddings', admin, (req, res) => {
   res.json(w);
 });
 
-app.get('/api/weddings/:slug', wedding, (req, res) => res.json(migrateWedding(req.w)));
+app.get('/api/weddings/:slug', wedding, (req, res) => {
+  const w = migrateWedding(req.w);
+  // Chủ thiệp tắt mục mừng cưới: khách không được thấy số tài khoản / ảnh QR trong dữ liệu trả về.
+  if (!isAdmin(req) && w.sections?.gift !== true) { const { gift, ...rest } = w; return res.json(rest); }
+  res.json(w);
+});
 
 function patchWeddingRoute(req, res, next) {
   try {
@@ -128,7 +135,7 @@ app.put('/api/weddings/:slug', admin, wedding, (req,res,next)=>{
 app.post('/api/weddings/:slug/clone', admin, wedding, (req,res)=>{
  const to=clip(req.body?.to,60).toLowerCase();
  if(!SLUG.test(to))return res.status(400).json({error:'Đường link không hợp lệ'});
- if(store.db.weddings[to])return res.status(409).json({error:'Đường link đã tồn tại'});
+ if(findWedding(to))return res.status(409).json({error:'Đường link đã tồn tại'});
  const copy=migrateWedding({...structuredClone(req.w),slug:to,revision:0,views:0,createdAt:now(),updatedAt:now()});
  store.transaction(db=>{db.weddings[to]=copy;db.guests[to]=[];});res.json(copy);
 });
@@ -136,7 +143,7 @@ app.post('/api/weddings/:slug/clone', admin, wedding, (req,res)=>{
 app.post('/api/weddings/:slug/rename', admin, wedding, (req, res) => {
   const to = clip(req.body?.to, 60).toLowerCase();
   if (!SLUG.test(to)) return res.status(400).json({ error: 'Đường link không hợp lệ' });
-  if (store.db.weddings[to]) return res.status(409).json({ error: 'Đường link này đã có' });
+  if (findWedding(to)) return res.status(409).json({ error: 'Đường link này đã có' });
   const from = req.w.slug;
   store.db.weddings[to] = { ...req.w, slug: to, updatedAt: now() };
   delete store.db.weddings[from];
@@ -379,7 +386,8 @@ app.get('/api/weddings/:slug/souvenir.zip', admin, wedding, (req, res) => {
   res.send(buf);
 });
 
-app.use('/uploads', express.static(UPLOADS, { maxAge: '30d', immutable: true }));
+// nosniff: file khách gửi luôn được hiểu đúng theo đuôi file, trình duyệt không tự đoán thành trang web.
+app.use('/uploads', express.static(UPLOADS, { maxAge: '30d', immutable: true, setHeaders: (res) => res.setHeader('x-content-type-options', 'nosniff') }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'Không có API này' }));
 
 // ---------- Phục vụ bản build + ảnh xem trước khi gửi link ----------
@@ -390,7 +398,7 @@ if (fs.existsSync(DIST)) {
   app.get('*', (req, res) => {
     let out = html;
     const m = req.path.match(/^\/t\/([a-z0-9-]+)/);
-    const w = m && store.db.weddings[m[1]];
+    const w = m && findWedding(m[1]);
     if (w) {
       const origin = `${req.protocol}://${req.get('host')}`;
       const title = w.share?.title || `Thiệp cưới ${w.groom?.name || ''} & ${w.bride?.name || ''}`;
@@ -406,13 +414,20 @@ if (fs.existsSync(DIST)) {
         `<meta name="twitter:card" content="summary_large_image">`,
         `<meta name="description" content="${esc(desc)}">`,
       ].filter(Boolean).join('\n    ');
-      out = out.replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`).replace('<!--OG-->', tags);
+      // Thay bằng hàm: tiêu đề có "$'" hay "$&" không bị hiểu thành mẫu thay thế.
+      out = out.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`).replace('<!--OG-->', () => tags);
     }
     res.type('html').send(out);
   });
 }
 
-app.use((err,req,res,next)=>{console.error('[api]',err.message);if(!res.headersSent)res.status(500).json({error:'Không ghi được dữ liệu. Bản sửa chưa được lưu.'});});
+app.use((err,req,res,next)=>{
+  console.error('[api]',err.message);
+  if(res.headersSent)return;
+  if(err.type==='entity.too.large')return res.status(413).json({error:`File hoặc nội dung quá lớn (tối đa ${Math.round(err.limit/1024/1024)}MB)`});
+  if(err.type==='entity.parse.failed')return res.status(400).json({error:'Dữ liệu gửi lên không đọc được'});
+  res.status(500).json({error:'Không ghi được dữ liệu. Bản sửa chưa được lưu.'});
+});
 
 const httpServer = app.listen(PORT, () => {
   console.log(`[server] http://localhost:${PORT}  ${PROD ? '(production)' : '(API dev)'}  ADMIN_KEY: ${ADMIN_KEY ? 'bật' : 'tắt'}`);

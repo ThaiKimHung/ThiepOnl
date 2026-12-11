@@ -181,6 +181,9 @@ FROM.draw = { opacity: 0 };
 
 /** Ngưỡng kích hoạt (toạ độ cửa sổ): cùng hệ quy chiếu với nguồn (cuộn cả trang) khi thiệp phủ tới đáy cửa sổ. */
 function viewport(scroller: HTMLElement) {
+  // Thiệp toàn màn hình: cả trang cuộn. Ở ≥640px thẻ có lề dưới nên cuối trang đáy thẻ không chạm đáy cửa sổ; nếu suy theo khung thẻ thì
+  // ngưỡng nhảy lên giữa trang và phần cuối (mừng cưới, chữ ký) bị ẩn lại.
+  if (scroller.closest('.ref-shell')) return { top: 0, height: window.innerHeight };
   const r = scroller.getBoundingClientRect();
   const full = r.bottom >= window.innerHeight - 1;
   return full ? { top: 0, height: window.innerHeight } : { top: r.top, height: r.height };

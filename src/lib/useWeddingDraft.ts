@@ -10,7 +10,8 @@ export function useWeddingDraft(slug:string){
  const navigate=useNavigate();
  const store=useMemo(()=>{let s=stores.get(slug);if(!s){s=new WeddingDraftStore(slug,api);stores.set(slug,s);}return s;},[slug]);
  const snapshot=useSyncExternalStore(store.subscribe,store.getSnapshot);
- useEffect(()=>{if(!store.getSnapshot().data)void store.load();return ()=>{if(['dirty','saving'].includes(store.getSnapshot().status))void store.flush().catch(()=>{});};},[store]);
+ // Mở lại trang thì lấy bản mới nhất (lượt xem, sửa ở máy khác); đang có thay đổi chưa lưu thì giữ nguyên bản nháp.
+ useEffect(()=>{const s=store.getSnapshot();if(!s.data||s.status==='saved')void store.load();return ()=>{if(['dirty','saving'].includes(store.getSnapshot().status))void store.flush().catch(()=>{});};},[store]);
  useEffect(()=>{
   if(!unloadGuardInstalled){
    unloadGuardInstalled=true;

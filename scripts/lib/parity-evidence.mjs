@@ -13,7 +13,9 @@ export const rotationTestNames = [
   'nhung-hy_does_not_rotate_with_2_photos',
   'o-liu_hides_album_with_0_photos',
   'o-liu_does_not_rotate_with_1_photos',
-  ...[2, 3, 4, 5].map(n => `o_liu_rotates_with_${n}_photos`),
+  'o_liu_rotates_with_5_photos',
+  ...[2, 3, 4].map(n => `o_liu_shows_each_of_${n}_photos_once`),
+  ...[1, 2, 3].map(n => `nhung_hy_album_shows_each_of_${n}_photos_once`),
   ...['nhung-hy', 'o-liu'].map(id => `${id}_pauses_ticks_when_document_hidden_and_resumes_when_visible`),
 ];
 

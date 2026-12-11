@@ -425,8 +425,14 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
     // Lưới lịch theo cùng ngày với tiêu đề lịch (ev:eN.date của nguồn), mặc định ngày cưới chính.
     if (isCalendar(n)) return buildCalendar({ ...n, a: hasClass(n, 'lx-cal-grid') ? { ...a, 'data-ref-date': date } : a }, date);
     if (isWeek(n)) return buildWeek({ ...n, a }, date);
-    // Sở thích hai người không có trong dữ liệu thiệp: chỉ bản xem mẫu (có ảnh demo) mới hiện.
-    if (/^(groom|bride)\.likes$/.test(a['data-edit'] || '') && !('demoImages' in w)) return null;
+    // Sở thích: bản xem mẫu giữ nguyên nguồn; thiệp thật hiện đúng những gì đã điền, không điền thì bỏ cả khối.
+    const liker = a['data-edit']?.match(/^(groom|bride)\.likes$/)?.[1] as Side | undefined;
+    if (liker && !isDemo(w)) {
+      const likes = (w[liker].likes || '').split(/[,;\n]/).map((v) => v.trim()).filter(Boolean);
+      const [label, item] = n.c.filter(isEl);
+      if (!likes.length || !item) return null;
+      return { ...n, a, c: [label, ...likes.map((v): RefNode => ({ ...item, c: [raw(v)] }))] };
+    }
     // Nhãn trợ năng và chữ thay ảnh mang dữ liệu demo.
     for (const name of ['aria-label', 'alt']) if (a[name]) a[name] = bindDemoNames(a[name], env.names, env.given) ?? bindEventLabel(a[name], env.data, w, branch);
     const link = event ?? w.events[mainEventIndex(w, srcMain) - 1];
@@ -794,7 +800,7 @@ function PickLabel({ node, select, st, render, propsOf }: { node: RefNode; selec
 function RefForm({ node, st, render, propsOf }: { node: RefNode; st: RenderState; render: RenderFn; propsOf: (n: RefNode, k: string) => Record<string, unknown> | null }) {
   const { w, mode, guest } = useCard();
   const ref = useRef_();
-  const formNode=useMemo(()=>configureRsvpForm(node,w.rsvp),[node,w.rsvp.askPhone,w.rsvp.askCount]);
+  const formNode=useMemo(()=>configureRsvpForm(node,w.rsvp,!isDemo(w)),[node,w.rsvp.askPhone,w.rsvp.askCount]);
   const info = useMemo(() => analyzeForm(formNode), [formNode]);
   const isWish = (n: RefNode): boolean => (n.t === 'textarea' && /^(text|msg)$/.test(n.a.name || '')) || n.c.some((c) => isEl(c) && isWish(c));
   const kind: FormScope['kind'] = isWish(node) ? 'wishes' : 'rsvp';

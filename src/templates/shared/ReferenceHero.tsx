@@ -3,7 +3,7 @@ import { listAssets } from '../../assets/registry';
 import { FullscreenCtx, useCard } from '../../card/ctx';
 import { dotDate } from '../../lib/date';
 import {referenceStyle} from '../style';
-import { bindDemoEvent, bindDemoNames, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, replaceDemoDates, replaceDemoDeadline, sourceView, weddingView, type SourceData } from '../bind';
+import { bindDemoEvent, bindDemoNames, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, markOwnNames, ownNameNode, replaceDemoDates, replaceDemoDeadline, sourceView, weddingView, type SourceData } from '../bind';
 import generated from '../generated/heroes.json';
 import '../generated/heroes.css';
 import './reference.css';
@@ -20,6 +20,10 @@ export type RefTemplate = {
   sectionClasses: Record<string, string>; preview?: Record<string, string>; revealPairs?: [string, string][];
 };
 export const templates = generated as unknown as Record<string, RefTemplate>;
+for (const t of Object.values(templates)) {
+  const { gate, hero, heroOpen, gateOpen, layout } = t;
+  for (const root of [gate, hero, heroOpen, gateOpen, ...(layout || []).map((l) => l.node)]) if (root) markOwnNames(root);
+}
 export const hasReferenceHero = (id: string) => !!templates[id];
 export const referenceRootClass = (id: string) => templates[id]?.rootClass || '';
 /** Biến CSS inline của tpl-root nguồn (đã đổi URL sang file cục bộ khi sinh). */
@@ -314,7 +318,7 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
         }) as CSSProperties;
       } else if (name === 'hidden') props.hidden = true;
       else if (name === 'href') { if (/^(#|https:\/\/)/.test(value)) props.href = value; }
-      else if (name === 'checked' || name === 'selected' || name === 'value') continue; // form do móc quản lý
+      else if (name === 'checked' || name === 'selected' || name === 'value' || name === 'data-ref-own') continue; // form do móc quản lý; dấu nội bộ
       else if (name !== 'xmlns') props[reactAttr(name)] = value;
     }
     return props;
@@ -324,6 +328,7 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
       const value = typeof node === 'string' ? st.text?.(node, st) ?? replaceText(node, st) : node.c.join('');
       return st.split ? splitText(value, st.split, key) : value;
     }
+    if (w.brideFirst && 'data-ref-own' in node.a) node = ownNameNode(node, w, mode);
     if (st.hook) { const hooked = st.hook(node, key, st); if (hooked !== undefined) return hooked; }
     if (!tagAllow.has(node.t)) return null;
     const props = propsOf(node, key, st.photo);

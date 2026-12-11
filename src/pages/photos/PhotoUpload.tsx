@@ -24,6 +24,7 @@ export default function PhotoUpload() {
   const [name, setName] = useState(() => localStorage.getItem('pw-name') || '');
   const [items, setItems] = useState<Item[]>([]);
   const [recent, setRecent] = useState<GuestPhoto[]>([]);
+  const [skipped, setSkipped] = useState(0);
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -41,11 +42,13 @@ export default function PhotoUpload() {
   const send = async (files: FileList | null) => {
     if (!files?.length) return;
     localStorage.setItem('pw-name', name);
+    setSkipped(Math.max(0, files.length - 20));
     const list = Array.from(files).slice(0, 20).map((f) => ({ f, key: Math.random().toString(36).slice(2), preview: URL.createObjectURL(f) }));
     setItems((x) => [...list.map(({ key, preview }) => ({ key, preview, state: 'wait' as const })), ...x]);
     for (const { f, key } of list) {
       setItems((x) => x.map((i) => (i.key === key ? { ...i, state: 'up' } : i)));
       try {
+        if (f.type && !f.type.startsWith('image/')) throw new Error(`“${f.name}” không phải file ảnh`);
         const blob = await compressImage(f, 2000, 0.86);
         await api.sendPhoto(slug, blob, name);
         setItems((x) => x.map((i) => (i.key === key ? { ...i, state: 'ok' } : i)));
@@ -71,7 +74,7 @@ export default function PhotoUpload() {
         <h1>
           {a.name} <em>&</em> {b.name}
         </h1>
-        <span>{dotDate(w.mainDate)}</span>
+        {w.mainDate && <span>{dotDate(w.mainDate)}</span>}
       </header>
 
       {off ? (
@@ -89,9 +92,10 @@ export default function PhotoUpload() {
           <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => (send(e.target.files), (e.target.value = ''))} />
           {items.length > 0 && (
             <>
-              <div className="pw-status">
+              <div className="pw-status" role="status">
                 Đã gửi {done}/{items.length} ảnh {done === items.length && '— cảm ơn bạn! 💕'}
               </div>
+              {skipped > 0 && <div className="pw-err">Mỗi lần gửi tối đa 20 ảnh, còn {skipped} ảnh chưa gửi. Bạn chọn gửi tiếp nhé.</div>}
               <div className="pw-items">
                 {items.map((i) => (
                   <div key={i.key} className={`pw-item ${i.state}`} title={i.msg}>

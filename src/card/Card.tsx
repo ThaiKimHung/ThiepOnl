@@ -23,6 +23,7 @@ import { useFitNames } from '../templates/fitNames';
 import { applyHeroChanges, gateHeroChanges, gateLeaveMs } from '../templates/opener';
 import { playGateTimeline, trackGateFrames } from '../templates/gate/timelines';
 import { AutoScrollStatus, useAutoScroll } from '../templates/autoscroll';
+import { isDemo } from '../templates/shared/album';
 import './card.css';
 import '../themes/themes.css';
 
@@ -58,6 +59,9 @@ const SECTIONS: Record<SectionKey, () => JSX.Element | null> = {
   thanks: Thanks,
   gift: Gift,
 };
+
+/** Mẫu tham chiếu không có ô "sảnh / tầng" riêng: ghi kèm sau tên địa điểm để khách vẫn biết đi đâu. */
+const withHalls = (w: WeddingData): WeddingData => ({ ...w, events: w.events.map((e) => (e.hall?.trim() ? { ...e, venue: [e.venue, e.hall.trim()].filter(Boolean).join(' – ') } : e)) });
 
 export function themeStyle(t: ThemeDef, w?: WeddingData): CSSProperties {
   const v = t.vars;
@@ -149,8 +153,9 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
     const pair = (groomFirst ? [w.groom, w.bride] : [w.bride, w.groom]) as [typeof w.groom, typeof w.bride];
     const pairSide: [Side, Side] = groomFirst ? ['groom', 'bride'] : ['bride', 'groom'];
     const img = (src: string | undefined, seed: number, label?: string) => src || placeholder(seed, 800, 1000, label);
-    return { w, t, mode, guest, pair, pairSide, img, lunar: w.showLunar ? lunarText(w.mainDate) : '' };
-  }, [w, t, mode, guest]);
+    const shown = referenceId && !isDemo(w) ? withHalls(w) : w;
+    return { w: shown, t, mode, guest, pair, pairSide, img, lunar: w.showLunar ? lunarText(w.mainDate) : '' };
+  }, [w, t, mode, guest, referenceId]);
 
   // Hiện dần khi cuộn tới
   useEffect(() => {

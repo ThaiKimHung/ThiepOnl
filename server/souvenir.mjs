@@ -77,7 +77,9 @@ function zip(files) {
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const csv = (rows) => '﻿' + rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+// Ô bắt đầu bằng = + - @ (hoặc tab/xuống dòng) bị bảng tính chạy như công thức: thêm ' phía trước để giữ nguyên là chữ.
+const csvCell = (c) => { const s = String(c ?? ''); return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; };
+const csv = (rows) => '﻿' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n');
 const SIDE = { groom: 'Nhà trai', bride: 'Nhà gái', '': '' };
 const ATT = { yes: 'Sẽ đến', no: 'Không đến', maybe: 'Chưa chắc' };
 const vnDate = (iso) => (iso ? iso.split('-').reverse().join('.') : '');

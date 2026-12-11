@@ -17,10 +17,11 @@ export default function PhotoWall() {
   const [hero, setHero] = useState(0);
   const [qr, setQr] = useState('');
   const [idle, setIdle] = useState(false);
+  const [err, setErr] = useState('');
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    api.get(slug).then((d) => setW(normalize(d)));
+    api.get(slug).then((d) => setW(normalize(d))).catch((e) => setErr(e.status === 404 ? 'Không tìm thấy thiệp' : 'Không tải được thiệp, tải lại trang nhé'));
     QRCode.toDataURL(`${location.origin}/anh/${slug}`, { width: 360, margin: 1 }).then(setQr);
     const load = () => api.photos(slug).then(setPhotos).catch(() => {});
     load();
@@ -47,7 +48,7 @@ export default function PhotoWall() {
     return () => window.removeEventListener('mousemove', move);
   }, []);
 
-  if (!w) return <div className="page-loading">Đang tải…</div>;
+  if (!w) return <div className="page-loading">{err || 'Đang tải…'}</div>;
   const t = getTheme(w.template);
   const a = w.brideFirst ? w.bride : w.groom;
   const b = w.brideFirst ? w.groom : w.bride;
@@ -63,7 +64,7 @@ export default function PhotoWall() {
           <em>&</em>
           {b.name}
         </h1>
-        <span className="pwall-date">{dotDate(w.mainDate)}</span>
+        {w.mainDate && <span className="pwall-date">{dotDate(w.mainDate)}</span>}
         {qr && (
           <div className="pwall-qr">
             <img src={qr} alt="Mã QR gửi ảnh" />

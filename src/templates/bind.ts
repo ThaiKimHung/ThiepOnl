@@ -111,6 +111,48 @@ export function replaceDemoDeadline(text: string, iso: string): string {
   return text.replace(new RegExp(DEMO_DEADLINE, 'g'), (_, lead: string, a: string, b?: string) => `${lead}${day}${a}${month}${b ? `${b}${year}` : ''}`);
 }
 
+// ───────────── "Tên cô dâu trước" ─────────────
+/*
+ * Đổi thứ tự chỉ áp cho chỗ hai tên đi cùng nhau (tiêu đề, bìa). Tên nằm trong khối riêng của một người
+ * (nhãn Chú rể/Cô dâu, vai vế, cha mẹ) phải đúng người đó, nếu không sẽ hiện tên cô dâu cạnh cha mẹ chú rể.
+ */
+type Tree = { a: Record<string, string>; c: (Tree | string)[] };
+const SHORT = /^(groom|bride)\.shortName$/;
+const OWN_LABEL = /chú rể|cô dâu|nhà trai|nhà gái|trưởng|út /i;
+const treeText = (n: Tree | string): string => (typeof n === 'string' ? n : n.c.map(treeText).join(' '));
+const treeKeys = (n: Tree | string, out: string[] = []): string[] => {
+  if (typeof n === 'string') return out;
+  if (n.a['data-edit']) out.push(n.a['data-edit']);
+  n.c.forEach((c) => treeKeys(c, out));
+  return out;
+};
+/** Đánh dấu `data-ref-own` lên các phần tử tên thuộc khối riêng của một người. */
+export function markOwnNames(root: Tree, path: Tree[] = []) {
+  if (SHORT.test(root.a['data-edit'] || '')) {
+    for (let i = path.length - 1; i >= 0; i--) {
+      const keys = treeKeys(path[i]);
+      if (keys.includes('groom.shortName') && keys.includes('bride.shortName')) break;
+      if (keys.some((k) => /^(groom|bride)\.(?!shortName)/.test(k)) || OWN_LABEL.test(treeText(path[i]))) { root.a['data-ref-own'] = ''; break; }
+    }
+  }
+  for (const c of root.c) if (typeof c !== 'string') markOwnNames(c, [...path, root]);
+}
+/** Phần tử tên đã đánh dấu: điền đúng tên người đó (bỏ qua việc đổi thứ tự). */
+export function ownNameNode<T extends { t: string; a: Record<string, string>; c: (T | string)[] }>(node: T, w: WeddingData, mode: string): T {
+  const side = node.a['data-edit']?.match(SHORT)?.[1] as 'groom' | 'bride' | undefined;
+  if (!side) return node;
+  const name = w[side].name || '';
+  const fill = (n: T): T => ({ ...n, c: n.c.map((c) => {
+    if (typeof c !== 'string') return c.t === '#raw' ? ({ ...c, c: [mode === 'live' ? name : lastWord(name)] } as T) : fill(c);
+    if (!c.trim()) return c;
+    // Bản xem trước giữ cách viết của nguồn: "Hoàng" (một từ) là tên gọi.
+    return { t: '#raw', a: {}, c: [mode === 'live' || c.trim().includes(' ') ? name : lastWord(name)] } as unknown as T;
+  }) });
+  const a = { ...node.a };
+  delete a['data-ref-own'];
+  return fill({ ...node, a });
+}
+
 // ───────────── Chữ demo không gắn data-edit ─────────────
 const escapeRe = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const cityOf = (address: string) => address.split(',').pop()?.trim() || '';

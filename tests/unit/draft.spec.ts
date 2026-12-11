@@ -20,3 +20,11 @@ test('network_failure_during_conflict_reload_keeps_recoverable_draft',async()=>{
  const d=new WeddingDraftStore('draft',{get:async()=>{if(calls++)throw new Error('Mất mạng khi tải lại');return demoWedding();},patch:async()=>{throw Object.assign(new Error('Xung đột'),{status:409});}},100000);
  await d.load();d.edit({inviteText:'Giữ nguyên bản nháp'});await expect(d.flush()).rejects.toThrow();expect(d.getSnapshot().status).toBe('error');expect(d.getSnapshot().data?.inviteText).toBe('Giữ nguyên bản nháp');d.dispose();
 });
+test('reopening_a_page_refreshes_clean_data_but_never_rolls_back_a_newer_save',async()=>{
+ const {WeddingDraftStore}=await import('../../src/lib/revisions');let server=demoWedding();let offline=false;let hold:Promise<void>|null=null;
+ const d=new WeddingDraftStore('draft',{get:async()=>{const copy=structuredClone(server);if(offline)throw new Error('Mất mạng');if(hold)await hold;return copy;},patch:async(_s:string,r:any)=>{server={...server,...r.changes,revision:server.revision+1};return structuredClone(server);}},100000);
+ await d.load();server={...server,views:7};await d.load();expect(d.getSnapshot().data?.views).toBe(7);
+ offline=true;await d.load();expect(d.getSnapshot().status).toBe('saved');offline=false;
+ let release=()=>{};hold=new Promise<void>(r=>{release=r;});const slow=d.load();d.edit({inviteText:'Mới nhất'});await d.flush();release();await slow;
+ expect(d.getSnapshot().data?.inviteText).toBe('Mới nhất');expect(d.getSnapshot().status).toBe('saved');d.dispose();
+});

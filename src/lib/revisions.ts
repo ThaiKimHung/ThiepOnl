@@ -21,7 +21,14 @@ export class WeddingDraftStore {
  private data(){return this.baseline?normalize({...this.baseline,...this.changes}):null;}
  load=async()=>{
   if(this.loading)return this.loading;
-  this.loading=(async()=>{try{this.baseline=normalize(await this.remote.get(this.slug));this.emit({data:this.data(),status:Object.keys(this.changes).length?'dirty':'saved',error:null});}catch(e){this.emit({status:'error',error:e as Error});}finally{this.loading=null;}})();return this.loading;
+  // Đã có dữ liệu sạch (mở lại trang): tải lại ngầm, mất mạng thì vẫn dùng bản đang có.
+  const before=this.baseline,quiet=!!before&&this.snapshot.status==='saved';
+  this.loading=(async()=>{try{
+   const fresh=normalize(await this.remote.get(this.slug));
+   // Trong lúc chờ mà đã lưu xong bản mới hơn thì không lùi về bản vừa tải.
+   if(this.baseline!==before)return;
+   this.baseline=fresh;this.emit({data:this.data(),status:Object.keys(this.changes).length?'dirty':'saved',error:null});
+  }catch(e){if(!quiet)this.emit({status:'error',error:e as Error});}finally{this.loading=null;}})();return this.loading;
  };
  edit=(patch:WeddingPatch|((w:WeddingData)=>WeddingData))=>{
   const current=this.snapshot.data;if(!current)return;

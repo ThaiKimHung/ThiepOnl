@@ -9,6 +9,8 @@ export interface Person {
   address: string;
   photo: string;
   bio: string;
+  /** Sở thích, cách nhau bằng dấu phẩy (hiện ở mẫu Kẹo Ngọt). */
+  likes?: string;
 }
 
 export interface EventItem {

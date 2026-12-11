@@ -179,8 +179,8 @@ export function normalize(w: Partial<WeddingData>): WeddingData {
   } as WeddingData;
 }
 
-/** Bỏ dấu tiếng Việt → slug */
-export function slugify(s: string) {
+/** Slug đang gõ dở: giữ gạch ngang ở cuối để gõ tiếp được ("bao-" → "bao-anh"). */
+export function slugDraft(s: string) {
   return s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -188,9 +188,11 @@ export function slugify(s: string) {
     .replace(/Đ/g, 'D')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+    .replace(/^-+/, '')
     .slice(0, 60);
 }
+/** Bỏ dấu tiếng Việt → slug */
+export const slugify = (s: string) => slugDraft(s).replace(/-+$/, '');
 
 export const initials = (w: WeddingData) => {
   const a = (w.groom.name || 'A').trim().split(/\s+/).pop()![0];

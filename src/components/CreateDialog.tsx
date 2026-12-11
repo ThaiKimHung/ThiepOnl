@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
-import { demoWedding, slugify } from '../lib/defaults';
+import { demoWedding, slugDraft, slugify } from '../lib/defaults';
+import { forgetWeddingDraft } from '../lib/useWeddingDraft';
 import { getTheme, THEMES } from '../themes';
 import { getReferenceTemplate, REFERENCE_TEMPLATES, templateKey } from '../templates/registry';
 
@@ -32,15 +33,17 @@ export function CreateDialog({ open, template, onClose }: { open: boolean; templ
     e.preventDefault();
     setErr('');
     if (!groom.trim() || !bride.trim()) return setErr('Nhập tên chú rể và cô dâu nhé');
-    if (!slug) return setErr('Chọn đường link cho thiệp');
+    const link = slugify(slug);
+    if (!link) return setErr('Chọn đường link cho thiệp');
+    if (!date) return setErr('Chọn ngày cưới nhé, sau này vẫn sửa được');
     const w = demoWedding(tpl);
-    w.slug = slug;
-    w.groom = { ...w.groom, name: groom.trim(), fullName: '', father: '', mother: '', address: '', bio: '' };
-    w.bride = { ...w.bride, name: bride.trim(), fullName: '', father: '', mother: '', address: '', bio: '' };
-    if (tpl.startsWith('invio:')) {
-      w.gallery = []; w.story = []; w.schedule = [];
-      w.events = w.events.map(event => ({ ...event, venue: '', hall: '', address: '', mapQuery: '' }));
-    }
+    w.slug = link;
+    // Thiệp thật không mang thông tin của cặp đôi mẫu (vai vế, chuyện tình, địa điểm…).
+    w.groom = { ...w.groom, name: groom.trim(), fullName: '', role: '', father: '', mother: '', address: '', bio: '' };
+    w.bride = { ...w.bride, name: bride.trim(), fullName: '', role: '', father: '', mother: '', address: '', bio: '' };
+    w.story = []; w.schedule = [];
+    w.events = w.events.map(event => ({ ...event, venue: '', hall: '', address: '', mapQuery: '' }));
+    if (tpl.startsWith('invio:')) w.gallery = [];
     if (date) {
       w.mainDate = date;
       w.events = w.events.map((x) => ({ ...x, date }));
@@ -51,7 +54,8 @@ export function CreateDialog({ open, template, onClose }: { open: boolean; templ
     setBusy(true);
     try {
       await api.create(w);
-      nav(`/soan/${slug}`);
+      forgetWeddingDraft(link);
+      nav(`/soan/${link}`);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -97,13 +101,13 @@ export function CreateDialog({ open, template, onClose }: { open: boolean; templ
               value={slug}
               onChange={(e) => {
                 setTouched(true);
-                setSlug(slugify(e.target.value));
+                setSlug(slugDraft(e.target.value));
               }}
               placeholder="hoang-lan"
             />
           </div>
         </label>
-        {err && <div className="err">{err}</div>}
+        {err && <div className="err" role="alert">{err}</div>}
         <div className="dialog-actions">
           <button type="button" className="ui-btn" onClick={onClose}>
             Huỷ

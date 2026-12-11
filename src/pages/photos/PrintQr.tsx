@@ -15,14 +15,15 @@ export default function PrintQr() {
   const kind = new URLSearchParams(location.search).get('loai') === 'thiep' ? 'thiep' : 'anh';
   const [w, setW] = useState<WeddingData | null>(null);
   const [qr, setQr] = useState('');
+  const [err, setErr] = useState('');
   const url = kind === 'anh' ? `${location.origin}/anh/${slug}` : `${location.origin}/t/${slug}`;
 
   useEffect(() => {
-    api.get(slug).then((d) => setW(normalize(d)));
+    api.get(slug).then((d) => setW(normalize(d))).catch((e) => setErr(e.status === 404 ? 'Không tìm thấy thiệp' : 'Không tải được thiệp, tải lại trang nhé'));
     QRCode.toDataURL(url, { width: 600, margin: 1, errorCorrectionLevel: 'M' }).then(setQr);
   }, [slug, url]);
 
-  if (!w) return <div className="page-loading">Đang tải…</div>;
+  if (!w) return <div className="page-loading">{err || 'Đang tải…'}</div>;
   const t = getTheme(w.template);
   const a = w.brideFirst ? w.bride : w.groom;
   const b = w.brideFirst ? w.groom : w.bride;
@@ -47,7 +48,7 @@ export default function PrintQr() {
             <h2>
               {a.name} <em>&</em> {b.name}
             </h2>
-            <span className="pq-date">{dotDate(w.mainDate)}</span>
+            {w.mainDate && <span className="pq-date">{dotDate(w.mainDate)}</span>}
             {qr && <img src={qr} alt="" />}
             <p>{kind === 'anh' ? 'Quét mã bằng camera điện thoại để gửi ảnh bạn chụp trong tiệc cho cô dâu chú rể nhé!' : 'Quét mã để xem thiệp, bản đồ và xác nhận tham dự.'}</p>
           </div>

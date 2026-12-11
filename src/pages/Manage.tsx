@@ -3,24 +3,14 @@ import { Link, useParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { AdminGate, Header, Toast, useToast } from '../components/Layout';
 import { api } from '../lib/api';
+import { copyText } from '../lib/clipboard';
+import { downloadCsv, fromCsvCell, phoneCell } from '../lib/csv';
 import { useWeddingDraft } from '../lib/useWeddingDraft';
 import type { Guest, GuestPhoto, Rsvp, Side, WeddingData, Wish } from '../lib/types';
 
 type Tab = 'tong' | 'rsvp' | 'wish' | 'guest' | 'photo' | 'send';
 const SIDE: Record<string, string> = { groom: 'Nhà trai', bride: 'Nhà gái', '': '—' };
 const ATT: Record<string, string> = { yes: 'Sẽ đến', no: 'Không đến', maybe: 'Chưa chắc' };
-
-// Xuất CSV UTF-8 có BOM (bảng tính đọc đúng tiếng Việt), mọi ô đặt trong ngoặc kép
-function downloadCsv(name: string, rows: (string | number | null | undefined)[][]) {
-  const csv = '﻿' + rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n') + '\r\n';
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = name.endsWith('.csv') ? name : `${name}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
 
 // ---------- Đọc bảng khách (CSV / dán từ bảng tính) ----------
 // Khách có thêm số điện thoại (server lưu trường `phone`)
@@ -71,7 +61,7 @@ function parseTable(input: string, delim?: string): string[][] {
     atStart = false;
   }
   if (cell || row.length) { row.push(cell); rows.push(row); }
-  return rows.map((r) => r.map((c) => c.trim())).filter((r) => r.some(Boolean));
+  return rows.map((r) => r.map((c) => fromCsvCell(c.trim()))).filter((r) => r.some(Boolean));
 }
 
 const sideOf = (s: string): Side => {
@@ -106,7 +96,7 @@ function toDrafts(rows: string[][]): GuestDraft[] {
       const side = get(r, 'side');
       if (side !== undefined) d.side = sideOf(side);
       const phone = get(r, 'phone');
-      if (phone !== undefined) d.phone = phone.replace(/^="(.*)"$/, '$1'); // chấp nhận dạng ="0901…" của bảng tính
+      if (phone !== undefined) d.phone = fromCsvCell(phone); // chấp nhận dạng ="0901…" của bảng tính
       const note = get(r, 'note');
       if (note !== undefined) d.note = note;
       let code = get(r, 'code') || '';
@@ -168,12 +158,20 @@ function ManageIn() {
   const [toast, setToast] = useToast();
 
   const load = () => {
-    api.rsvps(slug).then(setRsvps);
-    api.wishes(slug, true).then(setWishes);
-    api.guests(slug).then(setGuests);
-    api.photos(slug, true).then(setPhotos);
+    const failed = (e: Error) => setToast(`Không tải được dữ liệu: ${e.message}`);
+    api.rsvps(slug).then(setRsvps).catch(failed);
+    api.wishes(slug, true).then(setWishes).catch(failed);
+    api.guests(slug).then(setGuests).catch(failed);
+    api.photos(slug, true).then(setPhotos).catch(failed);
   };
   useEffect(load, [slug]);
+  // Nút ↻: tải cả thông tin thiệp (lượt mở) lẫn các danh sách.
+  const refresh = () => {
+    load();
+    if (status === 'saved') void reload();
+  };
+  /** Thao tác với server: lỗi (mất mạng, hết quyền) thì báo, không im lặng. */
+  const attempt = (job: () => Promise<unknown>) => void job().catch((e: Error) => setToast(`Chưa làm được: ${e.message}`));
 
   const stats = useMemo(() => {
     const yes = rsvps.filter((r) => r.attending === 'yes');
@@ -232,7 +230,7 @@ function ManageIn() {
               {l}
             </button>
           ))}
-          <button onClick={load} title="Tải lại">
+          <button onClick={refresh} title="Tải lại" aria-label="Tải lại">
             ↻
           </button>
         </nav>
@@ -261,7 +259,7 @@ function ManageIn() {
                     a.href = URL.createObjectURL(blob);
                     a.download = `luu-niem-${w.slug}.zip`;
                     a.click();
-                    URL.revokeObjectURL(a.href);
+                    setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
                   } catch (e) {
                     setToast((e as Error).message);
                   }
@@ -282,7 +280,7 @@ function ManageIn() {
                 onClick={() =>
                   downloadCsv(`xac-nhan-${w.slug}.csv`, [
                     ['Tên', 'Bên', 'Tham dự', 'Số người', 'Điện thoại', 'Lời nhắn', 'Thời gian'],
-                    ...rsvps.map((r) => [r.name, SIDE[r.side], ATT[r.attending], r.attending === 'yes' ? r.count : 0, r.phone, r.message, fmt(r.createdAt)]),
+                    ...rsvps.map((r) => [r.name, SIDE[r.side], ATT[r.attending], r.attending === 'yes' ? r.count : 0, phoneCell(r.phone), r.message, fmt(r.createdAt)]),
                   ])
                 }
               >
@@ -327,10 +325,13 @@ function ManageIn() {
                         <button
                           className="icon-btn"
                           title="Xoá"
-                          onClick={async () => {
+                          aria-label={`Xoá phản hồi của ${r.name}`}
+                          onClick={() => {
                             if (!confirm(`Xoá phản hồi của ${r.name}?`)) return;
-                            await api.deleteRsvp(r.id);
-                            setRsvps((l) => l.filter((x) => x.id !== r.id));
+                            attempt(async () => {
+                              await api.deleteRsvp(r.id);
+                              setRsvps((l) => l.filter((x) => x.id !== r.id));
+                            });
                           }}
                         >
                           ✕
@@ -358,10 +359,10 @@ function ManageIn() {
             <div className="wish-admin">
               {wishes.length === 0 && <p className="muted">Chưa có lời chúc nào.</p>}
               {wishes.map((x) => {
-                const patch = async (p: Partial<Wish>) => {
+                const patch = (p: Partial<Wish>) => attempt(async () => {
                   const n = await api.patchWish(x.id, p);
                   setWishes((l) => l.map((y) => (y.id === x.id ? n : y)));
-                };
+                });
                 return (
                   <div className={`wa ${x.hidden ? 'hidden' : ''} ${x.approved === false ? 'pending' : ''}`} key={x.id}>
                     <p>{x.message}</p>
@@ -386,10 +387,12 @@ function ManageIn() {
                         </button>
                         <button
                           className="ui-btn sm ghost"
-                          onClick={async () => {
+                          onClick={() => {
                             if (!confirm('Xoá lời chúc này?')) return;
-                            await api.deleteWish(x.id);
-                            setWishes((l) => l.filter((y) => y.id !== x.id));
+                            attempt(async () => {
+                              await api.deleteWish(x.id);
+                              setWishes((l) => l.filter((y) => y.id !== x.id));
+                            });
                           }}
                         >
                           Xoá
@@ -475,10 +478,11 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
   const exportCsv = () =>
     downloadCsv(`khach-moi-${w.slug}.csv`, [
       ['Tên', 'Bên', 'Điện thoại', 'Ghi chú', 'Mã khách', 'Link riêng', 'Số lần mở', 'Lần đầu mở', 'Lần mở gần nhất'],
-      ...rows.map((g) => [g.name, g.side ? SIDE[g.side] : '', g.phone || '', g.note || '', g.code, link(g), g.openCount || 0, fmt(g.openedAt), fmt(g.lastOpenedAt)]),
+      ...rows.map((g) => [g.name, g.side ? SIDE[g.side] : '', phoneCell(g.phone || ''), g.note || '', g.code, link(g), g.openCount || 0, fmt(g.openedAt), fmt(g.lastOpenedAt)]),
     ]);
 
-  const save = async (list: GuestRow[]) => setGuests(await api.saveGuests(w.slug, list));
+  const save = (list: GuestRow[]) => api.saveGuests(w.slug, list).then(setGuests).catch((e: Error) => toast(`Chưa lưu được: ${e.message}`));
+  const copyLink = (g: Guest) => copyText(link(g)).then((ok) => toast(ok ? `Đã sao chép link của ${g.name}` : 'Không sao chép được, bấm “Xem” rồi chép link trên thanh địa chỉ'));
   const shown = rows.filter((g) => !filter || fold(`${g.name} ${g.phone || ''}`).includes(fold(filter)));
 
   return (
@@ -489,7 +493,7 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
           Mỗi dòng một tên. Có thể dán thẳng bảng chép từ bảng tính (Excel, Google Sheets): cột 1 tên, cột 2 “nhà trai”/“nhà gái”, cột 3 số điện thoại, cột 4 ghi chú (các cột sau
           không bắt buộc; nếu có dòng tiêu đề như “Tên, Bên, Điện thoại, Ghi chú” thì đọc theo tiêu đề). Mỗi khách sẽ có link riêng hiện đúng tên trên thiệp.
         </p>
-        <textarea rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={'Anh Nam & chị Hoa\nGia đình chú Tư\nBạn Minh Anh'} />
+        <textarea aria-label="Danh sách khách cần thêm" rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder={'Anh Nam & chị Hoa\nGia đình chú Tư\nBạn Minh Anh'} />
         <div className="row between">
           <div className="seg-ui small">
             {(['', 'groom', 'bride'] as Side[]).map((s) => (
@@ -505,7 +509,7 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
       </div>
 
       <div className="row between">
-        <input className="search" placeholder="Tìm khách…" value={filter} onChange={(e) => setFilter(e.target.value)} />
+        <input className="search" aria-label="Tìm khách" placeholder="Tìm khách…" value={filter} onChange={(e) => setFilter(e.target.value)} />
         <div className="row">
           <label className="ui-btn sm" title="File CSV (UTF-8) có dòng tiêu đề: Tên, Bên, Điện thoại, Ghi chú, Mã khách. Trùng mã khách thì cập nhật, không thêm trùng.">
             ⬆ Nhập CSV
@@ -549,22 +553,35 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
             {shown.map((g) => (
               <tr key={g.id}>
                 <td>
-                  <input key={g.name} className="inline" aria-label="Tên khách" defaultValue={g.name} onBlur={(e) => e.target.value.trim() && e.target.value !== g.name && save(rows.map((x) => (x.id === g.id ? { ...x, name: e.target.value } : x)))} />
+                  <input
+                    key={g.name}
+                    className="inline"
+                    aria-label="Tên khách"
+                    defaultValue={g.name}
+                    maxLength={120}
+                    onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+                    onBlur={(e) => {
+                      const name = e.target.value.trim();
+                      // Tên trống không lưu được: trả lại tên cũ để màn hình không khác dữ liệu.
+                      if (!name) e.target.value = g.name;
+                      else if (name !== g.name) save(rows.map((x) => (x.id === g.id ? { ...x, name } : x)));
+                    }}
+                  />
                 </td>
                 <td>
-                  <select value={g.side} onChange={(e) => save(rows.map((x) => (x.id === g.id ? { ...x, side: e.target.value as Side } : x)))}>
+                  <select aria-label={`Bên của ${g.name}`} value={g.side} onChange={(e) => save(rows.map((x) => (x.id === g.id ? { ...x, side: e.target.value as Side } : x)))}>
                     <option value="">—</option>
                     <option value="groom">Nhà trai</option>
                     <option value="bride">Nhà gái</option>
                   </select>
                 </td>
                 <td>
-                  <input key={g.phone || ''} className="inline" aria-label="Điện thoại" inputMode="tel" placeholder="—" defaultValue={g.phone || ''} onBlur={(e) => e.target.value !== (g.phone || '') && save(rows.map((x) => (x.id === g.id ? { ...x, phone: e.target.value.trim() } : x)))} />
+                  <input key={g.phone || ''} className="inline" aria-label="Điện thoại" maxLength={30} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} inputMode="tel" placeholder="—" defaultValue={g.phone || ''} onBlur={(e) => e.target.value !== (g.phone || '') && save(rows.map((x) => (x.id === g.id ? { ...x, phone: e.target.value.trim() } : x)))} />
                 </td>
                 <td>{g.openCount ? <span className="badge yes">✓ {g.openCount} lần</span> : <span className="muted small">Chưa mở</span>}</td>
                 <td>
                   <div className="row">
-                    <button className="ui-btn sm" onClick={() => navigator.clipboard.writeText(link(g)).then(() => toast(`Đã sao chép link của ${g.name}`))}>
+                    <button className="ui-btn sm" onClick={() => copyLink(g)}>
                       Sao chép link
                     </button>
                     <a className="ui-btn sm ghost" href={link(g)} target="_blank" rel="noreferrer">
@@ -573,7 +590,7 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
                   </div>
                 </td>
                 <td>
-                  <button className="icon-btn" onClick={() => confirm(`Xoá ${g.name}?`) && save(rows.filter((x) => x.id !== g.id))}>
+                  <button className="icon-btn" title="Xoá" aria-label={`Xoá ${g.name}`} onClick={() => confirm(`Xoá ${g.name}?`) && save(rows.filter((x) => x.id !== g.id))}>
                     ✕
                   </button>
                 </td>
@@ -604,7 +621,7 @@ function Send({ base, slug, toast }: { base: string; slug: string; toast: (m: st
           <p className="muted small">{d}</p>
           <div className="copy-row">
             <input readOnly value={u} onFocus={(e) => e.target.select()} />
-            <button className="ui-btn sm primary" onClick={() => navigator.clipboard.writeText(u).then(() => toast('Đã sao chép'))}>
+            <button className="ui-btn sm primary" onClick={() => copyText(u).then((ok) => toast(ok ? 'Đã sao chép' : 'Không sao chép được, hãy chọn link rồi chép tay'))}>
               Sao chép
             </button>
             <a className="ui-btn sm" href={`https://zalo.me/share?url=${encodeURIComponent(u)}`} target="_blank" rel="noreferrer">
@@ -652,10 +669,8 @@ function Photos({ w, edit, status, reload, flush, photos, setPhotos, toast }: {
 }) {
   const cfg = { enabled: true, moderate: false, limit: 500, ...w.photoWall };
   const setCfg = (patch: Partial<typeof cfg>) => edit(current => ({ ...current, photoWall: { enabled: true, moderate: false, limit: 500, ...current.photoWall, ...patch } }));
-  const patch = async (p: GuestPhoto, body: Partial<GuestPhoto>) => {
-    const n = await api.patchPhoto(p.id, body);
-    setPhotos((l) => l.map((x) => (x.id === p.id ? n : x)));
-  };
+  const failed = (e: Error) => toast(`Chưa làm được: ${e.message}`);
+  const patch = (p: GuestPhoto, body: Partial<GuestPhoto>) => api.patchPhoto(p.id, body).then((n) => setPhotos((l) => l.map((x) => (x.id === p.id ? n : x)))).catch(failed);
   const pending = photos.filter((p) => !p.approved).length;
   return (
     <section className="photos-admin">
@@ -715,10 +730,10 @@ function Photos({ w, edit, status, reload, flush, photos, setPhotos, toast }: {
                 <button
                   className="icon-btn"
                   title="Xoá"
-                  onClick={async () => {
+                  aria-label="Xoá ảnh"
+                  onClick={() => {
                     if (!confirm('Xoá ảnh này?')) return;
-                    await api.deletePhoto(p.id);
-                    setPhotos((l) => l.filter((x) => x.id !== p.id));
+                    api.deletePhoto(p.id).then(() => setPhotos((l) => l.filter((x) => x.id !== p.id))).catch(failed);
                   }}
                 >
                   ✕

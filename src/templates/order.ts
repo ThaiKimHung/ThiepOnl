@@ -7,11 +7,14 @@ function primaryRole(node?:LayoutNode):string|undefined {
  if(node.a['data-ref-role'])return node.a['data-ref-role'];
  for(const child of node.c||[])if(typeof child!=='string'){const role=primaryRole(child);if(role)return role;}
 }
-/** Keep each template's native default; apply an explicit user order to its sections. */
+/**
+ * Keep each template's native default; apply an explicit user order to its sections.
+ * Phần không ứng với mục nào (lời mở đầu, phần trang trí…) đứng nguyên chỗ, không bị đẩy xuống cuối thiệp.
+ */
 export function orderReferenceLayout<T extends LayoutItem>(layout:T[],order?:readonly SectionKey[]):T[]{
  if(!order||order.length===DEFAULT_ORDER.length&&order.every((key,i)=>key===DEFAULT_ORDER[i]))return layout;
  const rank=new Map<string,number>(order.map((key,i)=>[key,i]));
- const sections=layout.filter(item=>item.k==='section');
- const sorted=[...sections].sort((a,b)=>(rank.get(primaryRole(a.node)||'')??order.length)-(rank.get(primaryRole(b.node)||'')??order.length));
- let next=0;return layout.map(item=>item.k==='section'?sorted[next++]:item);
+ const ranked=(item:T)=>item.k==='section'&&rank.has(primaryRole(item.node)||'');
+ const sorted=layout.filter(ranked).sort((a,b)=>rank.get(primaryRole(a.node)!)!-rank.get(primaryRole(b.node)!)!);
+ let next=0;return layout.map(item=>ranked(item)?sorted[next++]:item);
 }

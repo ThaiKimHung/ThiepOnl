@@ -71,6 +71,8 @@ test('hong-phan vinyl in the preview with its opening gate: click → pause → 
   const gate = page.locator('[data-reference-gate]');
   await gate.locator('button, [role=button]').first().click({ force: true });
   await expect(gate).toHaveCount(0, { timeout: 12000 });
+  // Mở xong trang tự cuộn nên nút đĩa trôi đi; dừng tự cuộn như khách chạm màn hình (chờ qua lúc tự cuộn được hẹn).
+  await page.keyboard.press('Shift');
   await vinyl(page).scrollIntoViewIfNeeded();
   await expectState(page, true); // bấm màn mở là lần chạm bật nhạc
   await vinyl(page).click();

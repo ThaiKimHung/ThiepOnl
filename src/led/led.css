@@ -162,9 +162,10 @@
 
 /* ===== Trang soạn ===== */
 .led-ed { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; gap: 22px; align-items: start; padding: 18px 0 40px; }
-.led-ed-form { display: grid; gap: 14px; }
+.led-ed-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.led-ed-form > *, .led-ed-form fieldset { min-width: 0; }
 .led-ed-form .box { gap: 12px; }
-.led-scenes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.led-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .led-scene {
   position: relative;
   padding: 0;
@@ -194,8 +195,11 @@
 .led-preview-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
 .led-save-state { font-size: 13px; color: var(--mute); }
 @media (max-width: 900px) {
-  .led-ed { grid-template-columns: 1fr; }
+  .led-ed { grid-template-columns: minmax(0, 1fr); }
+  .led-ed > * { min-width: 0; }
+  .led-ed h2 { overflow-wrap: anywhere; }
   .led-preview { position: static; order: -1; }
-  .led-preview-box { max-height: 70vh; }
+  .led-preview { grid-template-columns: minmax(0, 1fr); }
+  .led-preview-box { max-height: 70vh; min-height: 0; max-width: 100%; }
 }
 .led-scene-thumb video { width:100%; height:100%; object-fit:cover; }

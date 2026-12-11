@@ -14,6 +14,9 @@ async function req<T>(method: string, url: string, body?: unknown, raw?: { type:
     method,
     headers,
     body: raw ? (body as BodyInit) : body !== undefined ? JSON.stringify(body) : undefined,
+  }).catch(() => {
+    // Lỗi của trình duyệt là tiếng Anh ("Failed to fetch"): đổi thành câu người dùng hiểu.
+    throw new Error('Không kết nối được máy chủ, kiểm tra mạng rồi thử lại');
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.error || `Lỗi ${res.status}`), { status: res.status, revision: data.revision, current: data.current });

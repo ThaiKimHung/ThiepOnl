@@ -228,17 +228,48 @@ for (const [id, photos] of [['nhung-hy', 2], ['o-liu', 1]] as const) {
   });
 }
 
-// Nguồn vẫn nháy với 2–5 ảnh; bước +5 có thể trở lại cùng ảnh khi pool có 5 ảnh.
-for (const [photos, start, next] of [[2, 1, 0], [3, 1, 0], [4, 1, 2], [5, 1, 1]] as const) {
-  test(`o_liu_rotates_with_${photos}_photos`, async ({ page, request }) => {
+// Đủ 5 ảnh cho 5 ô thì vẫn nháy như nguồn; bước +5 trở lại cùng ảnh khi pool có 5 ảnh.
+test('o_liu_rotates_with_5_photos', async ({ page, request }) => {
+  const data = await create(request, 'o-liu', 5);
+  const card = await open(page, 'o-liu', data.url);
+  const box = card.locator('.style_album__Cc7K6');
+  const tiles = card.locator(SLOTS['o-liu']);
+  await expect(tiles).toHaveCount(5);
+  expect((await srcs(tiles))[0]).toBe(data.album[1]);
+  await show(page, box);
+  await flashAt(timeline(page), tiles, 1400, 0, data.album[1]);
+});
+
+// Thiệp thật ít ảnh hơn số ô (khác nguồn, cố ý): bớt ô, mỗi ảnh hiện đúng một lần, lưới vẫn kín hàng và đứng yên.
+for (const photos of [2, 3, 4]) {
+  test(`o_liu_shows_each_of_${photos}_photos_once`, async ({ page, request }) => {
     const data = await create(request, 'o-liu', photos);
     const card = await open(page, 'o-liu', data.url);
-    const box = card.locator('.style_album__Cc7K6');
     const tiles = card.locator(SLOTS['o-liu']);
-    await expect(tiles).toHaveCount(5);
-    expect((await srcs(tiles))[0]).toBe(data.album[start]);
-    await show(page, box);
-    await flashAt(timeline(page), tiles, 1400, 0, data.album[next]);
+    await expect(tiles).toHaveCount(photos);
+    expect(await srcs(tiles)).toEqual(data.album);
+    await expect(card.locator('.style_album3__AGsDN')).toHaveCount(photos > 2 ? 1 : 0);
+    if (photos > 2) {
+      const [box, ...row] = await Promise.all([card.locator('.style_album3__AGsDN').boundingBox(), ...(await card.locator('.style_album3__AGsDN figure').all()).map((f) => f.boundingBox())]);
+      // Hàng dưới chia đều và kín bề ngang (trừ lề 6px hai bên).
+      expect(Math.round(row.reduce((sum, r) => sum + r!.width, 0) + 6 * (row.length - 1))).toBeGreaterThanOrEqual(Math.round(box!.width) - 13);
+    }
+    await expectStill(page, 'o-liu', data.url);
+  });
+}
+
+for (const photos of [1, 2, 3]) {
+  test(`nhung_hy_album_shows_each_of_${photos}_photos_once`, async ({ page, request }) => {
+    const data = await create(request, 'nhung-hy', photos);
+    const card = await open(page, 'nhung-hy', data.url);
+    const box = card.locator('.style_album__Guguj');
+    const tiles = box.locator('figure');
+    await expect(tiles).toHaveCount(photos);
+    expect(await srcs(tiles)).toEqual(data.album);
+    // Lưới không chừa ô trống: các ô phủ hết bề ngang khối album.
+    const [outer, ...inner] = await Promise.all([box.boundingBox(), ...(await tiles.all()).map((f) => f.boundingBox())]);
+    expect(Math.round(Math.max(...inner.map((r) => r!.x + r!.width)) - Math.min(...inner.map((r) => r!.x)))).toBe(Math.round(outer!.width));
+    expect(new Set(inner.map((r) => Math.round(r!.y + r!.height))).size).toBeLessThanOrEqual(photos === 3 ? 2 : 1);
   });
 }
 
