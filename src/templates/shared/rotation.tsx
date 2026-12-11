@@ -1,7 +1,10 @@
-import { createElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createElement, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { CardMode } from '../../card/ctx';
 import type { WeddingData } from '../../lib/types';
 import { templates, type RefNode, type RenderState } from './ReferenceHero';
+import { isDemo, userPhotos } from './album';
+import { draw, opens, type Extras } from './ReferenceAlbum';
+import { useLightbox } from './ReferenceLightbox';
 
 /*
  * Widget xoay ảnh của hai mẫu nguồn, chép hành vi theo chunk (chỉ đọc, không chạy):
@@ -36,8 +39,7 @@ const sourcePhotos = (id: string) => (templates[id] as unknown as { data: { phot
 
 /** Album trong vòng xoay: bản xem mẫu là đúng album demo nguồn, thiệp thật là các ảnh người dùng đã chọn. */
 function albumPool(source: SourcePhotos, w: WeddingData): Photo[] {
-  const demo = !!(w as WeddingData & { demoImages?: unknown }).demoImages;
-  const indices = demo ? source.album.map((_, i) => i) : w.gallery.flatMap((src, i) => (src ? [i] : []));
+  const indices = (isDemo(w) ? source.album : userPhotos(w)).map((_, i) => i);
   return indices.map((i) => ({ file: source.album[i % source.album.length], slot: `album.${i}` }));
 }
 
@@ -47,6 +49,12 @@ function withPhoto(n: RefNode, photo: Photo): RefNode {
   if (n.t === 'img') { a.src = photo.file; if (photo.alt !== undefined) a.alt = photo.alt; }
   return { ...n, a, c: n.c.map((c) => (isEl(c) ? withPhoto(c, photo) : c)) };
 }
+
+/** Ô album (nguồn gắn onClick lên figure): bấm mở trình chiếu ở đúng ảnh đang hiện. */
+const tileProps = (open: (i: number, el: HTMLElement | null) => void, index: number) => ({
+  ...opens(open, index), 'data-ref-photo': index, role: 'button', tabIndex: 0, 'aria-label': `Trình chiếu từ ảnh ${index + 1}`,
+  onKeyDown: (e: KeyboardEvent<HTMLElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open(index, e.currentTarget); } },
+});
 
 /** Các con của một ô: khối ảnh .lx-ph mang ảnh hiện tại, lớp phủ nháy bật/tắt lớp flashOn như nguồn. */
 function tileChildren(tile: RefNode, photo: Photo, flash: typeof HY_FLASH, on: boolean): (RefNode | string)[] {
@@ -117,19 +125,27 @@ function PhotoFan({ node, st, render, propsOf, nodeKey, still, pool }: Base & { 
   return createElement(node.t, { ...propsOf(node, nodeKey), ref }, ...children);
 }
 
-function PhotoAlbum({ node, st, render, propsOf, nodeKey, still, pool }: Base & { pool: Photo[] }) {
+function PhotoAlbum({ node, st, render, propsOf, nodeKey, still, pool, photos }: Base & { pool: Photo[]; photos: string[] }) {
   const { ref, idx, flash } = useSlotRotation(pool.length, ALBUM.init, ALBUM.ms, still);
+  const { open, lightbox } = useLightbox(photos);
+  const extras: Extras = new Map();
   let slot = 0;
-  const children = node.c.map((c, i) => {
-    if (!isEl(c) || c.t !== 'figure') return render(c, `${nodeKey}-${i}`, st);
+  const children = node.c.map((c) => {
+    if (!isEl(c) || c.t !== 'figure') return c;
     const n = slot++;
-    return render({ ...c, c: tileChildren(c, pool[idx[n] % pool.length], HY_FLASH, flash === n) }, `${nodeKey}-${i}`, st);
+    const index = idx[n] % pool.length;
+    const tile = { ...c, c: tileChildren(c, pool[index], HY_FLASH, flash === n) };
+    extras.set(tile, tileProps(open, index));
+    return tile;
   });
-  return createElement(node.t, { ...propsOf(node, nodeKey), ref }, ...children);
+  const tree = { ...node, c: children };
+  extras.set(tree, { ref, 'data-ref-album': '' });
+  return <>{draw({ render, propsOf, st, nodeKey }, tree, extras)}{lightbox}</>;
 }
 
 /** Component Z của nguồn: ô tự hẹn giờ từ lúc dựng, mỗi 5,2s nhảy 5 ảnh trong album. */
-function PhotoTile({ node, st, render, propsOf, nodeKey, still, pool, start }: Base & { pool: Photo[]; start: number }) {
+function PhotoTile({ node, st, render, propsOf, nodeKey, still, pool, start, photos }: Base & { pool: Photo[]; start: number; photos: string[] }) {
+  const { open, lightbox } = useLightbox(photos);
   const ref = useRef<HTMLElement>(null);
   const size = pool.length;
   const [index, setIndex] = useState(() => start % size);
@@ -150,20 +166,25 @@ function PhotoTile({ node, st, render, propsOf, nodeKey, still, pool, start }: B
     view.later(() => { tick(); interval = window.setInterval(tick, OLIU_PERIOD); }, delay);
     return () => { clearInterval(interval); view.stop(); setFlash(false); };
   }, [size, delay, still]);
-  const children = tileChildren(node, pool[index % size], OLIU_FLASH, flash).map((c, i) => render(c, `${nodeKey}-${i}`, st));
-  return createElement(node.t, { ...propsOf(node, nodeKey), ref }, ...children);
+  const tile = { ...node, c: tileChildren(node, pool[index % size], OLIU_FLASH, flash) };
+  const extras: Extras = new Map([[tile, { ref, ...tileProps(open, index % size) }]]);
+  return <>{draw({ render, propsOf, st, nodeKey }, tile, extras)}{lightbox}</>;
 }
 
 /** Móc phần nội dung: thay đúng các khối xoay ảnh của nguồn; trả undefined để dựng mặc định (kể cả khi không có ảnh album). */
-export function rotationHook(node: RefNode, key: string, st: RenderState, ctx: { w: WeddingData; mode: CardMode; render: Render; propsOf: PropsOf }): ReactNode | undefined {
-  const { w, mode, render, propsOf } = ctx;
+export function rotationHook(node: RefNode, key: string, st: RenderState, ctx: { w: WeddingData; mode: CardMode; render: Render; propsOf: PropsOf; photos: () => string[] }): ReactNode | undefined {
+  const { w, mode, render, propsOf, photos } = ctx;
+  // o-liu: đánh dấu hai khối ô album; từng ô do PhotoTile dựng.
+  if (hasClass(node, 'style_album__Cc7K6') || hasClass(node, 'style_album3__AGsDN')) {
+    return createElement(node.t, { ...propsOf(node, key), 'data-ref-album': '' }, ...node.c.map((c, i) => render(c, `${key}-${i}`, st)));
+  }
   const base = { node, st, render, propsOf, nodeKey: key, still: mode === 'thumb' };
   if (hasClass(node, FAN.box) || hasClass(node, ALBUM.box)) {
     const source = sourcePhotos('nhung-hy');
     const album = albumPool(source, w);
     if (!album.length) return undefined;
     // Đổi số ảnh thì dựng lại để trạng thái xoay bắt đầu đúng như nguồn.
-    if (hasClass(node, ALBUM.box)) return <PhotoAlbum key={`${key}-${album.length}`} {...base} pool={album} />;
+    if (hasClass(node, ALBUM.box)) return <PhotoAlbum key={`${key}-${album.length}`} {...base} pool={album} photos={photos()} />;
     const pool: Photo[] = [
       { file: source.groom || '', slot: 'groom', alt: 'Chú rể' },
       { file: source.bride || '', slot: 'bride', alt: 'Cô dâu' },
@@ -176,7 +197,7 @@ export function rotationHook(node: RefNode, key: string, st: RenderState, ctx: {
     const start = Number(photo?.a['data-edit-photo']?.match(/^album\.(\d+)$/)?.[1]);
     const pool = albumPool(sourcePhotos('o-liu'), w);
     if (!(start in OLIU_DELAY) || !pool.length) return undefined;
-    return <PhotoTile key={`${key}-${pool.length}`} {...base} pool={pool} start={start} />;
+    return <PhotoTile key={`${key}-${pool.length}`} {...base} pool={pool} start={start} photos={photos()} />;
   }
   return undefined;
 }

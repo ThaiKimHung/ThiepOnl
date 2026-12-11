@@ -8,7 +8,8 @@ import type { CardMode } from '../../card/ctx';
 import { templates, useReferenceRenderer, type RefNode, type RenderState } from './ReferenceHero';
 import { bindDemoEvent, bindDemoNames, bindEventLabel, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, hourLabel, mainEventIndex, replaceDemoDates, sourceMainIndex, sourceView, weddingView, type EventBranch, type SourceData, type View } from '../bind';
 import { canChiYear, lunarText, solarToLunar } from '../../lib/lunar';
-import { ReferenceGallery } from './ReferenceGallery';
+import { albumHook, albumPhotos } from './ReferenceAlbum';
+import { albumVisible, isAlbumContainer, isAlbumSection, isDemo, isStorySlot, mapPhotoSlots } from './album';
 import { rotationHook } from './rotation';
 import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
 
@@ -146,7 +147,7 @@ function roleHidden(role: string, env: Env, node?: RefNode): boolean {
     case 'rsvp': return !w.rsvp.enabled || w.sections.rsvp === false;
     case 'wishes': return !w.wishes.enabled || w.sections.wishes === false;
     case 'gift': return w.sections.gift === false || (mode === 'live' && !giftHas(w.gift?.groom) && !giftHas(w.gift?.bride));
-    case 'gallery': return w.sections.gallery === false || (mode === 'live' && !w.gallery.some(Boolean) && !w.cover);
+    case 'gallery': return !albumVisible(w);
     case 'story': {
       // Ẩn vì thiếu dữ liệu chỉ khi phần đó dùng story:sN; phần "câu chuyện" chỉ có ảnh/lịch vẫn hiện như nguồn.
       if (w.sections.story === false) return true;
@@ -393,7 +394,10 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
   const prep = (n: RefNode, branch: EventBranch | undefined, iso: string, story?: EventBranch): RefNode | null => {
     if (n.t === '#raw') return n;
     const role = n.a['data-ref-role'];
-    if (role && roleHidden(role, env, n)) return null;
+    // Phần album theo công tắc album và số ảnh, kể cả khi nguồn gắn vai trò khác (tap-chi: "story").
+    const albumSection = isAlbumSection(n);
+    if ((albumSection || isAlbumContainer(n)) && !albumVisible(w)) return null;
+    if (!albumSection && role && roleHidden(role, env, n)) return null;
     const side = s.block.get(n);
     if (side && (w.sections.gift === false || (env.mode === 'live' && !giftHas(w.gift?.[side])))) return null;
     let a = { ...n.a };
@@ -444,6 +448,13 @@ export function prepare(root: RefNode, env: Env): RefNode | null {
       if (a.href) n = { ...n, t: 'a' };
     }
     story = storyIn(n) || story;
+    // Ô ảnh của mốc chuyện tình: ảnh riêng của mốc nếu có; mục nhân thêm thì lấy ảnh album kế tiếp.
+    if (story && !isDemo(w) && isStorySlot(n)) {
+      const { user, src } = story;
+      const own = w.story[user - 1]?.photo;
+      n = mapPhotoSlots({ ...n, a }, (slot) => (own ? `story.${user - 1}` : slot.replace(/^album\.(\d+)$/, (_, k: string) => `album.${Number(k) + user - src}`)));
+      a = { ...n.a };
+    }
     const welcome = bindWelcome({ ...n, a }, (event ?? link)?.time || '');
     if (welcome === null) return null;
     if (welcome) n = welcome;
@@ -519,15 +530,17 @@ const scrollToId = (target: string) => {
 function useSectionRenderer(id = '', playing = false, vinylOn = false) {
   const { w, mode } = useCard();
   const ref = useRef_();
-  const { render, propsOf } = useReferenceRenderer(playing, false, '', playing || vinylOn, id);
+  const { render, propsOf, demoImage } = useReferenceRenderer(playing, false, '', playing || vinylOn, id);
   const hook = (node: RefNode, key: string, st: RenderState): ReactNode | undefined => {
     const scope = st.scope || {};
     if (scope.skip === node) return undefined;
     const sub = (extra: Record<string, unknown>): RenderState => ({ ...st, scope: { ...scope, ...extra, skip: node } });
     const a = node.a;
-    if (hasClass(node, 'style_album__AJZtT')) return <ReferenceGallery key={key} node={node} st={st} render={render} propsOf={propsOf} />;
+    const albumCtx = { id, w, mode, render, propsOf, demoImage };
+    const album = albumHook(node, key, st, albumCtx);
+    if (album !== undefined) return album;
     // Quạt ảnh/album xoay của nhung-hy và o-liu.
-    const rotating = rotationHook(node, key, st, { w, mode, render, propsOf });
+    const rotating = rotationHook(node, key, st, { w, mode, render, propsOf, photos: () => albumPhotos(albumCtx) });
     if (rotating !== undefined) return rotating;
     // Vai trò của nhánh (để biết nút "mở hộp quà" thuộc phần quà) và ngày của sự kiện trong nhánh.
     if (a['data-ref-role'] && scope.role !== a['data-ref-role']) return render(node, key, { ...st, scope: { ...scope, role: a['data-ref-role'], hasQr: 'data-ref-hasqr' in a } });

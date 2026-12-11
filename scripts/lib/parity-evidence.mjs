@@ -11,7 +11,7 @@ export const rotationTestNames = [
     `o-liu_does_not_rotate_with_reduced_motion_${kind}`,
   ]),
   'nhung-hy_does_not_rotate_with_2_photos',
-  'o-liu_does_not_rotate_with_0_photos',
+  'o-liu_hides_album_with_0_photos',
   'o-liu_does_not_rotate_with_1_photos',
   ...[2, 3, 4, 5].map(n => `o_liu_rotates_with_${n}_photos`),
   ...['nhung-hy', 'o-liu'].map(id => `${id}_pauses_ticks_when_document_hidden_and_resumes_when_visible`),

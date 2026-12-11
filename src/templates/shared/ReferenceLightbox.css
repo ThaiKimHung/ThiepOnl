@@ -1,0 +1,37 @@
+/* Chép từ CSS nguồn (d2d47362aba060f0.css). Không gắn theo mẫu vì trình chiếu nằm ngoài khung thiệp. */
+.tx-ss.ref-ss { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: auto auto 1fr auto; grid-template-columns: minmax(0, 1fr); background: radial-gradient(120% 80% at 50% 40%, #221C1E, #0B0909); color: #fff; font: 500 13px/1.4 system-ui, sans-serif; text-align: left; animation: ref-ss-fade .3s both; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0); }
+.tx-ss.ref-ss.in-frame { position: absolute; z-index: 20; }
+/* Chừa chỗ cho tai thỏ của khung điện thoại. */
+.device-phone .tx-ss.ref-ss.in-frame { padding-top: 48px; }
+.ref-ss button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #fff; }
+.ref-ss button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ref-ss .tx-ss-bars { grid-row: 1; display: flex; gap: 4px; padding: 12px 14px 0; }
+.ref-ss .tx-ss-bars span { flex: 1; min-width: 0; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.ref-ss .tx-ss-bars span.done { background: rgba(255, 255, 255, .85); }
+.ref-ss .tx-ss-bars i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; animation: ref-ss-bar linear both; }
+.ref-ss .tx-ss-top { grid-row: 2; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
+.ref-ss .tx-ss-top > div { display: flex; gap: 8px; }
+.ref-ss .tx-ss-top button { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .12); backdrop-filter: blur(6px); }
+.ref-ss .tx-ss-count { font-size: 15px; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+.ref-ss .tx-ss-count small { opacity: .55; font-size: 12px; }
+.ref-ss .tx-ss-stage { grid-row: 3; min-height: 0; position: relative; overflow: hidden; touch-action: pan-y; user-select: none; }
+.ref-ss .tx-ss-slide { position: absolute; inset: 8px 14px; margin: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(.97); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.ref-ss .tx-ss-slide.on { opacity: 1; transform: none; pointer-events: auto; }
+.ref-ss .tx-ss-slide img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+.ref-ss.is-playing .tx-ss-slide.on img { animation: ref-ss-kenburns 7s ease-out both; }
+.ref-ss button.tx-ss-nav { position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .14); backdrop-filter: blur(6px); z-index: 2; transition: background .2s; }
+.ref-ss button.tx-ss-nav:hover { background: rgba(255, 255, 255, .26); }
+.ref-ss button.tx-ss-nav.prev { left: 10px; }
+.ref-ss button.tx-ss-nav.next { right: 10px; }
+.ref-ss .tx-ss-thumbs { grid-row: 4; position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 16px; scrollbar-width: none; justify-content: safe center; }
+.ref-ss .tx-ss-thumbs::-webkit-scrollbar { display: none; }
+.ref-ss .tx-ss-thumbs button { flex: 0 0 52px; height: 52px; border-radius: 8px; overflow: hidden; opacity: .45; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .25s, outline-color .25s; background: #2E2629; font-size: 12px; }
+.ref-ss .tx-ss-thumbs button.on { opacity: 1; outline-color: #fff; }
+.ref-ss .tx-ss-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes ref-ss-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ref-ss-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ref-ss-kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) {
+  .tx-ss.ref-ss, .ref-ss .tx-ss-slide { animation: none; transition: none; }
+  .ref-ss.is-playing .tx-ss-slide.on img { animation: none; }
+}

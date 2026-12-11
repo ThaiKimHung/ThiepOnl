@@ -8,6 +8,7 @@ import generated from '../generated/heroes.json';
 import '../generated/heroes.css';
 import './reference.css';
 import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
+import { userPhotos } from './album';
 import { plainText, splitText, type SplitKind } from './splitText';
 
 /** Nút DOM nguồn đã làm sạch. `#raw`: chữ đã gắn dữ liệu, dựng nguyên văn (không thay chữ mẫu nữa). */
@@ -223,16 +224,19 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
     if (demoImages[file]) return demoImages[file];
     // Thiệp thật: theo vị trí ảnh nguồn đánh dấu.
     if (slot === 'cover') return w.cover;
+    const gallery = userPhotos(w);
     const albumSlot = slot.match(/^album\.(\d+)$/);
-    if (albumSlot) return w.gallery.length ? w.gallery[Number(albumSlot[1]) % w.gallery.length] : w.cover;
+    if (albumSlot) return gallery.length ? gallery[Number(albumSlot[1]) % gallery.length] : w.cover;
+    const storySlot = slot.match(/^story\.(\d+)$/);
+    if (storySlot) return w.story[Number(storySlot[1])]?.photo || w.cover;
     if (slot === 'groom') return w.groom.photo || w.cover;
     if (slot === 'bride') return w.bride.photo || w.cover;
     if (file === 'bia.webp') return w.cover;
     const album = file.match(/^album-0?(\d+)\.webp$/);
-    if (album) return w.gallery[Number(album[1]) - 1] || w.cover;
+    if (album) return gallery.length ? gallery[(Number(album[1]) - 1) % gallery.length] : w.cover;
     if (file === 'shared/chong.webp') return demoImages[file] || w.groom.photo || w.cover;
     if (file === 'shared/vo.webp') return demoImages[file] || w.bride.photo || w.cover;
-    return demoImages[file] || w.cover || w.gallery[0] || '';
+    return demoImages[file] || w.cover || gallery[0] || '';
   };
   const replaceText = (value: string, st: RenderState): string => {
     const out = replaceTextCore(value, st);

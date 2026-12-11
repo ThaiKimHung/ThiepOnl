@@ -1,7 +1,0 @@
-.ref-gallery-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.94); color: white; }
-.ref-gallery-lightbox img { max-width: 90%; max-height: 85%; object-fit: contain; }
-.ref-gallery-lightbox button { position: absolute; border: 0; background: transparent; color: white; cursor: pointer; font-size: 36px; padding: 12px; }
-.ref-gallery-close { top: 10px; right: 14px; }
-.ref-gallery-prev { left: 8px; top: 45%; }
-.ref-gallery-next { right: 8px; top: 45%; }
-.ref-gallery-count { position: absolute; bottom: 20px; font-size: 14px; }

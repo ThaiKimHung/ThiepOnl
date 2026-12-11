@@ -28,3 +28,8 @@ fx-mask { overflow: clip; }
 
 /* Phần tử đang chạy hiệu ứng hiện dần (Web Animations) không được làm mốc neo cuộn: trình duyệt sẽ giật trang vài px khi hiệu ứng bắt đầu. Nguồn dùng GSAP nên không bị. */
 .ref-shell :is([data-fx], .tpl-rv, [data-fx-stagger] > *, [data-fx-split]) { overflow-anchor: none; }
+
+/* Giảm chuyển động: nguồn tắt hoạt ảnh nên lớp chớp trắng phủ ảnh dây phơi (moc-thu) không bao giờ tan; bỏ hẳn lớp đó. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reference-template="moc-thu"] [class*="style_flashIn__"]::after { display: none; }
+}

@@ -214,8 +214,15 @@ test.describe('reduced motion', () => {
   }
 });
 
+// Không có ảnh thì ẩn cả phần album như nguồn (features.album && photos.length > 0).
+test('o-liu_hides_album_with_0_photos', async ({ page, request }) => {
+  const card = await open(page, 'o-liu', (await create(request, 'o-liu', 0)).url);
+  await expect(card.locator(SLOTS['o-liu'])).toHaveCount(0);
+  await expect(card.locator('[class*="style_secAlbum__"]')).toHaveCount(0);
+});
+
 // Không đủ ảnh để xoay quạt và album của nhung-hy; o-liu dừng khi có dưới hai ảnh.
-for (const [id, photos] of [['nhung-hy', 2], ['o-liu', 0], ['o-liu', 1]] as const) {
+for (const [id, photos] of [['nhung-hy', 2], ['o-liu', 1]] as const) {
   test(`${id}_does_not_rotate_with_${photos}_photos`, async ({ page, request }) => {
     await expectStill(page, id, (await create(request, id, photos)).url);
   });

@@ -111,9 +111,9 @@ test('moc_thu_album_navigation_updates_source_carousel_and_opens_selected_photo'
  await gallery.getByRole('button',{name:'Ảnh sau',exact:true}).click();
  await expect(counter).toHaveText('2 / 8');
  await gallery.getByRole('button',{name:'Mở ảnh 2',exact:true}).click();
- const dialog=page.getByRole('dialog',{name:'Xem ảnh'});
+ const dialog=page.getByRole('dialog',{name:'Trình chiếu ảnh cưới'});
  await expect(dialog).toBeVisible();
- await expect(dialog.locator('img')).toHaveAttribute('alt','Ảnh album 2');
+ await expect(dialog.locator('.tx-ss-slide.on img')).toHaveAttribute('alt','Ảnh 2/8');
  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
 });
 

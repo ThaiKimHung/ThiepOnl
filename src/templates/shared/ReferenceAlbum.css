@@ -1,0 +1,43 @@
+/* Bổ sung cho album khi số ảnh khác bản mẫu. [data-ref-live] = thiệp thật (bản xem mẫu giữ nguyên CSS nguồn). */
+.ref-album-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.ref-album-stack > * { width: 100%; }
+
+/* Khung trượt/lật thay cho Swiper của nguồn. */
+[data-reference-template] [data-ref-swipe] { touch-action: pan-y; }
+[data-reference-template] .ref-flip-in { animation: ref-flip .8s cubic-bezier(.2, .7, .2, 1) both; backface-visibility: hidden; }
+@keyframes ref-flip { from { transform: perspective(1200px) rotateY(-90deg); opacity: .35; } to { transform: perspective(1200px) rotateY(0); opacity: 1; } }
+
+/* Ô album không phải <button>. */
+[data-reference-template] [data-ref-photo][role="button"] { cursor: zoom-in; }
+[data-reference-template] [data-ref-photo][role="button"]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* nhung-do: hơn 12 chấm thì xuống dòng. */
+[data-reference-template] [data-ref-many] { flex-wrap: wrap; justify-content: center; max-width: 126px; }
+
+/* tx-gal-mosaic (cụm 6): ô lẻ cuối cụm giãn cho kín hàng. */
+[data-reference-template] [data-ref-live].tx-gal-mosaic .tx-ph:nth-child(6n+2):last-child { grid-column: span 6; grid-row: span 4; }
+[data-reference-template] [data-ref-live].tx-gal-mosaic .tx-ph:nth-child(6n+4):last-child { grid-column: span 6; grid-row: span 3; }
+[data-reference-template] [data-ref-live].tx-gal-mosaic .tx-ph:nth-child(6n+4):nth-last-child(2),
+[data-reference-template] [data-ref-live].tx-gal-mosaic .tx-ph:nth-child(6n+5):last-child { grid-column: span 3; grid-row: span 3; }
+/* tx-gal-circles: ô lẻ cuối nằm giữa. */
+[data-reference-template] [data-ref-live].tx-gal-circles .tx-ph:nth-child(3n+1):last-child { grid-column: 1 / -1; width: 64%; justify-self: center; }
+/* do-son: ô to cao đúng hai hàng của lưới, không để ảnh dọc kéo giãn hàng. */
+[data-reference-template] .lx-al-grid3 [data-ref-live] .lx-al-it:nth-child(12n+1) > button,
+[data-reference-template] .lx-al-grid3 [data-ref-live] .lx-al-it:nth-child(12n+8) > button { position: absolute; inset: 0; }
+/* bien-hen, thuoc-phim: một ảnh thì nằm giữa, bỏ dòng "vuốt ngang". */
+[data-reference-template] .lx-al-swipe [data-ref-live] .lx-al-it:only-child,
+[data-reference-template] .lx-al-film [data-ref-live] .lx-al-it:only-child { margin-left: auto; margin-right: auto; }
+[data-reference-template] .lx-al-swipe:has(.lx-al-it:only-child) + p { display: none; }
+/* hoang-gia: ảnh theo tỷ lệ khung, không kéo cao theo hàng làm chú thích bị hàng sau đè. */
+[data-reference-template] [data-ref-live].style_gallery__gw72i > figure > button { height: auto; }
+/* toi-gian: cột `fr` của nguồn bị ảnh khổ lớn đẩy tràn khỏi thiệp. */
+[data-reference-template] [data-ref-live].tx-gal-editorial { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+[data-reference-template] [data-ref-live].tx-gal-editorial .tx-ph { min-width: 0; }
+/* Ô lẻ nằm giữa: vòm (ba cột), polaroid (hai cột), một ảnh duy nhất. */
+[data-reference-template] [data-ref-live].tx-gal-arches .tx-ph:nth-child(3n+1):last-child { grid-column: 2; }
+[data-reference-template] [data-ref-live].tx-gal-polaroid .tx-ph:nth-child(odd):last-child { grid-column: 1 / -1; width: 52%; justify-self: center; }
+[data-reference-template] [data-ref-live].tx-gal-editorial .tx-ph:only-child { grid-column: 1 / -1; width: 72%; justify-self: center; }
+[data-reference-template] [data-ref-live].tx-gal-carousel .tx-ph:only-child,
+[data-reference-template] [data-ref-live].tx-gal-filmstrip .tx-ph:only-child,
+[data-reference-template] [data-ref-live].style_rail__c_2MU > :only-child { margin-left: auto; margin-right: auto; }
+[data-reference-template] .tx-gal-carousel:has(> .tx-ph:only-child) + p { display: none; }
