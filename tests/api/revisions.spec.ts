@@ -1,3 +1,4 @@
+import { cleanupServer } from './cleanup';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -14,7 +15,7 @@ test.beforeAll(async () => {
   child=spawn(process.execPath,['server/index.mjs'],{env:{...process.env,DATA_DIR:dir,PORT:String(port),ADMIN_KEY:'test-key'},stdio:'pipe'});
   await expect.poll(async()=>fetch(base+'/api/auth').then(r=>r.status).catch(()=>0)).toBe(200);
 });
-test.afterAll(async()=>{ child?.kill('SIGTERM'); await new Promise(r=>child?.once('exit',r)); fs.rmSync(dir,{recursive:true,force:true}); });
+test.afterAll(() => cleanupServer(child, dir));
 const call=(url:string,body?:unknown,method='POST',key='test-key')=>fetch(base+url,{method,headers:{'Content-Type':'application/json','x-admin-key':key},body:body===undefined?undefined:JSON.stringify(body)});
 test('stale_patch_returns_409_without_overwrite',async()=>{
  const c=await call('/api/weddings',{slug:'revision-test',template:'thu-tay',inviteText:'Gốc',slideshow:{keep:true}}); expect(c.ok).toBeTruthy();

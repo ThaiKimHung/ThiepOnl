@@ -1,3 +1,4 @@
+import { cleanupServer } from './cleanup';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,11 +20,7 @@ test.beforeAll(async () => {
   await expect.poll(async () => fetch(base + '/api/auth').then((r) => r.status).catch(() => 0)).toBe(200);
   expect((await call('/api/weddings', { ...demoWedding(), slug: 'safe' })).status).toBe(200);
 });
-test.afterAll(async () => {
-  child?.kill('SIGTERM');
-  await new Promise((r) => child?.once('exit', r));
-  fs.rmSync(dir, { recursive: true, force: true });
-});
+test.afterAll(() => cleanupServer(child, dir));
 const call = (url: string, body?: unknown, method = 'POST') => fetch(base + url, { method, headers: { 'content-type': 'application/json', 'x-admin-key': 'test-key' }, body: body === undefined ? undefined : JSON.stringify(body) });
 
 test('anonymous_visitor_cannot_read_guest_list_or_replies', async () => {

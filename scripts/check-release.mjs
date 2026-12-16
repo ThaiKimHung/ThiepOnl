@@ -14,6 +14,7 @@ import { assessBehaviorEvidence, behaviorRequirements, behaviorSpecFingerprint }
 import { assessModuleEvidence } from './lib/module-evidence.mjs';
 import { auditBuildText } from './lib/build-audit.mjs';
 import { hasCurrentBuildProvenance } from './lib/build-provenance.mjs';
+import { releaseStatusMessage } from './lib/release-status-message.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const rel = p => path.join(root, p);
@@ -87,7 +88,7 @@ const unreviewed = rows.filter(r => r.visual === 'đạt' && r.review === 'chờ
 if (unreviewed.length) problems.push(`${unreviewed.length} dòng đạt pixel nhưng chưa có người duyệt bằng mắt (cột review trong parity-manifest.json)`);
 const timerRows = rows.filter(r => r.acceptanceMode === 'behavior-and-review');
 const pendingTimers = timerRows.filter(r => r.visual === 'chưa chạy' || r.e2e !== 'đạt' || r.review !== 'đã duyệt');
-if (pendingTimers.length) problems.push(`${pendingTimers.length} dòng nguồn bất định do bộ hẹn giờ chưa đủ ảnh đối chiếu, E2E hành vi hoặc duyệt bằng mắt`);
+if (pendingTimers.length) problems.push(releaseStatusMessage(timerRows, 'Nguồn bất định do bộ hẹn giờ', { timer: true }));
 // Every module keeps source checksums, actual image bytes, renderer hashes and human review.
 // Resolve by baseline key rather than array order; missing evidence remains pending.
 const bundleSha = async (entry, globalName) => {
@@ -140,8 +141,7 @@ for (const def of moduleDefinitions) {
     failed: outcomes.filter(r => r.visual === 'không đạt').length, notRun: outcomes.filter(r => r.visual === 'chưa chạy').length,
     behaviorPassed: outcomes.filter(r => r.e2e === 'đạt').length, reviewed: outcomes.filter(r => r.review === 'đã duyệt').length } };
   const pending = outcomes.filter(r => r.visual !== 'đạt' || r.review !== 'đã duyệt');
-  if (pending.length) problems.push(`${pending.length} dòng ${def.label} chưa đạt hoặc chưa được duyệt`);
-  if (outcomes.some(r => r.e2e !== 'đạt')) problems.push(`Chưa có bằng chứng E2E được kiểm chứng cho ${def.label}`);
+  if (pending.length || outcomes.some(r => r.e2e !== 'đạt')) problems.push(releaseStatusMessage(outcomes, def.label));
   fs.mkdirSync(path.dirname(outcomesPath), { recursive: true });
   fs.writeFileSync(outcomesPath, JSON.stringify({ generatedAt: new Date().toISOString(), rows: outcomes }, null, 2) + '\n');
 }

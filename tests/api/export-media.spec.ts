@@ -1,3 +1,4 @@
+import { cleanupServer } from './cleanup';
 import {test,expect,chromium} from '@playwright/test';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import net from 'node:net';import {spawn,execFileSync} from 'node:child_process';
 import {demoWedding} from '../../src/lib/defaults';
@@ -8,7 +9,7 @@ test.describe.configure({mode:'serial',timeout:180000});
 test.beforeAll(async()=>{dir=fs.mkdtempSync(path.join(os.tmpdir(),'thiep-media-'));const socket=net.createServer();await new Promise<void>(r=>socket.listen(0,'127.0.0.1',r));const port=(socket.address() as net.AddressInfo).port;await new Promise<void>(r=>socket.close(()=>r()));base=`http://127.0.0.1:${port}`;child=spawn(process.execPath,['server/index.mjs'],{env:{...process.env,DATA_DIR:dir,PORT:String(port),NODE_ENV:'production',ADMIN_KEY:''},stdio:'pipe'});await expect.poll(()=>fetch(base+'/api/auth').then(r=>r.status).catch(()=>0)).toBe(200);
 const wedding={...demoWedding(),slug:'media',slideshow:{preset:'album',scenes:[{id:'s',layout:'intro',text:{kicker:'Thiệp cưới',title:'Nguyễn Ánh & Trần Nguyệt',body:'12.12.2026'},photos:[],duration:5,transition:'fade',motion:'still'}],aspect:'16:9',resolution:'1080p',uploads:[],music:{src:'/music/pachelbel-canon.m4a',title:'Canon'},bg:'#222233',accent:'#ffccaa',overlays:[]},led:{schemaVersion:2,scene:'invio:mat-ho-sao',text:{a:'Ánh',b:'Nguyệt',title:'Lễ thành hôn',date:'12.12.2026'},audio:{enabled:false,source:'none',src:''}}};
 expect((await fetch(base+'/api/weddings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(wedding)})).ok).toBeTruthy();});
-test.afterAll(async()=>{child?.kill('SIGTERM');await new Promise(r=>child.once('exit',r));fs.rmSync(dir,{recursive:true,force:true});});
+test.afterAll(() => cleanupServer(child, dir));
 async function run(body:Record<string,unknown>){const response=await fetch(base+'/api/weddings/media/exports',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'slideshow',baseRevision:0,resolution:'1080p',aspect:'16:9',durationSeconds:.5,...body})});expect(response.status).toBe(202);const initial=await response.json();let job:any;
  await expect.poll(async()=>{job=await (await fetch(base+`/api/exports/${initial.id}`)).json();return ['done','error','cancelled'].includes(job.status);},{timeout:150000,message:'Renderer/FFmpeg must reach a terminal status',intervals:[300,500,1000]}).toBe(true);
  expect(job.status,job.error || 'Renderer/FFmpeg must produce a playable MP4').toBe('done');

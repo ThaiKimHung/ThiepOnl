@@ -1,9 +1,10 @@
+import { cleanupServer } from './cleanup';
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import net from 'node:net';import {spawn} from 'node:child_process';
 let child:ReturnType<typeof spawn>,dir:string,base:string;
 test.describe.configure({mode:'serial'});
 test.beforeAll(async()=>{dir=fs.mkdtempSync(path.join(os.tmpdir(),'thiep-export-'));const s=net.createServer();await new Promise<void>(r=>s.listen(0,'127.0.0.1',r));const port=(s.address() as net.AddressInfo).port;await new Promise<void>(r=>s.close(()=>r()));base=`http://127.0.0.1:${port}`;child=spawn(process.execPath,['server/index.mjs'],{env:{...process.env,DATA_DIR:dir,PORT:String(port),ADMIN_KEY:'test'},stdio:'pipe'});await expect.poll(()=>fetch(base+'/api/auth').then(r=>r.status).catch(()=>0)).toBe(200);await req('/api/weddings',{slug:'exports',template:'thu-tay',slideshow:{scenes:[{id:'s',layout:'text',duration:2,text:{title:'Chúc mừng'},photos:[],transition:'fade',motion:'still'}],aspect:'16:9',music:{src:''}}});});
-test.afterAll(async()=>{child?.kill('SIGTERM');await new Promise(r=>child.once('exit',r));fs.rmSync(dir,{recursive:true,force:true});});
+test.afterAll(() => cleanupServer(child, dir));
 const req=(url:string,body?:unknown,method='POST',key='test')=>fetch(base+url,{method,headers:{'content-type':'application/json','x-admin-key':key},body:body===undefined?undefined:JSON.stringify(body)});
 const request={kind:'slideshow',baseRevision:0,resolution:'720p',aspect:'16:9'};
 test('export_rejects_stale_revision_and_unsafe_inputs',async()=>{
