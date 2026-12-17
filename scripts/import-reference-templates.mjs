@@ -2,11 +2,14 @@
 // Chạy: node scripts/import-reference-templates.mjs (đọc research/, ghi src/templates/generated/).
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import os from 'node:os';
+import path from 'node:path';
+import { writeReferenceTemplates } from './lib/reference-templates.mjs';
 const require = createRequire(import.meta.url);
 // Python nhúng dạng String.raw: không dùng backtick hay "${" trong khối này.
 const python = String.raw`
 from html.parser import HTMLParser
-import os, json, re
+import os, sys, json, re
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
 class P(HTMLParser):
@@ -228,12 +231,16 @@ for it in json.load(open('research/invio-assets/reference-data.json'))['template
     'sectionClasses': section_classes,
     'styles': re.findall(r'href="(/_next/static/css/[^"]+\.css)"', html),
   }
-os.makedirs('src/templates/generated', exist_ok=True)
-open('src/templates/generated/heroes.json', 'w').write(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+open(sys.argv[1], 'w', encoding='utf8').write(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
 `;
-execFileSync('python3', ['-c', python], { stdio: 'inherit' });
 const fs=require('fs'), postcss=require('postcss');
-const data=JSON.parse(fs.readFileSync('src/templates/generated/heroes.json'));const assets=JSON.parse(fs.readFileSync('src/assets/reference.generated.json')).assets;
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'thiep-templates-'));
+let data;
+try{const file=path.join(tmp,'templates.json');execFileSync('python3',['-c',python,file],{stdio:'inherit'});data=JSON.parse(fs.readFileSync(file,'utf8'));}
+finally{fs.rmSync(tmp,{recursive:true,force:true});}
+const assets=JSON.parse(fs.readFileSync('src/assets/reference.generated.json')).assets;
+// Bản nhẹ của vài ảnh nền quá nặng (scripts/optimize-reference-images.mjs).
+const light=JSON.parse(fs.readFileSync('public/reference/optimized.json','utf8'));
 const localUrl=(u,base)=>{let target;try {target=new URL(u,base).pathname}catch{return null};const a=assets.find(a=>{if(a.replacementFor)return false;try{return new URL(a.sourceUrl).pathname===target}catch{return false}});return a?a.localUrl:null;};
 // Biến CSS inline trên tpl-root (ảnh nền giấy, băng keo…) phải đi cùng mẫu; URL nguồn đổi sang file cục bộ.
 for(const [id,item] of Object.entries(data)){item.rootStyle=(item.rootStyle||'').replace(/url\(([^)]+)\)/g,(all,v)=>{const u=v.trim().replace(/^["']|["']$/g,'');if(u.startsWith('data:'))return all;const local=localUrl(u,`https://invio.click/mau/${id}/xem`);if(!local)throw new Error(`Thiếu asset cục bộ cho ${u} (${id})`);return `url("${local}")`;});}
@@ -316,12 +323,11 @@ for(const [id,item] of Object.entries(data)){
    const aTag=s=>s.replace(/\[[^\]]*\]|"[^"]*"|'[^']*'|(^|[\s>+~(])a(?![\w-])/g,(m,p)=>p===undefined?m:`${p}:is(span,a):where([data-src-tag="a"])`);
    r.selectors=selectors.map(s=>`${prefix} ${aTag(s)}`);
   });
-  root.walkDecls(d=>{d.value=d.value.replace(/url\(([^)]+)\)/g,(all,v)=>{const u=v.trim().replace(/^["']|["']$/g,'');if(u.startsWith('data:'))return all;let target;try {target=new URL(u,'https://invio.click'+file).pathname}catch{return 'none'};const a=assets.find(a=>{if(a.replacementFor)return false;try{return new URL(a.sourceUrl).pathname===target}catch{return false}});return a?`url("${a.localUrl}")`:'none';})});
+  root.walkDecls(d=>{d.value=d.value.replace(/url\(([^)]+)\)/g,(all,v)=>{const u=v.trim().replace(/^["']|["']$/g,'');if(u.startsWith('data:'))return all;let target;try {target=new URL(u,'https://invio.click'+file).pathname}catch{return 'none'};const a=assets.find(a=>{if(a.replacementFor)return false;try{return new URL(a.sourceUrl).pathname===target}catch{return false}});return a?`url("${light[a.localUrl]?.localUrl||a.localUrl}")`:'none';})});
   root.walkAtRules('font-face', r=>{if(!/src:\s*none/.test(r.toString()))fontRules.add(r.toString());r.remove()});
   output+=root.toString()+'\n';
  }
 }
-fs.writeFileSync('src/templates/generated/heroes.json',JSON.stringify(data));
 // Lớp theme/base (Tailwind preflight + body) của nguồn, đặt dưới :where() để giữ độ ưu tiên thấp như bản gốc.
 {
  const baseFile='research/invio-assets/files/invio.click/_next/static/css/ca2ef05c07a4276b.css';
@@ -340,4 +346,4 @@ const families=[...new Set([...fontRules].map(r=>(r.match(/font-family:\s*["']?(
 const renameList=v=>v.split(',').map(t=>{const name=unescapeIdent(t.trim().replace(/^["']|["']$/g,''));return families.includes(name)?`"${name} Ref"`:t}).join(',');
 let fontCss=[...fontRules].join('\n').replace(/font-family:\s*([^;}]+)/g,(all,v)=>`font-family:${renameList(v)}`);
 let ruleCss=output.replace(/(font-family:|--[\w-]+:)([^;}]+)/g,(all,prop,v)=>prop+(prop==='font-family:'||/["']/.test(v)?renameList(v):v));
-fs.writeFileSync('src/templates/generated/heroes.css',fontCss+'\n'+ruleCss);
+writeReferenceTemplates(data,fontCss+'\n'+ruleCss);

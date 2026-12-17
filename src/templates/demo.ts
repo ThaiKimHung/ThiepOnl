@@ -1,14 +1,14 @@
 import { demoWedding, uid } from '../lib/defaults';
 import { templateKey } from './registry';
 import { listAssets } from '../assets/registry';
-import source from './generated/heroes.json';
+import { templates as source } from './store';
 import type { SourceData } from './bind';
 const templateAsset = (id: string, path: string) => listAssets().find(a => a.sourceUrl.includes(`/tpl/${id}/${path}.webp`))?.localUrl || '';
 
-/** Source demo values are used only for preview, never for a created wedding. */
+/** Source demo values are used only for preview, never for a created wedding. Mẫu phải nạp xong trước (useReferenceTemplate). */
 export function referenceDemo(id: string) {
   const w = demoWedding(templateKey(id));
-  const fields = ((source as Record<string, { preview: Record<string, string> }>)[id]?.preview || {});
+  const fields = ((source as unknown as Record<string, { preview: Record<string, string> }>)[id]?.preview || {});
   const val = (key: string, fallback = '') => fields[key] || fallback;
   // Object dữ liệu demo thật của trang nguồn (bộ sinh trích từ payload); cách hiển thị (tên gọi, buổi…) do bind.ts suy ra.
   const data = ((source as unknown as Record<string, { data?: SourceData & { rsvpDeadline?: string } }>)[id]?.data || {}) as SourceData & { rsvpDeadline?: string };
@@ -26,7 +26,7 @@ export function referenceDemo(id: string) {
   const mainEvent = (data.events || []).find(e => (e as { main?: boolean }).main) || data.events?.[data.events.length - 1];
   w.mainDate = mainEvent?.date || '2026-12-12'; w.mainTime = mainEvent?.time || '18:00';
   if (data.rsvpDeadline) w.rsvp.deadline = data.rsvpDeadline;
-  const generatedTemplate = (source as Record<string, { shellCover?: string }>)[id];
+  const generatedTemplate = (source as unknown as Record<string, { shellCover?: string }>)[id];
   const byPath = (path: string) => { if (!path) return ''; const pathname = path.replace(/\?.*$/, ''); return listAssets().find(a => { try { return new URL(a.sourceUrl).pathname === pathname; } catch { return false; } })?.localUrl || ''; };
   // Ảnh bìa demo: ảnh riêng của mẫu, nếu không có thì đúng ảnh chung mà khung nguồn dùng.
   w.cover = templateAsset(id, 'demo/bia') || byPath(generatedTemplate?.shellCover || '');
@@ -43,7 +43,7 @@ export function referenceDemo(id: string) {
   w.inviteText = data.invitationText || val('invitationText', 'Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi trong ngày trọng đại.');
   w.thanks = data.footerText || val('footerText', 'Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi');
   const strings=(node:unknown):string[]=>typeof node==='string'?[node]:node&&typeof node==='object'&&'c' in node?(node as {c:unknown[]}).c.flatMap(strings):[];
-  const layout=(source as Record<string,{layout?:{node?:unknown}[]}>)[id]?.layout||[];
+  const layout=(source as unknown as Record<string,{layout?:{node?:unknown}[]}>)[id]?.layout||[];
   const observedQuote=layout.flatMap(item=>strings(item.node)).find(text=>/^Như sen nở|^Yêu nhau không phải/.test(text.trim()));
   w.quote = observedQuote || data.quote || val('quote', w.quote);
   // Giữ đúng chỉ số theo khóa nguồn (ev:eN → events[N-1]) để phần nội dung nguồn gắn đúng mục; số mục = chỉ số lớn nhất nguồn dùng.

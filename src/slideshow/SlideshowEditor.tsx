@@ -403,8 +403,9 @@ function Thumb({ cfg, index, images, w }: { cfg: SlideshowConfig; index: number;
     // dùng cfg rút gọn chỉ có cảnh này (thumbnail không phụ thuộc cảnh khác)
     const one: SlideshowConfig = { ...cfg, scenes: [scene] };
     renderScene(ctx, one, 0, Math.min(scene.duration * 1000 - 200, 2800), images, w);
+    // w đổi theo từng phím gõ nhưng hình vẽ của cảnh không dùng tới: không vẽ lại mọi ảnh thu nhỏ vì nó.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, cfg.bg, cfg.accent, cfg.preset, overlaysKey, ar, images, w]);
+  }, [scene, cfg.bg, cfg.accent, cfg.preset, overlaysKey, ar, images]);
   return <canvas ref={ref} className="ss-thumb" style={{ aspectRatio: String(ar) }} />;
 }
 

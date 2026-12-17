@@ -169,6 +169,8 @@ export interface GuestPhoto {
   id: string;
   wedding: string;
   url: string;
+  /** Ảnh nhỏ máy chủ tạo sau khi nhận; thiếu thì dùng url. */
+  thumb?: string;
   name: string;
   caption: string;
   createdAt: string;

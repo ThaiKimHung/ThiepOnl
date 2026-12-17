@@ -1,0 +1,14 @@
+{
+  "/reference/files/4dccf07008613169c698c0ffd573af03a0829f2d150284563296b762c1fce46d.png": {
+    "localUrl": "/reference/optimized/4dccf07008613169.webp",
+    "note": "WebP không mất dữ liệu"
+  },
+  "/reference/files/d60024fdbe5810a6b9f31209786ad6876445a0d96069207404c19d9892d5da37.png": {
+    "localUrl": "/reference/optimized/d60024fdbe5810a6.webp",
+    "note": "WebP không mất dữ liệu"
+  },
+  "/reference/files/9129661028c696190b4a48ddad5b8d82641f5141b5a1c41f83a479ba4ae109a1.webp": {
+    "localUrl": "/reference/optimized/9129661028c69619.webp",
+    "note": "thu nhỏ còn 2400px, WebP chất lượng 80"
+  }
+}

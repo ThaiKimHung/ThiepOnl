@@ -5,6 +5,7 @@ import { ReferenceShell, referenceIdOf } from '../templates/shared/ReferenceShel
 import type { GuestInfo } from '../card/ctx';
 import { api } from '../lib/api';
 import { normalize } from '../lib/defaults';
+import { loadReferenceTemplate } from '../templates/store';
 import type { Side, WeddingData } from '../lib/types';
 
 const sideOf = (s: string | null): Side => (s === 'groom' || s === 'nha-trai' ? 'groom' : s === 'bride' || s === 'nha-gai' ? 'bride' : '');
@@ -26,8 +27,9 @@ export default function GuestView() {
   useEffect(() => {
     api
       .get(slug)
-      .then((d) => {
+      .then(async (d) => {
         const n = normalize(d);
+        await loadReferenceTemplate(referenceIdOf(n.template));
         setW(n);
         document.title = n.share.title || `Thiệp cưới ${n.groom.name} & ${n.bride.name}`;
       })

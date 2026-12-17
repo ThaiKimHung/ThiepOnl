@@ -5,6 +5,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { chromium } from 'playwright'; import { browserPath } from '../server/exports/browser.mjs';
 import { installMotionClock, motionDriver, SOURCE_GATE, SOURCE_OPENER } from './lib/motion-clock.mjs';
+import { readReferenceTemplates } from './lib/reference-templates.mjs';
 const root = path.resolve('research/invio-assets');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'reference-data.json'), 'utf8'));
@@ -12,7 +13,7 @@ const generated = JSON.parse(fs.readFileSync('src/assets/reference.generated.jso
 const urls = new Map(manifest.downloadedAssets.map(a => [a.url, a]));
 const paths = new Map(manifest.downloadedAssets.filter(a => a.url.startsWith('https://invio.click/')).map(a => [new URL(a.url).pathname, a]));
 const selected = process.argv.slice(2);
-const heroes = JSON.parse(fs.readFileSync('src/templates/generated/heroes.json', 'utf8'));
+const heroes = readReferenceTemplates();
 // Hai loại: nút mở nằm trong bìa ([data-opener], ngoài màn mở) và màn mở riêng (gate) — với loại sau ghi thay đổi trên bìa sau khi mở.
 const ids = catalog.templates.items.map(t => t.id).filter(id => (!selected.length || selected.includes(id)) && (heroes[id]?.gate || fs.readFileSync(path.join(root, `files/invio.click/mau/${id}/xem/index.html`), 'utf8').includes('data-opener')));
 // Gộp vào kết quả cũ: chạy với vài id không làm mất dữ liệu các mẫu khác.

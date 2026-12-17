@@ -31,7 +31,7 @@ export default function PhotoUpload() {
     api.get(slug).then((d) => setW(normalize(d))).catch(() => setErr('Không tìm thấy thiệp'));
     const load = () => api.photos(slug).then(setRecent).catch(() => {});
     load();
-    const t = setInterval(load, 15000);
+    const t = setInterval(() => { if (!document.hidden) load(); }, 15000);
     return () => clearInterval(t);
   }, [slug]);
 
@@ -39,13 +39,26 @@ export default function PhotoUpload() {
     if (w) document.title = `Gửi ảnh cho ${w.groom.name} & ${w.bride.name}`;
   }, [w]);
 
+  // Ảnh xem trước giữ tệp gốc trong bộ nhớ: gửi xong thì thay bằng bản thu nhỏ, rời trang thì giải phóng hết.
+  const previews = useRef(new Set<string>());
+  useEffect(() => { const urls = previews.current; return () => urls.forEach((u) => URL.revokeObjectURL(u)); }, []);
+  const openPreview = (blob: Blob) => { const url = URL.createObjectURL(blob); previews.current.add(url); return url; };
+  const shrinkPreview = async (key: string, f: File, old: string) => {
+    const small = await compressImage(f, 240, 0.7).catch(() => f);
+    if (small === f || !previews.current.has(old)) return;
+    const preview = openPreview(small);
+    setItems((x) => x.map((i) => (i.key === key ? { ...i, preview } : i)));
+    URL.revokeObjectURL(old);
+    previews.current.delete(old);
+  };
+
   const send = async (files: FileList | null) => {
     if (!files?.length) return;
     localStorage.setItem('pw-name', name);
     setSkipped(Math.max(0, files.length - 20));
-    const list = Array.from(files).slice(0, 20).map((f) => ({ f, key: Math.random().toString(36).slice(2), preview: URL.createObjectURL(f) }));
+    const list = Array.from(files).slice(0, 20).map((f) => ({ f, key: Math.random().toString(36).slice(2), preview: openPreview(f) }));
     setItems((x) => [...list.map(({ key, preview }) => ({ key, preview, state: 'wait' as const })), ...x]);
-    for (const { f, key } of list) {
+    for (const { f, key, preview } of list) {
       setItems((x) => x.map((i) => (i.key === key ? { ...i, state: 'up' } : i)));
       try {
         if (f.type && !f.type.startsWith('image/')) throw new Error(`“${f.name}” không phải file ảnh`);
@@ -55,6 +68,7 @@ export default function PhotoUpload() {
       } catch (e) {
         setItems((x) => x.map((i) => (i.key === key ? { ...i, state: 'err', msg: (e as Error).message } : i)));
       }
+      await shrinkPreview(key, f, preview);
     }
     api.photos(slug).then(setRecent).catch(() => {});
   };
@@ -115,7 +129,7 @@ export default function PhotoUpload() {
           <h2>Ảnh mọi người đã gửi</h2>
           <div className="pw-grid">
             {recent.slice(0, 30).map((p) => (
-              <img key={p.id} src={p.url} alt="" loading="lazy" />
+              <img key={p.id} src={p.thumb || p.url} alt="" loading="lazy" />
             ))}
           </div>
         </section>

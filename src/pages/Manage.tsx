@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { AdminGate, Header, Toast, useToast } from '../components/Layout';
@@ -432,13 +432,21 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
   const link = (g: Guest) => `${base}?g=${encodeURIComponent(g.code)}`;
   const rows = guests as GuestRow[];
 
-  // Gộp vào bản mới nhất trên server (tránh ghi đè khách vừa thêm ở tab khác)
-  const apply = async (drafts: GuestDraft[], byName: boolean) => {
-    const cur = (await api.guests(w.slug)) as GuestRow[];
-    const r = mergeGuests(cur, drafts, { byName, side });
-    setGuests(await api.saveGuests(w.slug, r.list));
-    return r;
+  // API lưu cả danh sách nên các lần lưu phải nối tiếp nhau; mỗi lần áp thay đổi lên danh sách mới nhất trên server
+  // (sửa hai khách liền nhau, hay vừa thêm ở tab khác, không ghi đè lẫn nhau).
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const change = <T extends { list: Partial<GuestRow>[] }>(fn: (list: GuestRow[]) => T): Promise<T> => {
+    const job = queue.current.then(async () => {
+      const r = fn((await api.guests(w.slug)) as GuestRow[]);
+      setGuests(await api.saveGuests(w.slug, r.list));
+      return r;
+    });
+    queue.current = job.catch(() => {});
+    return job;
   };
+  const save = (fn: (list: GuestRow[]) => GuestRow[]) => void change((list) => ({ list: fn(list) })).catch((e: Error) => toast(`Chưa lưu được: ${e.message}`));
+  const patch = (id: string, fields: Partial<GuestRow>) => save((list) => list.map((x) => (x.id === id ? { ...x, ...fields } : x)));
+  const apply = (drafts: GuestDraft[], byName: boolean) => change((cur) => mergeGuests(cur, drafts, { byName, side }));
 
   const add = async () => {
     // Dán từ bảng tính (có tab) thì tách cột; không có tab thì mỗi dòng một tên (tên có dấu phẩy vẫn giữ nguyên)
@@ -481,7 +489,6 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
       ...rows.map((g) => [g.name, g.side ? SIDE[g.side] : '', phoneCell(g.phone || ''), g.note || '', g.code, link(g), g.openCount || 0, fmt(g.openedAt), fmt(g.lastOpenedAt)]),
     ]);
 
-  const save = (list: GuestRow[]) => api.saveGuests(w.slug, list).then(setGuests).catch((e: Error) => toast(`Chưa lưu được: ${e.message}`));
   const copyLink = (g: Guest) => copyText(link(g)).then((ok) => toast(ok ? `Đã sao chép link của ${g.name}` : 'Không sao chép được, bấm “Xem” rồi chép link trên thanh địa chỉ'));
   const shown = rows.filter((g) => !filter || fold(`${g.name} ${g.phone || ''}`).includes(fold(filter)));
 
@@ -564,19 +571,19 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
                       const name = e.target.value.trim();
                       // Tên trống không lưu được: trả lại tên cũ để màn hình không khác dữ liệu.
                       if (!name) e.target.value = g.name;
-                      else if (name !== g.name) save(rows.map((x) => (x.id === g.id ? { ...x, name } : x)));
+                      else if (name !== g.name) patch(g.id, { name });
                     }}
                   />
                 </td>
                 <td>
-                  <select aria-label={`Bên của ${g.name}`} value={g.side} onChange={(e) => save(rows.map((x) => (x.id === g.id ? { ...x, side: e.target.value as Side } : x)))}>
+                  <select aria-label={`Bên của ${g.name}`} value={g.side} onChange={(e) => patch(g.id, { side: e.target.value as Side })}>
                     <option value="">—</option>
                     <option value="groom">Nhà trai</option>
                     <option value="bride">Nhà gái</option>
                   </select>
                 </td>
                 <td>
-                  <input key={g.phone || ''} className="inline" aria-label="Điện thoại" maxLength={30} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} inputMode="tel" placeholder="—" defaultValue={g.phone || ''} onBlur={(e) => e.target.value !== (g.phone || '') && save(rows.map((x) => (x.id === g.id ? { ...x, phone: e.target.value.trim() } : x)))} />
+                  <input key={g.phone || ''} className="inline" aria-label="Điện thoại" maxLength={30} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} inputMode="tel" placeholder="—" defaultValue={g.phone || ''} onBlur={(e) => e.target.value !== (g.phone || '') && patch(g.id, { phone: e.target.value.trim() })} />
                 </td>
                 <td>{g.openCount ? <span className="badge yes">✓ {g.openCount} lần</span> : <span className="muted small">Chưa mở</span>}</td>
                 <td>
@@ -590,7 +597,7 @@ function Guests({ w, guests, setGuests, base, toast }: { w: WeddingData; guests:
                   </div>
                 </td>
                 <td>
-                  <button className="icon-btn" title="Xoá" aria-label={`Xoá ${g.name}`} onClick={() => confirm(`Xoá ${g.name}?`) && save(rows.filter((x) => x.id !== g.id))}>
+                  <button className="icon-btn" title="Xoá" aria-label={`Xoá ${g.name}`} onClick={() => confirm(`Xoá ${g.name}?`) && save((list) => list.filter((x) => x.id !== g.id))}>
                     ✕
                   </button>
                 </td>

@@ -1,9 +1,10 @@
 import { test, expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
+import { readReferenceTemplates } from '../../scripts/lib/reference-templates.mjs';
 import fs from 'node:fs';
 import { demoWedding } from '../../src/lib/defaults';
 
 const json = (path: string) => JSON.parse(fs.readFileSync(path, 'utf8'));
-const heroes = json('src/templates/generated/heroes.json') as Record<string, { data: { photos: { groom: string; bride: string; album: string[] } } }>;
+const heroes = readReferenceTemplates() as Record<string, { data: { photos: { groom: string; bride: string; album: string[] } } }>;
 const assets = json('src/assets/reference.generated.json') as { assets: { sourceUrl: string; localUrl: string }[] };
 
 /*

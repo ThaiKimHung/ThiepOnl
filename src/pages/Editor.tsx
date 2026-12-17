@@ -12,6 +12,8 @@ import { DEFAULT_ORDER, SECTION_LABELS, slugDraft, slugify, uid } from '../lib/d
 import { forgetWeddingDraft, useWeddingDraft } from '../lib/useWeddingDraft';
 import { REFERENCE_TEMPLATES, templateKey } from '../templates/registry';
 import { cardSupport, type CardField } from '../templates/support';
+import { useReferenceTemplate } from '../templates/store';
+import { referenceIdOf } from '../templates/shared/ReferenceShell';
 
 import { lunarText } from '../lib/lunar';
 import { MUSIC_LIBRARY } from '../lib/music';
@@ -71,6 +73,7 @@ function EditorIn() {
   const { slug = '' } = useParams();
   const nav = useNavigate();
   const { data: w, edit: update, flush, status, error, reload } = useWeddingDraft(slug);
+  useReferenceTemplate(referenceIdOf(w?.template || '')); // nạp xong thì dựng lại: cardSupport cần dữ liệu mẫu
   const [tab, setTab] = useState<Tab>('mau');
   const [device, setDevice] = useState<DeviceKind>('phone');
   const [replay, setReplay] = useState(0);

@@ -8,3 +8,8 @@ research
 .superpowers
 test-results
 playwright-report
+.git
+tests
+docs
+.DS_Store
+**/.DS_Store

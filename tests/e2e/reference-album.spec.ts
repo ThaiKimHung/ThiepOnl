@@ -1,9 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
+import { readReferenceTemplates } from '../../scripts/lib/reference-templates.mjs';
 import { demoWedding } from '../../src/lib/defaults';
 import fs from 'node:fs';
 
 // Album trên thiệp thật phải theo đúng ảnh của người dùng (docs/reference/albums.md).
-const IDS = Object.keys(JSON.parse(fs.readFileSync('src/templates/generated/heroes.json', 'utf8')));
+const IDS = Object.keys(readReferenceTemplates());
 /** dong-co: nguồn không có album, ảnh chỉ trang trí trong các phần. */
 const NO_ALBUM = ['dong-co'];
 /** Số ô cố định như nguồn, các ảnh xoay vòng trong ô (ít ảnh hơn ô thì nguồn lặp ảnh — reference-rotation.spec.ts). */

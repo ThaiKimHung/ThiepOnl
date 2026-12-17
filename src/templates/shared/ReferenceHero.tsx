@@ -3,9 +3,9 @@ import { listAssets } from '../../assets/registry';
 import { FullscreenCtx, useCard } from '../../card/ctx';
 import { dotDate } from '../../lib/date';
 import {referenceStyle} from '../style';
-import { bindDemoEvent, bindDemoNames, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, markOwnNames, ownNameNode, replaceDemoDates, replaceDemoDeadline, sourceView, weddingView, type SourceData } from '../bind';
-import generated from '../generated/heroes.json';
-import '../generated/heroes.css';
+import { bindDemoEvent, bindDemoNames, bindEventText, bindText, dateBits, eventIndex, hasDemoDeadline, ownNameNode, replaceDemoDates, replaceDemoDeadline, sourceView, weddingView, type SourceData } from '../bind';
+import { hasReferenceHero, templates } from '../store';
+import '../generated/templates/_base.css';
 import './reference.css';
 import { RefCountdown, isDashCountdown } from './ReferenceCountdown';
 import { userPhotos } from './album';
@@ -19,12 +19,7 @@ export type RefTemplate = {
   rootClass: string; rootStyle?: string; layout?: LayoutEntry[]; hero: RefNode; heroOpen?: RefNode | null; gateOpen?: RefNode | null; gate: RefNode | null;
   sectionClasses: Record<string, string>; preview?: Record<string, string>; revealPairs?: [string, string][];
 };
-export const templates = generated as unknown as Record<string, RefTemplate>;
-for (const t of Object.values(templates)) {
-  const { gate, hero, heroOpen, gateOpen, layout } = t;
-  for (const root of [gate, hero, heroOpen, gateOpen, ...(layout || []).map((l) => l.node)]) if (root) markOwnNames(root);
-}
-export const hasReferenceHero = (id: string) => !!templates[id];
+export { hasReferenceHero, templates };
 export const referenceRootClass = (id: string) => templates[id]?.rootClass || '';
 /** Biến CSS inline của tpl-root nguồn (đã đổi URL sang file cục bộ khi sinh). */
 export const referenceRootStyle = (id: string): CSSProperties => {
@@ -305,6 +300,8 @@ export function useReferenceRenderer(playing = false, musicHint = false, templat
   const propsOf = (node: RefNode, key: string, photo = ''): Record<string, unknown> | null => {
     const slot = node.a['data-edit-photo'] || photo;
     const props: Record<string, unknown> = { key };
+    // Ảnh cưới trong phần nội dung (templateId trống) chỉ nạp khi gần tới (lazyPhotos.ts). Phải đứng trước src: gán src trước là trình duyệt nạp ngay.
+    if (node.t === 'img' && !templateId && /^\/uploads\/|\/demo\//.test(node.a.src || '')) props.loading = 'lazy';
     for (const [name, value] of Object.entries(node.a)) {
       if (name === 'src') {
         if (/^(\/uploads\/|\/reference\/|data:|blob:)/.test(value)) { props.src = value; continue; }

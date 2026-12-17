@@ -25,7 +25,7 @@ export default function PhotoWall() {
     QRCode.toDataURL(`${location.origin}/anh/${slug}`, { width: 360, margin: 1 }).then(setQr);
     const load = () => api.photos(slug).then(setPhotos).catch(() => {});
     load();
-    const t = setInterval(load, 8000);
+    const t = setInterval(() => { if (!document.hidden) load(); }, 8000);
     return () => clearInterval(t);
   }, [slug]);
 
@@ -85,7 +85,7 @@ export default function PhotoWall() {
         )}
         <div className="pwall-strip">
           {tiles.map((p) => (
-            <img key={p.id} src={p.url} alt="" />
+            <img key={p.id} src={p.thumb || p.url} alt="" decoding="async" />
           ))}
         </div>
       </div>

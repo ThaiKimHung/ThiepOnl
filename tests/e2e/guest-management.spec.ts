@@ -226,3 +226,16 @@ test('updating_guest_list_keeps_open_stats', async ({ page, request }) => {
   expect(after.openCount).toBe(1);
   expect(after.lastOpenedAt).toBe(opened.lastOpenedAt);
 });
+
+test('two_quick_guest_edits_are_both_kept', async ({ page, request }) => {
+  const slug = await createWedding(request, 'quick');
+  await request.put(`/api/weddings/${slug}/guests`, { data: [{ name: 'Anh Hải', code: 'a' }, { name: 'Chị Thảo', code: 'b' }] });
+  await openGuestTab(page, slug);
+  await expect(page.locator('.table tbody tr')).toHaveCount(2);
+  // Mạng chậm: lần sửa thứ hai bắt đầu khi lần đầu chưa lưu xong.
+  await page.route('**/guests', async (route) => { if (route.request().method() === 'PUT') await new Promise((r) => setTimeout(r, 600)); await route.continue(); });
+  const rows = page.locator('.table tbody tr');
+  await rows.nth(0).locator('select').selectOption('groom');
+  await rows.nth(1).locator('select').selectOption('bride');
+  await expect.poll(async () => (await guestsOf(request, slug)).map((g) => g.side), { timeout: 8000 }).toEqual(['groom', 'bride']);
+});

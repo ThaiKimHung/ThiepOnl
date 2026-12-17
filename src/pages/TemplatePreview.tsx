@@ -8,6 +8,7 @@ import { demoWedding } from '../lib/defaults';
 import { getTheme, THEMES } from '../themes';
 import { getReferenceTemplate, REFERENCE_TEMPLATES, templateKey } from '../templates/registry';
 import { referenceDemo } from '../templates/demo';
+import { useReferenceTemplate } from '../templates/store';
 import { ReferenceShell, referenceShellNames } from '../templates/shared/ReferenceShell';
 
 export default function TemplatePreview() {
@@ -98,6 +99,8 @@ function LegacyPreview({ id, nav }: { id: string; nav: ReturnType<typeof useNavi
 function ReferencePreview({ id }: { id: string }) {
   const nav = useNavigate();
   const t = getReferenceTemplate(id);
+  const state = useReferenceTemplate(t?.id || '');
+  const demo = useMemo(() => (t && state === 'ready' ? referenceDemo(t.id) : null), [t?.id, state]);
   const [device, setDevice] = useState<DeviceKind>('phone');
   const [create, setCreate] = useState(false);
   const [replay, setReplay] = useState(0);
@@ -110,10 +113,11 @@ function ReferencePreview({ id }: { id: string }) {
     window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
   }, [id]);
   if (!t) return <div className="page-loading">Không tìm thấy mẫu. <Link to="/mau">Về thư viện</Link></div>;
-  if (fullscreen) { const demo = referenceDemo(t.id); return <ReferenceShell id={t.id} w={demo} names={referenceShellNames(t.id)}><Card data={demo} mode="preview" autoplay guest={{ name: 'Anh Minh', side: '' }} /></ReferenceShell>; }
+  const waiting = state === 'error' ? <div className="page-loading">Không tải được mẫu, tải lại trang nhé.</div> : <div className="page-loading heart-loading">♥</div>;
+  if (fullscreen) { if (!demo) return waiting; return <ReferenceShell id={t.id} w={demo} names={referenceShellNames(t.id)}><Card data={demo} mode="preview" autoplay guest={{ name: 'Anh Minh', side: '' }} /></ReferenceShell>; }
   return <div className="tp"><aside className="tp-side"><Logo /><Link to="/mau" className="back">← Tất cả mẫu</Link><div className="tp-info"><span className="eyebrow">Mẫu {idx + 1} / {REFERENCE_TEMPLATES.length} · {t.categoryLabel}</span><h1>{t.name}</h1><p>{t.description}</p><p className="hint">Bản dựng đang được hoàn thiện và chưa được đối chiếu với baseline độc lập.</p></div>
     <div className="seg-ui">{(Object.keys(DEVICES) as DeviceKind[]).map(k => <button key={k} className={device === k ? 'on' : ''} onClick={() => setDevice(k)}>{DEVICES[k].label}</button>)}</div>
     {(device === 'phone' || device === 'tablet') && <button className="ui-btn" onClick={() => setRotated(!rotated)}>↻ Xoay thiết bị</button>}
     <div className="tp-actions"><button className="ui-btn primary big" onClick={() => setCreate(true)}>Dùng mẫu này</button><button className="ui-btn" onClick={() => setReplay(r => r + 1)}>↺ Xem lại hiệu ứng mở thiệp</button><a className="ui-btn" href={`/mau/invio/${t.id}?fullscreen=1`} target="_blank" rel="noreferrer">Xem toàn màn hình ↗</a></div><div className="tp-nav"><button className="ui-btn" onClick={() => go(-1)}>← Mẫu trước</button><button className="ui-btn" onClick={() => go(1)}>Mẫu sau →</button></div></aside>
-    <main className="tp-stage"><Device kind={device} rotated={rotated && (device === 'phone' || device === 'tablet')}><Card data={referenceDemo(t.id)} mode="preview" guest={{ name: 'Anh Minh', side: '' }} replay={replay} skipOpener={replay === 0} /></Device></main><CreateDialog open={create} template={templateKey(t.id)} onClose={() => setCreate(false)} /></div>;
+    <main className="tp-stage"><Device kind={device} rotated={rotated && (device === 'phone' || device === 'tablet')}>{demo ? <Card data={demo} mode="preview" guest={{ name: 'Anh Minh', side: '' }} replay={replay} skipOpener={replay === 0} /> : waiting}</Device></main><CreateDialog open={create} template={templateKey(t.id)} onClose={() => setCreate(false)} /></div>;
 }

@@ -27,6 +27,10 @@
 - `src/components/Fields.tsx` — `Field`, `Text`, `Toggle`, `ImageField`, `GalleryField`, `ListEditor`, `useUploader`.
 - `src/components/Device.tsx` — khung thiết bị thu nhỏ.
 - `src/card/*` — bộ máy dựng thiệp; `src/themes/index.ts` — 19 mẫu (biến màu/font), `themes.css` nét riêng.
+- `src/templates/generated/templates/` — 41 mẫu tham chiếu, mỗi mẫu một cặp `<id>.json` + `<id>.css` do `npm run import:templates` sinh (không sửa tay). Nạp riêng theo thiệp qua `src/templates/store.ts`: component dựng mẫu phải chờ `useReferenceTemplate(id)` / `loadReferenceTemplate(id)` rồi mới đọc `templates[id]`. CSS mẫu được chèn **trước** CSS của app (nhiều luật app cùng độ ưu tiên cố ý đè lên mẫu); đừng `import()` thẳng tệp CSS của mẫu.
+- `src/templates/lazyPhotos.ts` — ảnh cưới trong phần nội dung chỉ tải khi khách cuộn gần tới.
+- `server/assets.mjs` — gửi JS/CSS nén sẵn (`scripts/compress-build.mjs` tạo `.br`/`.gz` khi build) và thẻ preload cho mẫu của thiệp. `server/thumbs.mjs` — ảnh nhỏ của ảnh khách gửi (`data/uploads/thumbs`, cần FFmpeg; thiếu thì dùng ảnh gốc).
+- `public/reference/optimized/` — bản nhẹ của vài ảnh nền nặng (`scripts/optimize-reference-images.mjs`); tệp gốc trong `files/` giữ nguyên.
 - `src/styles/app.css` — CSS giao diện ứng dụng. Biến: `--ivory --petal --rose --rose-2 --plum --mute --line --serif --sans`. Class nút: `.ui-btn` (+ `.primary .sm .big .ghost .dashed`), `.seg-ui` (nhóm nút chọn, nút đang chọn `.on`), `.box`, `.grid2`, `.field`, `.toggle`, `.muted`, `.hint`, `.row`.
 - Module mới để trong thư mục riêng (`src/led/`, `src/slideshow/`, …) kèm file CSS riêng, tiền tố class riêng (vd `.led-…`, `.ss-…`) để không đụng CSS khác.
 

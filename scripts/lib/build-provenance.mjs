@@ -10,7 +10,7 @@ function sourceFingerprint(root) {
     else files.push(file);
   };
   for (const entry of ['src', 'public', 'server', 'index.html', 'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'tsconfig.app.json',
-    'playwright.config.ts', 'scripts/test-server.mjs', 'scripts/write-build-provenance.mjs', 'scripts/lib/build-provenance.mjs']) walk(path.join(root, entry));
+    'playwright.config.ts', 'scripts/test-server.mjs', 'scripts/write-build-provenance.mjs', 'scripts/compress-build.mjs', 'scripts/lib/build-provenance.mjs']) walk(path.join(root, entry));
   const entries = files.map(file => [path.relative(root, file), crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')]).sort();
   return crypto.createHash('sha256').update(JSON.stringify(entries)).digest('hex');
 }

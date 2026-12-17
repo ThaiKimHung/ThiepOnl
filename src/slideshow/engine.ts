@@ -402,7 +402,7 @@ export async function loadImages(urls: string[]): Promise<Map<string, HTMLImageE
 }
 
 const FONT_SAMPLE = 'Save the date Thank you Đặng Quốc Bảo & Thu Hà ăâđêôơư ÀÁẢÃẠ ềếểễệ ờớởỡợ 0123456789 · “”';
-// Font nguồn của trình chiếu (đổi tên "<họ> Ref" trong heroes.css để không trộn với @fontsource của app).
+// Font nguồn của trình chiếu (đổi tên "<họ> Ref" trong _base.css để không trộn với @fontsource của app).
 export const SCENE_FONTS: Record<string,{family:string;weight:number;italic?:boolean}> = {
  cormorant:{family:'Cormorant Garamond Ref',weight:600,italic:true},playfair:{family:'Playfair Display Ref',weight:500,italic:true},garamond:{family:'EB Garamond Ref',weight:500,italic:true},fraunces:{family:'Fraunces Ref',weight:600,italic:true},noto:{family:'Noto Serif Ref',weight:400},corsc:{family:'Cormorant SC Ref',weight:500},vibes:{family:'Great Vibes Ref',weight:400},dancing:{family:'Dancing Script Ref',weight:700},pinyon:{family:'Pinyon Script Ref',weight:400},patrick:{family:'Patrick Hand Ref',weight:400},baloo:{family:'Baloo 2 Ref',weight:500},bvp:{family:'Be Vietnam Pro Ref',weight:400},inter:{family:'Inter Ref',weight:400},montserrat:{family:'Montserrat Ref',weight:400},quicksand:{family:'Quicksand Ref',weight:500},nunito:{family:'Nunito Ref',weight:400},lora:{family:'Lora Ref',weight:400},oswald:{family:'Oswald Ref',weight:300},hy:{family:'notoHy Ref',weight:900},
 };
@@ -422,7 +422,16 @@ function weightRank(value:string, requested:number):number {
  if(requested<400)return candidate<requested?requested-candidate:1000+candidate-requested;
  return candidate>requested?candidate-requested:1000+requested-candidate;
 }
-async function loadFontFace(meta:{family:string;italic?:boolean}, weight:number, fonts:FontFaceSet, sample=FONT_SAMPLE):Promise<void> {
+// Việc dò phạm vi ký tự của mọi tệp font tốn vài chục ms và chạy lại ở mỗi lần sửa cảnh: font đã nạp xong thì nhớ, lỗi thì lần sau thử lại.
+const loadedFaces=new WeakMap<FontFaceSet,Map<string,Promise<void>>>();
+function loadFontFace(meta:{family:string;italic?:boolean}, weight:number, fonts:FontFaceSet, sample=FONT_SAMPLE):Promise<void> {
+ let known=loadedFaces.get(fonts);if(!known)loadedFaces.set(fonts,known=new Map());
+ const key=[meta.family,weight,!!meta.italic,sample].join('|');
+ let job=known.get(key);
+ if(!job){job=checkFontFace(meta,weight,fonts,sample);known.set(key,job);job.catch(()=>known.delete(key));}
+ return job;
+}
+async function checkFontFace(meta:{family:string;italic?:boolean}, weight:number, fonts:FontFaceSet, sample:string):Promise<void> {
  const spec=`${meta.italic?'italic ':''}${weight} 40px "${meta.family}"`, fail=()=>new Error(`Không tải được kiểu chữ: ${meta.family}`);
  try {
   if(typeof fonts[Symbol.iterator] !== 'function') {const loaded=await withTimeout(fonts.load(spec,sample),8000);if(loaded==='timeout' || !loaded.length)throw fail();return;}
@@ -459,7 +468,7 @@ export async function ensureSourceFonts(fonts:FontFaceSet=document.fonts):Promis
 let fontsP: Promise<void> | null = null;
 /** Nạp đủ font dùng bởi renderer cũ; lỗi tải font không bị bỏ qua. */
 export function ensureFonts(): Promise<void> {
- if(!fontsP) fontsP=import('../templates/generated/heroes.css').then(async()=>{await ensureLegacyFonts();await ensureSceneFonts(['vibes','cormorant','bvp']);}).catch(error=>{fontsP=null;throw error;});
+ if(!fontsP) fontsP=import('../templates/generated/templates/_base.css').then(async()=>{await ensureLegacyFonts();await ensureSceneFonts(['vibes','cormorant','bvp']);}).catch(error=>{fontsP=null;throw error;});
  return fontsP;
 }
 

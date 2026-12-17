@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { readReferenceTemplates } from '../../scripts/lib/reference-templates.mjs';
 import { test, expect, type Page } from '@playwright/test';
 import { demoWedding } from '../../src/lib/defaults';
 import { lunarText } from '../../src/lib/lunar';
@@ -9,7 +10,7 @@ import type { EventItem, WeddingData } from '../../src/lib/types';
  * vì chúng dùng đúng dữ liệu demo. Dữ liệu thử ở đây khác demo ở mọi trường: tên, cha mẹ, địa chỉ, chuyện tình,
  * ba lễ ở ba tháng và ba thứ khác nhau (không có Thứ Bảy), khác năm.
  */
-const IDS = Object.keys(JSON.parse(readFileSync('src/templates/generated/heroes.json', 'utf8')) as Record<string, unknown>);
+const IDS = Object.keys(readReferenceTemplates());
 
 const ev = (id: string, title: string, date: string, time: string, venue: string, address: string): EventItem =>
   ({ id, title, side: 'both', date, time, venue, hall: '', address, mapQuery: address });

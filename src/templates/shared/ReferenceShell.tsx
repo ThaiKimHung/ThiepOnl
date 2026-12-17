@@ -2,10 +2,10 @@ import type { CSSProperties, ReactNode } from 'react';
 import { FullscreenCtx } from '../../card/ctx';
 import { dotDate } from '../../lib/date';
 import type { WeddingData } from '../../lib/types';
-import generated from '../generated/heroes.json';
+import { templates } from '../store';
 import './shell.css';
 
-const shells = generated as unknown as Record<string, { shellBg?: string; shellNames?: string }>;
+const shells = templates as unknown as Record<string, { shellBg?: string; shellNames?: string }>;
 /** Tên ở khung ngoài của bản demo nguồn (có mẫu dùng tên ngắn khác tên trong thẻ). Chỉ dùng cho xem mẫu. */
 export const referenceShellNames = (id: string) => shells[id]?.shellNames || '';
 

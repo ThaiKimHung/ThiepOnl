@@ -19,6 +19,8 @@ import { ReferenceProvider, ReferenceSection, ReferenceSheet } from '../template
 import { ReferenceInteractBar } from '../templates/shared/ReferenceInteractBar';
 import { useReferenceFx } from '../templates/fx';
 import { useCoverPetals } from '../templates/petals';
+import { useLazyPhotos } from '../templates/lazyPhotos';
+import { useReferenceTemplate } from '../templates/store';
 import { useFitNames } from '../templates/fitNames';
 import { applyHeroChanges, gateHeroChanges, gateLeaveMs } from '../templates/opener';
 import { playGateTimeline, trackGateFrames } from '../templates/gate/timelines';
@@ -99,7 +101,10 @@ export interface CardProps {
 
 export function Card(props: CardProps) {
   const referenceId = props.data.template.startsWith('invio:') ? props.data.template.slice(6) : '';
+  const state = useReferenceTemplate(referenceId);
   if (referenceId && !hasReferenceHero(referenceId)) return <div className="page-loading">Mẫu này chưa có bản dựng thiệp. Hãy chọn mẫu khác trong trình soạn.</div>;
+  if (state === 'error') return <div className="page-loading">Không tải được mẫu thiệp, tải lại trang nhé.</div>;
+  if (state === 'loading') return <div className="page-loading heart-loading">♥</div>;
   return <CardContent {...props} />;
 }
 
@@ -281,6 +286,7 @@ function CardContent({ data: w, mode, guest = null, replay = 0, skipOpener = fal
   // Như nguồn: tạo một lần khi tải (bìa chạy hiệu ứng ngay dưới màn mở), gỡ màn mở không phát lại.
   useReferenceFx(refRootRef, scrollRef, !!referenceId && mode !== 'thumb', [referenceId, mode, replay]);
   useFitNames(refRootRef, referenceId, [w.groom.name, w.bride.name, w.brideFirst, mode, replay, opened]);
+  useLazyPhotos(refRootRef, !!referenceId && mode !== 'thumb', [referenceId]);
   useCoverPetals(refRootRef, referenceId === 'vintage-1' && mode !== 'thumb', [mode, replay]);
 
   const play = useCallback(() => {

@@ -11,6 +11,8 @@ import { applyPatch } from './revisions.mjs';
 import { createExportManager } from './exports/jobs.mjs';
 import { registerExportRoutes } from './exports/routes.mjs';
 import { buildSouvenir } from './souvenir.mjs';
+import { builtAssets, templatePreloads } from './assets.mjs';
+import { createThumbs } from './thumbs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
@@ -24,6 +26,7 @@ const ADMIN_KEY = process.env.ADMIN_KEY || '';
 
 fs.mkdirSync(UPLOADS, { recursive: true });
 const store = createStore(DATA);
+const thumbs = createThumbs(UPLOADS);
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', true);
@@ -345,6 +348,13 @@ app.post('/api/public/:slug/photos', wedding, limit(40, 10 * 60_000), express.ra
   store.db.photos.push(p);
   store.save();
   res.json(p);
+  thumbs.make(name, (thumb) => {
+    // Ảnh có thể đã bị xoá trong lúc chờ.
+    const saved = store.db.photos.find((x) => x.id === p.id);
+    if (!saved) return thumbs.remove(thumb);
+    saved.thumb = thumb;
+    store.save();
+  });
 });
 
 app.get('/api/public/:slug/photos', wedding, (req, res) => {
@@ -367,7 +377,7 @@ app.patch('/api/photos/:id', admin, (req, res) => {
 app.delete('/api/photos/:id', admin, (req, res) => {
   const p = store.db.photos.find((x) => x.id === req.params.id);
   store.db.photos = store.db.photos.filter((x) => x.id !== req.params.id);
-  if (p) fs.rm(path.join(UPLOADS, path.basename(p.url)), () => {});
+  if (p) { fs.rm(path.join(UPLOADS, path.basename(p.url)), () => {}); thumbs.remove(p.thumb); }
   store.save();
   res.json({ ok: true });
 });
@@ -394,6 +404,8 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Không có API này
 if (fs.existsSync(DIST)) {
   const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
   const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const preloads = templatePreloads(DIST);
+  app.use('/assets', builtAssets(DIST));
   app.use(express.static(DIST, { index: false, maxAge: '7d' }));
   app.get('*', (req, res) => {
     let out = html;
@@ -415,7 +427,7 @@ if (fs.existsSync(DIST)) {
         `<meta name="description" content="${esc(desc)}">`,
       ].filter(Boolean).join('\n    ');
       // Thay bằng hàm: tiêu đề có "$'" hay "$&" không bị hiểu thành mẫu thay thế.
-      out = out.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`).replace('<!--OG-->', () => tags);
+      out = out.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`).replace('<!--OG-->', () => [tags, preloads(w.template)].filter(Boolean).join('\n    '));
     }
     res.type('html').send(out);
   });
